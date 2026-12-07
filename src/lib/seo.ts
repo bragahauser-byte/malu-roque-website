@@ -34,11 +34,13 @@ export function comEndereco(meta: Metadata, caminho: string): Metadata {
   const par = PARES.find(([pt, en]) => pt === caminho || en === caminho);
   const languages = par ? { "pt-BR": SITE_URL + par[0], en: SITE_URL + par[1], "x-default": SITE_URL + par[0] } : undefined;
   const en = caminho.startsWith("/en/");
+  // a prévia do link leva o título da própria página quando ela tem um
+  const proprio = meta.title && typeof meta.title === "object" && "absolute" in meta.title ? meta.title.absolute : null;
   return {
     ...meta,
     alternates: { canonical: SITE_URL + caminho, languages },
     openGraph: {
-      title: `${site.nome} (${site.apelido}) — ${en ? siteEn.profissao : site.profissao}`,
+      title: proprio ?? `${site.nome} (${site.apelido}) — ${en ? siteEn.profissao : site.profissao}`,
       description: en ? siteEn.descricao : site.descricao,
       siteName: site.nome,
       type: "website",
@@ -115,10 +117,9 @@ export function dadosEstruturados() {
         image: { "@type": "ImageObject", url: FOTO.url, width: FOTO.largura, height: FOTO.largura },
         sameAs: [...redes, tcc.link!.url],
         knowsLanguage: ["pt-BR", "en"],
-        knowsAbout: ["Psicologia Analítica", "Psicologia junguiana", "Carl Gustav Jung", "Psicoterapia online", "Psicologia Hospitalar", "Arquétipos", "Individuação"],
+        knowsAbout: ["Psicologia", "Psicoterapia", "Psicologia Analítica", "Psicologia junguiana", "Carl Gustav Jung", "Psicoterapia online", "Psicologia Hospitalar", "Arquétipos", "Individuação"],
         homeLocation: { "@type": "Place", name: `${site.cidade}, ${site.estado}, Brasil` },
         alumniOf: [instituicoes.puc, instituicoes.hc, instituicoes.cattolica],
-        affiliation: [instituicoes.hc],
         hasOccupation: {
           "@type": "Occupation",
           name: "Psicóloga",

@@ -17,7 +17,7 @@ export const site = {
   crp: "06/214718",
   conceito: "Entre o visível e o simbólico",
   descricao:
-    "Maria Luiza Roque, psicóloga (CRP 06/214718) de orientação junguiana. Atendimento psicológico online, em português e em inglês, para pessoas em qualquer lugar do mundo.",
+    "Maria Luiza Roque (Malu Roque), psicóloga (CRP 06/214718) formada pela PUC-SP, com especialização em Psicologia Hospitalar no Hospital das Clínicas (HCFMUSP). Psicoterapia online de orientação junguiana, em português e em inglês, para pessoas em qualquer lugar do mundo.",
   /** Onde a psicóloga atua. Não há consultório físico aberto ao público. */
   cidade: "São Paulo",
   estado: "SP",
@@ -43,7 +43,7 @@ export const siteEn = {
   profissao: "Psychologist",
   conceito: "Between the visible and the symbolic",
   descricao:
-    "Maria Luiza Roque, Jungian psychologist (CRP 06/214718, Brazil). Online psychotherapy in English and Portuguese for people anywhere in the world.",
+    "Maria Luiza Roque (Malu Roque), psychologist (CRP 06/214718, Brazil) trained at PUC-SP, with a specialization in Hospital Psychology at Hospital das Clínicas (HCFMUSP). Jungian online psychotherapy in English and Portuguese for people anywhere in the world.",
   atendimento: "Online sessions for Brazil and the world",
   mensagemWhatsapp: "Hello! I found your website and would like some information about psychotherapy. Could you tell me how it works?",
 } as const;

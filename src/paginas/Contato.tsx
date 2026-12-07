@@ -8,12 +8,12 @@ import { tradutor, type Lingua } from "@/lib/lingua";
 export const metadadosContato = (l: Lingua): Metadata =>
   l === "en"
     ? {
-        title: "Contact",
+        title: { absolute: "Contact — Maria Luiza Roque (Malu Roque), psychologist" },
         description: `Get in touch with Maria Luiza Roque, psychologist (online sessions in English and Portuguese, anywhere in the world), CRP ${site.crp}: WhatsApp, Instagram, TikTok and LinkedIn.`,
         openGraph: { locale: "en_US" },
       }
     : {
-        title: "Contato",
+        title: { absolute: "Contato — Maria Luiza Roque (Malu Roque), psicóloga" },
         description: `Contato com Maria Luiza Roque, psicóloga (atendimento online, em português e em inglês, para o Brasil e o mundo), CRP ${site.crp}: WhatsApp, Instagram, TikTok e LinkedIn.`,
       };
 

@@ -13,13 +13,13 @@ import { rota, tradutor, type Lingua } from "@/lib/lingua";
 export const metadadosAtendimento = (l: Lingua): Metadata =>
   l === "en"
     ? {
-        title: "Therapy",
+        title: { absolute: "Online psychotherapy with Maria Luiza Roque (Malu Roque), psychologist" },
         description:
           "Individual online psychotherapy with Maria Luiza Roque (CRP 06/214718, Brazil), in English and Portuguese, for children, adolescents, adults and older adults anywhere in the world. Approach: Analytical (Jungian) Psychology.",
         openGraph: { locale: "en_US" },
       }
     : {
-        title: "Atendimento",
+        title: { absolute: "Psicoterapia online com Maria Luiza Roque (Malu Roque), psicóloga" },
         description:
           "Psicoterapia individual online com Maria Luiza Roque (CRP 06/214718), em português e em inglês, para crianças, adolescentes, adultos e idosos no Brasil e em outros países. Abordagem: Psicologia Analítica (junguiana).",
       };

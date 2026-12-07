@@ -57,7 +57,8 @@ export function Inicio({ l }: { l: Lingua }) {
 
           <div className="so-simbolico">
             <p className="rotulo capa__kicker">{t("O outro lado", "The other side")}</p>
-            <Palavras como="h1" className="capa__titulo" texto={t("O que me *atravessa*", "What moves *through me*")} />
+            {/* o outro lado é um subtítulo: o h1 da página é o nome */}
+            <Palavras como="h2" className="capa__titulo" texto={t("O que me *atravessa*", "What moves *through me*")} />
             <p className="capa__lead lead">
               {t(
                 "Sonhos, mitos e contos de fadas. Livros espalhados, discos, cinema independente, arte e viagens. O imaginário que acompanha quem escuta, e que também tem lugar na clínica.",

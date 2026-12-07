@@ -12,13 +12,13 @@ import { tradutor, type Lingua } from "@/lib/lingua";
 export const metadadosSobre = (l: Lingua): Metadata =>
   l === "en"
     ? {
-        title: "About",
-        description: `Maria Luiza Roque, psychologist (CRP ${site.crp}, Brazil) trained at PUC-SP, specialist in Hospital Psychology at HCFMUSP, Jungian orientation.`,
+        title: { absolute: "About Maria Luiza Roque (Malu Roque) — Psychologist, PUC-SP and HCFMUSP" },
+        description: `Maria Luiza Roque (Malu Roque), psychologist (CRP ${site.crp}, Brazil): degree in Psychology from PUC-SP and specialization in Hospital Psychology at Hospital das Clínicas (HCFMUSP). Jungian orientation.`,
         openGraph: { locale: "en_US" },
       }
     : {
-        title: "Sobre",
-        description: `Maria Luiza Roque, psicóloga (CRP ${site.crp}) formada pela PUC-SP, especialista em Psicologia Hospitalar pelo HCFMUSP, de orientação junguiana.`,
+        title: { absolute: "Sobre Maria Luiza Roque (Malu Roque) — Psicóloga PUC-SP e HCFMUSP" },
+        description: `Maria Luiza Roque (Malu Roque), psicóloga (CRP ${site.crp}) formada pela PUC-SP, com especialização em Psicologia Hospitalar no Hospital das Clínicas da FMUSP (HCFMUSP). Orientação junguiana.`,
       };
 
 export function Sobre({ l }: { l: Lingua }) {

@@ -10,13 +10,13 @@ import { tradutor, type Lingua } from "@/lib/lingua";
 export const metadadosPesquisas = (l: Lingua): Metadata =>
   l === "en"
     ? {
-        title: "Research",
+        title: { absolute: "Research — Maria Luiza Roque, psychologist (PUC-SP, HCFMUSP)" },
         description:
           "Academic work by Maria Luiza Roque: undergraduate thesis on Hindu goddesses and feminine archetypes (PUC-SP, 2024) and a case study on symbolic manifestations after a kidney transplant (HCFMUSP, 2026).",
         openGraph: { locale: "en_US" },
       }
     : {
-        title: "Pesquisa",
+        title: { absolute: "Pesquisa — Maria Luiza Roque, psicóloga (PUC-SP e HCFMUSP)" },
         description:
           "Produção acadêmica de Maria Luiza Roque: TCC sobre deusas hindus e arquétipos femininos (PUC-SP, 2024) e estudo de caso sobre manifestações simbólicas no pós-operatório de transplante renal (HCFMUSP, 2026).",
       };
