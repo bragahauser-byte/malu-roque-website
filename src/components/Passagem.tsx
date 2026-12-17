@@ -55,7 +55,7 @@ export function PortalCapa() {
           </span>
         </span>
         <span className="portal__nota ui">
-          <span className="so-visivel">{t("Do outro lado: arte, sonhos, símbolos, viagens e o caderno.", "On the other side: art, dreams, symbols, travel and the notebook.")}</span>
+          <span className="so-visivel">{t("Do outro lado: sonhos, símbolos, arte, viagens e um pouco da minha maneira de ver o mundo.", "On the other side: dreams, symbols, art, travel and a little of the way I see the world.")}</span>
           <span className="so-simbolico">{t("Do outro lado: o atendimento, a formação e a pesquisa.", "On the other side: therapy, training and research.")}</span>
         </span>
       </span>

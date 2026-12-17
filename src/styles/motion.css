@@ -81,6 +81,7 @@ html.entrando .capa__titulo .nome-danca__palavra:nth-of-type(2) { animation-dela
 html.entrando .capa__titulo .nome-danca__palavra:nth-of-type(3) { animation-delay: calc(var(--e0) + 270ms); }
 html.entrando .so-simbolico .capa__titulo { animation: titulo-sobe 760ms calc(var(--e0) + 70ms) var(--ease) both; }
 html.entrando .capa__lead { animation: texto-sobe 600ms calc(var(--e0) + 280ms) var(--ease) both; }
+html.entrando .capa__apoio { animation: texto-sobe 600ms calc(var(--e0) + 320ms) var(--ease) both; }
 html.entrando .capa__botoes { animation: texto-sobe 560ms calc(var(--e0) + 360ms) var(--ease) both; }
 html.entrando .capa__lados { animation: some-aparece 560ms calc(var(--e0) + 440ms) var(--ease) both; }
 html.entrando .cabecalho__barra { animation: some-aparece 520ms calc(var(--e0) + 520ms) var(--ease) both; }

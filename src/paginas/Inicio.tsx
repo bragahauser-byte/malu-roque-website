@@ -39,13 +39,20 @@ export function Inicio({ l }: { l: Lingua }) {
         <div className="capa__texto">
           <div className="so-visivel">
             <p className="rotulo capa__kicker">
-              {site.profissao} · CRP {site.crp}
+              {t("Psicóloga de orientação junguiana", "Jungian-oriented psychologist")} · CRP {site.crp}
             </p>
             <NomeDanca como="h1" className="capa__titulo" />
+            {/* chegada: linguagem clara; a poética fica para depois da travessia */}
             <p className="capa__lead lead">
               {t(
-                "Atendimento psicológico online, em português e em inglês, para pessoas em qualquer lugar do mundo, a partir da Psicologia Analítica de C. G. Jung. Um lugar para olhar com cuidado para o que aparece na superfície e para o que fala por imagens.",
-                "Online psychotherapy, in English and Portuguese, for people anywhere in the world, grounded in C. G. Jung’s Analytical Psychology. A place to look carefully at what appears on the surface and at what speaks through images.",
+                "Para além do que sentimos, existe uma história que merece ser compreendida.",
+                "Beyond what we feel, there is a story that deserves to be understood.",
+              )}
+            </p>
+            <p className="capa__apoio">
+              {t(
+                "Um espaço de escuta e autoconhecimento, onde podemos olhar, com mais cuidado, para as suas experiências, relações, emoções e questões internas. Psicoterapia online, em português e em inglês, para pessoas em qualquer lugar do mundo.",
+                "A space for listening and self-knowledge, where we can look more carefully at your experiences, relationships, emotions and inner questions. Online psychotherapy, in English and Portuguese, for people anywhere in the world.",
               )}
             </p>
             <div className="capa__botoes">
@@ -62,8 +69,8 @@ export function Inicio({ l }: { l: Lingua }) {
             <Palavras como="h2" className="capa__titulo" texto={t("O que me *atravessa*", "What moves *through me*")} />
             <p className="capa__lead lead">
               {t(
-                "Sonhos, mitos e contos de fadas. Livros espalhados, discos, cinema independente, arte e viagens. O imaginário que acompanha quem escuta, e que também tem lugar na clínica.",
-                "Dreams, myths and fairy tales. Books lying around, records, independent film, art and travel. The imagination that accompanies the one who listens, and that also has a place in the clinic.",
+                "Cada história guarda mais de um sentido. Sonhos, mitos e contos de fadas, livros espalhados, discos, cinema independente, arte e viagens: o imaginário que acompanha quem escuta, e que também tem lugar na clínica.",
+                "Every story holds more than one meaning. Dreams, myths and fairy tales, books lying around, records, independent film, art and travel: the imagination that accompanies the one who listens, and that also has a place in the clinic.",
               )}
             </p>
             <div className="capa__botoes">

@@ -425,3 +425,9 @@ Caderno.
 
 - **Ícones:** um só sistema, `src/components/Icone.tsx`: Feather Icons com traço 2,2, pontas e junções arredondadas, traçados exportados da seleção do Gabriel no Figma (arquivo Mindflow, página "portfolio", nós 640:2102–640:2130). Nenhuma seta em caractere de texto. A direção segue a função: → avança ou leva a outra página/seção, ← volta, ↓ desce na mesma página, ↗ sai do site; menu/fechar na folha do celular. Caixa de 1,2em com o texto (`.icone`), 0,4em entre texto e ícone (`.seta`, `.seta--antes`).
 - **Formas dos Temas de atuação:** `src/components/FormaTema.tsx`. Coleção de seis formas (círculo, losango, quadrado, estrela, meia-lua, gota) na mesma caixa de 32, com a mesma luz (alto à esquerda), três tons de uma cor (luz, cor do site, sombra da cor), um brilho pequeno e sombra projetada tingida pela própria cor. Sem contorno. Tamanhos ajustados pelo peso visual, não pela área. Cores: lilás, amarelo, menta, rosa, amarelo, lilás (vizinhos nunca repetem). Referência de acabamento: Guaracava (volume, sombra delicada), sem copiar desenhos.
+
+## Linguagem da capa e a travessia (dez/2026)
+
+- **Chegada (lado visível):** clara e acolhedora. Rótulo "Psicóloga de orientação junguiana · CRP"; frase principal (escolhida por ela): "Para além do que sentimos, existe uma história que merece ser compreendida."; complemento: espaço de escuta e autoconhecimento + formato (online, PT/EN, qualquer lugar do mundo). Sem "superfície"/"superficial", sem jargão (individuação, arquétipos), sem promessa de transformação ou linguagem de coaching.
+- **Depois da travessia (lado simbólico):** linguagem poética e autoral. Abre com "Cada história guarda mais de um sentido.", que responde à frase da chegada sem explicar a passagem.
+- A nota sob "Atravessar para o outro lado" convida (sonhos, símbolos, arte, viagens e "um pouco da minha maneira de ver o mundo"), não descreve uma oposição entre raso e profundo.

@@ -12,6 +12,9 @@
 .capa__texto { grid-column: 1 / span 6; align-self: stretch; display: flex; flex-direction: column; justify-content: center; }
 .capa__kicker { margin-bottom: var(--space-8); }
 .capa__lead { margin-top: var(--space-8); }
+/* o complemento da frase de chegada: corpo de leitura, um tom abaixo */
+.capa__apoio { margin-top: var(--space-4); max-width: var(--medida); font-size: var(--t-corpo); line-height: 1.6; color: var(--tx-secundario); }
+@media (max-width: 639px) { .capa__apoio { font-size: var(--t-corpo-p); line-height: 1.5rem; } }
 .capa__botoes { display: flex; flex-wrap: wrap; gap: var(--space-3); margin-top: var(--space-8); }
 
 /* Os dois lados, como legenda: sempre se sabe onde se está */
@@ -39,7 +42,7 @@ html:not([data-mundo="simbolico"]) .capa__lado--visivel,
 .portal__seta { display: flex; transition: transform 0.3s var(--ease); }
 .portal__seta .icone { vertical-align: 0; }
 .portal:hover .portal__seta { transform: translateX(4px); }
-.portal__nota { color: var(--texto-suave); }
+.portal__nota { color: var(--texto-suave); text-wrap: balance; }
 
 @media (max-width: 1023px) {
   .capa { min-height: auto; }
