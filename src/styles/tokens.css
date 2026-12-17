@@ -138,6 +138,20 @@
   --largura-max: calc(var(--largura-conteudo) + 2 * var(--margem)); /* 1920: a caixa com as margens */
   --cabecalho: 4.5rem;                               /* 72 */
   --botao: 3rem;                                     /* 48: altura mínima de botões e alvos de toque */
+
+  /* ── Controles (v8: estudo de geometria da guaracava.com) ───────────
+     Um só desenho para tudo o que se clica: pílula de altura fixa, texto
+     centrado na altura (sem padding vertical), uma só espessura de
+     contorno. Duas alturas: --botao (48) para ações e --controle (40)
+     para a navegação e os alternadores; no toque, 44. Primário = campo
+     cheio da cor do texto; secundário = contorno da cor do texto;
+     discreto = contorno na cor da linha. Selecionado = campo cheio. */
+  --controle: 2.5rem;                                /* 40 */
+  --controle-borda: 1.5px;
+  --controle-pad: 1.5rem;                            /* 24: lateral do botão */
+  --controle-pad-sm: 1rem;                           /* 16: lateral do controle */
+  --controle-espaco: 0.02em;                         /* caixa normal */
+  --controle-espaco-caixa: 0.06em;                   /* caixa-alta */
   --dobra: 0px;                                      /* largura da dobradiça (telas dobráveis); 0 no resto */
 
   /* ── Movimento (ver MOTION.md) ────────────────────────────── */
@@ -178,6 +192,10 @@
   --sobre-campo: var(--preto);
 }
 
+/* Toque: controles com 44 px de altura (alvo confortável para o dedo) */
+@media (pointer: coarse) {
+  :root { --controle: 2.75rem; }
+}
 /* Tablet: 8 colunas */
 @media (max-width: 1023px) {
   :root { --cols: 8; --margem: 2rem; --calha: 1.25rem; --cabecalho: 4rem; }

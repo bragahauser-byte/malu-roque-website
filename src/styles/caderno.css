@@ -4,15 +4,27 @@
 
 /* ── Barra de filtros ──────────────────────────────────────── */
 .caderno-indice { padding-top: clamp(3rem, 6vw, 5rem); }
-.caderno-indice__barra { align-items: baseline; row-gap: 1rem; margin-bottom: clamp(2rem, 4vw, 3rem); }
+.caderno-indice__barra { align-items: center; row-gap: 1rem; margin-bottom: clamp(2rem, 4vw, 3rem); }
 .caderno-indice__barra::before { content: ""; grid-column: 1 / -1; height: 4px; background: var(--regua); margin-bottom: 1rem; }
-.caderno-indice__filtros { grid-column: 1 / span 8; font-size: 1.25rem; }
-.caderno-indice__filtro { padding: 0.1em 0.15em; border-radius: 4px; color: var(--texto-suave); transition: color 0.15s, background-color 0.15s; }
-.caderno-indice__filtro:hover { color: var(--texto); }
-.caderno-indice__filtro.ativo { color: var(--preto); background: var(--destaque); }
-.caderno-indice__direita { grid-column: 9 / -1; justify-self: end; display: flex; align-items: center; gap: 1.25rem; }
-.caderno-indice__modos { display: inline-flex; border: 1.5px solid currentColor; border-radius: 999px; padding: 2px; }
-.caderno-indice__modos button { padding: 0.5rem 1rem 0.5rem; border-radius: 999px; font: 500 0.75rem / 1 var(--gotham); letter-spacing: 0.07em; text-transform: uppercase; }
+/* Filtros (v8): pílulas de 40 px (44 no toque) em vez de palavras de 24 px
+   separadas por vírgulas soltas. Discreto = contorno na cor da linha;
+   hover = contorno da cor do texto; selecionado = campo de destaque cheio. */
+.caderno-indice__filtros { grid-column: 1 / span 9; display: flex; flex-wrap: wrap; gap: var(--space-2); }
+.caderno-indice__filtro {
+  display: inline-flex; align-items: center; min-height: var(--controle); padding: 0 var(--controle-pad-sm);
+  border: var(--controle-borda) solid var(--linha); border-radius: 999px;
+  font: 500 var(--t-botao) / 1 var(--gotham); letter-spacing: var(--controle-espaco);
+  color: var(--texto-suave);
+  transition: color 0.18s var(--ease), background-color 0.18s var(--ease), border-color 0.18s var(--ease), transform 0.2s var(--ease);
+}
+@media (hover: hover) { .caderno-indice__filtro:hover { color: var(--texto); border-color: currentColor; } }
+.caderno-indice__filtro:active { transform: scale(0.98); }
+.caderno-indice__filtro.ativo { color: var(--sobre-destaque); background: var(--destaque); border-color: var(--destaque); }
+.caderno-indice__direita { grid-column: 10 / -1; justify-self: end; display: flex; align-items: center; gap: 1.25rem; }
+/* Mesa | Lista: o mesmo alternador da troca de idioma */
+.caderno-indice__modos { display: inline-flex; height: var(--controle); border: var(--controle-borda) solid currentColor; border-radius: 999px; padding: 2px; }
+.caderno-indice__modos button { display: inline-flex; align-items: center; padding: 0 var(--controle-pad-sm); border-radius: 999px; font: 500 var(--t-nav) / 1 var(--gotham); letter-spacing: var(--controle-espaco-caixa); text-transform: uppercase; transition: background-color 0.2s var(--ease), color 0.2s var(--ease); }
+@media (hover: hover) { .caderno-indice__modos button[aria-pressed="false"]:hover { background: var(--destaque); color: var(--sobre-destaque); } }
 .caderno-indice__modos button[aria-pressed="true"] { background: var(--texto); color: var(--fundo); }
 @media (max-width: 1023px) {
   .caderno-indice__filtros, .caderno-indice__direita { grid-column: 1 / -1; justify-self: start; }

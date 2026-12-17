@@ -71,7 +71,7 @@ html:not(.js) .aviao__persiana { transform: translateY(-100%); }
 .vitrine__seta {
   width: var(--botao); height: var(--botao); border-radius: 50%;
   display: grid; place-items: center;
-  box-shadow: inset 0 0 0 1px var(--linha); font: 400 1.25rem / 1 var(--gotham);
+  box-shadow: inset 0 0 0 var(--controle-borda) var(--linha); font: 400 1.25rem / 1 var(--gotham);
   transition: background-color var(--dur-micro) var(--ease), color var(--dur-micro) var(--ease), box-shadow var(--dur-micro) var(--ease);
 }
 @media (hover: hover) { .vitrine__seta:hover { background: var(--destaque); color: var(--sobre-destaque); box-shadow: none; } }

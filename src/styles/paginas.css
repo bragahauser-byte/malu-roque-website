@@ -124,7 +124,7 @@
 
 /* Etiquetas em linha: pílulas de contorno em Gotham */
 .etiquetas-linha { display: flex; flex-wrap: wrap; gap: 0.5rem; }
-.etiquetas-linha li { padding: 0.5rem 0.75rem 0.5rem; border: 1.5px solid currentColor; border-radius: 999px; font: 500 1rem / 1 var(--gotham); letter-spacing: 0.04em; text-transform: uppercase; }
+.etiquetas-linha li { padding: 0.5rem 0.75rem 0.5rem; border: var(--controle-borda) solid currentColor; border-radius: 999px; font: 500 1rem / 1 var(--gotham); letter-spacing: var(--controle-espaco-caixa); text-transform: uppercase; }
 
 /* ── Passos ────────────────────────────────────────────────── */
 .passos { row-gap: 2.5rem; }

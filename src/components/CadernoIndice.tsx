@@ -50,20 +50,18 @@ export function CadernoIndice() {
     <section className="caderno-indice" aria-label={tr("Textos do caderno", "Notebook texts")}>
       <div className="caderno-indice__barra grade">
         <div className="caderno-indice__filtros ui" role="group" aria-label={tr("Filtrar por categoria", "Filter by category")}>
-          {(["Tudo", ...presentes] as const).map((c, i, arr) => (
-            <span key={c}>
-              <button
-                className={`caderno-indice__filtro ${filtro === c ? "ativo" : ""}`}
-                aria-pressed={filtro === c}
-                onClick={() => {
-                  setFiltro(c);
-                  setAtivo(0);
-                }}
-              >
-                {c === "Tudo" ? tr("Tudo", "All") : nomeCategoria(c, l)}
-              </button>
-              {i < arr.length - 1 && <span aria-hidden="true">, </span>}
-            </span>
+          {(["Tudo", ...presentes] as const).map((c) => (
+            <button
+              key={c}
+              className={`caderno-indice__filtro ${filtro === c ? "ativo" : ""}`}
+              aria-pressed={filtro === c}
+              onClick={() => {
+                setFiltro(c);
+                setAtivo(0);
+              }}
+            >
+              {c === "Tudo" ? tr("Tudo", "All") : nomeCategoria(c, l)}
+            </button>
           ))}
         </div>
         <div className="caderno-indice__direita ui">

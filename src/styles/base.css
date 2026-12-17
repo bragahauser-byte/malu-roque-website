@@ -38,7 +38,9 @@ strong { font-weight: 700; }
 
 ::selection { background: var(--destaque); color: var(--sobre-destaque); }
 
-:focus-visible { outline: 2px solid var(--foco); outline-offset: 4px; border-radius: 2px; }
+/* Foco: o anel segue a forma do elemento (antes o border-radius de 2 px
+   deixava as pílulas quadradas ao receber foco pelo teclado). */
+:focus-visible { outline: 2px solid var(--foco); outline-offset: 4px; }
 
 .sr-only {
   position: absolute !important; width: 1px; height: 1px; padding: 0; margin: -1px;
@@ -47,9 +49,10 @@ strong { font-weight: 700; }
 
 .pular {
   position: fixed; top: var(--space-3); left: var(--space-3); z-index: 200;
-  padding: var(--space-3) var(--space-4); border-radius: 999px;
+  display: inline-flex; align-items: center;
+  min-height: var(--controle); padding: 0 var(--controle-pad-sm); border-radius: 999px;
   background: var(--texto); color: var(--fundo);
-  font: 500 var(--t-botao) / 1 var(--gotham);
+  font: 500 var(--t-botao) / 1 var(--gotham); letter-spacing: var(--controle-espaco);
   transform: translateY(-200%);
 }
 .pular:focus { transform: none; }
@@ -143,22 +146,35 @@ strong { font-weight: 700; }
 
 /* ── Botões ──────────────────────────────────────────────────
    Pílula em Gotham Medium, caixa normal (menos caixa-alta no site),
-   48 px de altura, alvo de toque confortável. No hover o campo se
-   enche de cor: o mesmo gesto do menu. */
+   48 px de altura EXATOS (antes o padding vertical somado à borda dava
+   52), texto centrado na altura, contorno de 1,5 px. Secundário =
+   contorno; .botao--cheio = primário. No hover o campo se enche de cor
+   (o mesmo gesto do menu); ao apertar, a pílula afunda 2%. */
 .botao {
   display: inline-flex; align-items: center; justify-content: center; gap: var(--space-2);
-  min-height: var(--botao); padding: var(--space-3) var(--space-6);
-  border: 2px solid currentColor; border-radius: 999px;
-  font: 500 var(--t-botao) / 1.5rem var(--gotham); letter-spacing: 0.02em;
-  transition: background-color 0.2s var(--ease), color 0.2s var(--ease), border-color 0.2s var(--ease);
+  min-height: var(--botao); padding: 0 var(--controle-pad);
+  border: var(--controle-borda) solid currentColor; border-radius: 999px;
+  font: 500 var(--t-botao) / 1.25 var(--gotham); letter-spacing: var(--controle-espaco);
+  text-align: center;
+  transition: background-color 0.2s var(--ease), color 0.2s var(--ease), border-color 0.2s var(--ease), transform 0.2s var(--ease);
 }
 @media (hover: hover) {
-  .botao:hover { background: var(--destaque); border-color: var(--destaque); color: var(--sobre-destaque); }
+  .botao:not([aria-disabled="true"]):hover { background: var(--destaque); border-color: var(--destaque); color: var(--sobre-destaque); }
 }
+.botao:not([aria-disabled="true"]):active { transform: scale(0.98); }
 .botao--cheio { background: var(--texto); border-color: var(--texto); color: var(--fundo); }
-.botao[aria-disabled="true"] { opacity: 0.56; }
+.botao[aria-disabled="true"] { opacity: 0.56; cursor: default; }
 .botao .seta { display: inline-block; transition: transform 0.24s var(--ease); }
-.botao:hover .seta { transform: translateX(4px); }
+.botao:not([aria-disabled="true"]):hover .seta { transform: translateX(4px); }
+
+/* Cantos: a pílula vira uma superelipse onde o navegador sabe desenhar
+   (corner-shape); nos outros, continua a pílula redonda. */
+@supports (corner-shape: superellipse(1.4)) {
+  .botao, .pular, .passagem-botao, .cabecalho__abrir, .menu__item, .menu__item::before,
+  .idioma, .idioma__campo, .idioma__opcao, .idioma a.idioma__opcao::before,
+  .caderno-indice__modos, .caderno-indice__modos button, .caderno-indice__filtro,
+  .portal__acao, .etiquetas-linha li { corner-shape: superellipse(1.4); }
+}
 
 /* Links no texto: cor própria + sublinhado fino. Hover não depende só da cor:
    o campo de destaque entra por trás da palavra (o mesmo gesto do menu). */

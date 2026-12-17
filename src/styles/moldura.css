@@ -21,8 +21,8 @@
 .menu ul { display: flex; gap: var(--space-1); }
 .menu__item {
   position: relative; display: inline-flex; align-items: center;
-  min-height: 2.5rem; padding: var(--space-2) var(--space-4);
-  font: 500 var(--t-nav) / 1rem var(--gotham); letter-spacing: 0.06em; text-transform: uppercase;
+  min-height: var(--controle); padding: 0 var(--controle-pad-sm);
+  font: 500 var(--t-nav) / 1rem var(--gotham); letter-spacing: var(--controle-espaco-caixa); text-transform: uppercase;
   border-radius: 999px; isolation: isolate;
   transition: color 0.18s var(--ease);
 }
@@ -34,7 +34,7 @@
 }
 .menu__item:hover, .menu__item:focus-visible { color: var(--sobre-destaque); }
 .menu__item:hover::before, .menu__item:focus-visible::before { transform: none; opacity: 1; }
-.menu__item--atual { box-shadow: inset 0 0 0 2px currentColor; }
+.menu__item--atual { box-shadow: inset 0 0 0 var(--controle-borda) currentColor; }
 .menu__item--atual:hover { box-shadow: none; }
 .menu__item:focus-visible { outline-offset: 2px; border-radius: 999px; }
 
@@ -43,10 +43,10 @@
 /* A troca de lado (agora no rodapé): a amostra em arco tem a cor do outro lado */
 .passagem-botao, .cabecalho__abrir {
   display: inline-flex; align-items: center; gap: var(--space-2);
-  min-height: 2.5rem; padding: var(--space-2) var(--space-4);
-  border: 2px solid currentColor; border-radius: 999px;
-  font: 500 var(--t-nav) / 1rem var(--gotham); letter-spacing: 0.02em;
-  transition: background-color 0.18s var(--ease), color 0.18s var(--ease), border-color 0.18s var(--ease);
+  min-height: var(--controle); padding: 0 var(--controle-pad-sm);
+  border: var(--controle-borda) solid currentColor; border-radius: 999px;
+  font: 500 var(--t-nav) / 1rem var(--gotham); letter-spacing: var(--controle-espaco);
+  transition: background-color 0.18s var(--ease), color 0.18s var(--ease), border-color 0.18s var(--ease), transform 0.2s var(--ease);
 }
 .passagem-botao__amostra {
   flex: none; width: 12px; height: 16px;
@@ -58,6 +58,7 @@
 @media (hover: hover) {
   .passagem-botao:hover, .cabecalho__abrir:hover { background: var(--destaque); border-color: var(--destaque); color: var(--sobre-destaque); }
 }
+.passagem-botao:active, .cabecalho__abrir:active { transform: scale(0.98); }
 .cabecalho__abrir { display: none; }
 .cabecalho__abrir-icone { display: grid; gap: 5px; width: 18px; }
 .cabecalho__abrir-icone i { display: block; height: 2px; background: currentColor; border-radius: 2px; transition: transform 0.24s var(--ease); }
@@ -72,8 +73,8 @@
 .idioma {
   --largura: 2.75rem;
   position: relative; display: inline-grid; grid-template-columns: repeat(2, var(--largura));
-  height: 2.5rem; padding: 2px; border: 2px solid currentColor; border-radius: 999px;
-  font: 500 var(--t-nav) / 1 var(--gotham); letter-spacing: 0.08em;
+  height: var(--controle); padding: 2px; border: var(--controle-borda) solid currentColor; border-radius: 999px;
+  font: 500 var(--t-nav) / 1 var(--gotham); letter-spacing: var(--controle-espaco-caixa);
   isolation: isolate;
 }
 .idioma__campo {
@@ -98,7 +99,7 @@
   .idioma a.idioma__opcao:hover { color: var(--sobre-destaque); }
 }
 .idioma a.idioma__opcao:focus-visible { outline: 2px solid var(--foco); outline-offset: 2px; }
-.idioma--grande { --largura: 4rem; height: 3.25rem; font-size: 1.25rem; }
+.idioma--grande { --largura: 4rem; height: var(--botao); font-size: 1.25rem; }
 
 /* Tablet e celular (v7): o nome à esquerda, o menu à direita. A troca de
    idioma entra na folha do menu. */
@@ -110,7 +111,6 @@
 }
 @media (max-width: 639px) {
   .assinatura__nome { font-size: 1.25rem; }
-  .cabecalho__abrir { min-height: 2.75rem; padding: var(--space-2) var(--space-4); }
 }
 
 /* ── Folha do menu (celular e tablet) ──────────────────────── */
