@@ -72,19 +72,17 @@
 .temas { align-items: start; row-gap: 2rem; }
 .temas__lista { grid-column: 1 / span 6; border-top: 1px solid var(--linha); }
 .temas__lista li { border-bottom: 1px solid var(--linha); }
-.temas__item { display: grid; grid-template-columns: 2.25rem 1.5rem 1fr; align-items: center; gap: 1rem; width: 100%; padding: 1.25rem 0; text-align: left; }
+.temas__item { display: grid; grid-template-columns: 2.25rem 2rem 1fr; align-items: center; gap: 1rem; width: 100%; padding: 1.25rem 0; text-align: left; }
 .temas__n { color: var(--texto-suave); }
 .temas__titulo { font-size: var(--t-h3); line-height: 1.15; letter-spacing: -0.015em; transition: transform 0.3s var(--ease); }
 .temas__li--ativo .temas__titulo { font-style: italic; }
 .temas__item:hover .temas__titulo { transform: translateX(0.25rem); }
-.temas__texto { padding: 0 0 1.5rem calc(2.25rem + 1.5rem + 2rem); max-width: 40em; color: var(--texto-suave); }
-.temas__forma { width: 1.25rem; height: 1.25rem; background: var(--c); border: 1.5px solid var(--texto); }
-.temas__forma--circulo { border-radius: 50%; }
-.temas__forma--losango { rotate: 45deg; width: 1rem; height: 1rem; }
-.temas__forma--quadrado { border-radius: 0; }
-.temas__forma--estrela { clip-path: polygon(50% 0, 62% 38%, 100% 50%, 62% 62%, 50% 100%, 38% 62%, 0 50%, 38% 38%); border: 0; width: 1.5rem; height: 1.5rem; }
-.temas__forma--meia-lua { border-radius: 999px 999px 0 0; height: 0.75rem; }
-.temas__forma--gota { border-radius: 50% 50% 50% 0; rotate: -45deg; }
+.temas__texto { padding: 0 0 1.5rem calc(2.25rem + 2rem + 2rem); max-width: 40em; color: var(--texto-suave); }
+/* as formas (FormaTema.tsx): todas na mesma caixa de 2rem, centradas na
+   altura do título; a sombra é da própria cor, curta e macia, sem contorno */
+.temas__forma { display: block; width: 2rem; height: 2rem; overflow: visible;
+  filter: drop-shadow(0 1px 1px color-mix(in srgb, var(--forma-sombra) 42%, transparent))
+          drop-shadow(0 4px 5px color-mix(in srgb, var(--forma-sombra) 26%, transparent)); }
 .temas__arco { grid-column: 8 / span 4; position: sticky; top: calc(var(--cabecalho) + 1.5rem); }
 .temas__arco img { position: absolute; inset: 0; opacity: 0; transition: opacity 0.35s; }
 .temas__arco img.ativa { opacity: 1; }

@@ -4,6 +4,7 @@ import { atravessar } from "@/lib/mundo";
 import { useLingua } from "@/lib/useLingua";
 import { Arco } from "./Arco";
 import { Obra } from "./Obra";
+import { Icone } from "@/components/Icone";
 
 /**
  * A troca de lado (visível ⇄ simbólico), em texto, no rodapé (v7: saiu do
@@ -50,7 +51,7 @@ export function PortalCapa() {
           <span className="so-visivel">{t("Atravessar para o outro lado", "Cross to the other side")}</span>
           <span className="so-simbolico">{t("Voltar ao visível", "Back to the visible")}</span>
           <span className="portal__seta" aria-hidden="true">
-            →
+            <Icone nome="seta-direita" />
           </span>
         </span>
         <span className="portal__nota ui">

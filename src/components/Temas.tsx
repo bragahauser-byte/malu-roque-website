@@ -6,9 +6,10 @@ import { useLingua } from "@/lib/useLingua";
 import { Obra } from "./Obra";
 import { obra as obraEm } from "@/content/arte";
 import { Arco } from "./Arco";
+import { FormaTema } from "./FormaTema";
 
 /**
- * Temas de atuação: lista com pequenos símbolos de cor (homenagem à lista
+ * Temas de atuação: lista com pequenas formas de cor (FormaTema.tsx; homenagem à lista
  * de programas da Obama Foundation). Ao passar o mouse, focar ou tocar,
  * o tema se abre e o arco ao lado troca de obra.
  */
@@ -28,10 +29,9 @@ export function Temas() {
               onPointerEnter={(e) => e.pointerType === "mouse" && setAtivo(i)}
               onFocus={() => setAtivo(i)}
               onClick={() => setAtivo(i)}
-              style={{ "--c": t.cor } as React.CSSProperties}
             >
               <span className="rotulo temas__n">{String(i + 1).padStart(2, "0")}</span>
-              <span className={`temas__forma temas__forma--${t.forma}`} aria-hidden="true" />
+              <FormaTema forma={t.forma} tom={t.tom} className="temas__forma" />
               <span className="temas__titulo">{t.titulo}</span>
             </button>
             <div className="temas__texto" hidden={i !== ativo}>

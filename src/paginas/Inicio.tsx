@@ -14,6 +14,7 @@ import { dados } from "@/content/site";
 import { especiaisEm } from "@/content/caderno";
 import { perfilEm } from "@/content/perfil";
 import { rota, tradutor, type Lingua } from "@/lib/lingua";
+import { Icone } from "@/components/Icone";
 
 export const metadadosInicio = (l: Lingua): Metadata =>
   l === "en"
@@ -67,7 +68,7 @@ export function Inicio({ l }: { l: Lingua }) {
             </p>
             <div className="capa__botoes">
               <a href="#atlas" className="botao botao--cheio">
-                {t("Ver o atlas", "See the atlas")} <span className="seta">↓</span>
+                {t("Ver o atlas", "See the atlas")}<Icone nome="seta-baixo" className="seta" />
               </a>
               <Link href={h("/caderno/")} className="botao">
                 {t("Abrir o caderno", "Open the notebook")}
@@ -138,7 +139,7 @@ export function Inicio({ l }: { l: Lingua }) {
           </dl>
           <div className="grade">
             <Link href={h("/atendimento/")} className="botao fatos__link">
-              {t("Temas, abordagem e como começar", "Themes, approach and how to begin")} <span className="seta">→</span>
+              {t("Temas, abordagem e como começar", "Themes, approach and how to begin")}<Icone nome="seta-direita" className="seta" />
             </Link>
           </div>
         </section>
@@ -177,7 +178,7 @@ export function Inicio({ l }: { l: Lingua }) {
                 ))}
               </ol>
               <Link href={h("/sobre/")} className="botao revelar">
-                {t("Trajetória completa", "Full background")} <span className="seta">→</span>
+                {t("Trajetória completa", "Full background")}<Icone nome="seta-direita" className="seta" />
               </Link>
             </div>
           </div>
@@ -201,7 +202,7 @@ export function Inicio({ l }: { l: Lingua }) {
                     <span className="suave">{p.instituicao}</span>
                   </span>
                   <span className="linha__seta" aria-hidden="true">
-                    →
+                    <Icone nome="seta-direita" />
                   </span>
                 </Link>
               </li>
@@ -327,7 +328,7 @@ export function Inicio({ l }: { l: Lingua }) {
           </div>
           <div className="grade">
             <Link href={h("/caderno/")} className="botao fatos__link">
-              {t("Abrir o caderno", "Open the notebook")} <span className="seta">→</span>
+              {t("Abrir o caderno", "Open the notebook")}<Icone nome="seta-direita" className="seta" />
             </Link>
           </div>
         </section>

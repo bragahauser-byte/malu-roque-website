@@ -164,8 +164,15 @@ strong { font-weight: 700; }
 .botao:not([aria-disabled="true"]):active { transform: scale(0.98); }
 .botao--cheio { background: var(--texto); border-color: var(--texto); color: var(--fundo); }
 .botao[aria-disabled="true"] { opacity: 0.56; cursor: default; }
-.botao .seta { display: inline-block; transition: transform 0.24s var(--ease); }
+/* ── Ícones (Feather, traço 2,2; ver components/Icone.tsx) ─────
+   A caixa de 24 tem 1,2em: a haste da seta (14 de 24) fica com a altura
+   das maiúsculas e o centro dela na altura do meio das letras. Entre o
+   texto e o ícone, sempre 0,4em. */
+.icone { display: inline-block; flex: none; width: 1.2em; height: 1.2em; vertical-align: -0.25em; overflow: visible; }
+.seta { margin-left: 0.4em; transition: transform 0.24s var(--ease); }
+.seta--antes { margin-left: 0; margin-right: 0.4em; }
 .botao:not([aria-disabled="true"]):hover .seta { transform: translateX(4px); }
+.botao:not([aria-disabled="true"]):hover .seta--antes { transform: translateX(-4px); }
 
 /* Cantos: a pílula vira uma superelipse onde o navegador sabe desenhar
    (corner-shape); nos outros, continua a pílula redonda. */

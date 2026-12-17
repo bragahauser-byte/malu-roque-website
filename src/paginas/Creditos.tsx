@@ -3,6 +3,7 @@ import { Palavras } from "@/components/Palavras";
 import { arte, obra, type ChaveArte } from "@/content/arte";
 import { destinosEm } from "@/content/viagens";
 import { tradutor, type Lingua } from "@/lib/lingua";
+import { Icone } from "@/components/Icone";
 
 export const metadadosCreditos = (l: Lingua): Metadata =>
   l === "en"
@@ -54,7 +55,7 @@ export function Creditos({ l }: { l: Lingua }) {
                 </span>
                 <span className="linha__info ui suave">{o.acervo}</span>
                 <span className="linha__seta" aria-hidden="true">
-                  {o.url ? "↗" : ""}
+                  {o.url ? <Icone nome="seta-diagonal" /> : null}
                 </span>
               </>
             );
@@ -108,7 +109,7 @@ export function Creditos({ l }: { l: Lingua }) {
                   </span>
                   <span className="linha__info ui suave">{d.credito.autor}, Wikimedia Commons</span>
                   <span className="linha__seta" aria-hidden="true">
-                    ↗
+                    <Icone nome="seta-diagonal" />
                   </span>
                 </a>
               )}

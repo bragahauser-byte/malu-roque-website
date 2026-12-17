@@ -5,6 +5,7 @@ import type { Destino } from "@/content/viagens";
 import { fonteImagem } from "@/lib/imagens";
 import { Bandeira } from "./Bandeira";
 import { useLingua } from "@/lib/useLingua";
+import { Icone } from "@/components/Icone";
 
 /**
  * VITRINE DE DESTINOS — leitura da referência AC Concierge.
@@ -39,7 +40,29 @@ export function VitrineDestinos({ destinos }: { destinos: Destino[] }) {
     setSentido(s ?? (alvo > atual ? "avancar" : "voltar"));
     setAnterior(atual);
     setAtual(alvo);
-    indice.current[alvo]?.scrollIntoView({ block: "nearest", inline: "nearest", behavior: "smooth" });
+    mostrarNoIndice(alvo);
+  };
+
+  /* O índice só rola na horizontal (no celular ele é uma fileira que desliza).
+     Não usar scrollIntoView aqui: ele rola também a página para mostrar o
+     índice, que fica embaixo da janela, e quem trocava de país perdia o
+     enquadramento da vitrine. */
+  const mostrarNoIndice = (i: number) => {
+    const item = indice.current[i]?.parentElement;
+    const lista = item?.parentElement;
+    if (!item || !lista || lista.scrollWidth <= lista.clientWidth) return;
+    const caixa = lista.getBoundingClientRect();
+    const r = item.getBoundingClientRect();
+    const folga = parseFloat(getComputedStyle(lista).paddingLeft) || 0;
+    const esq = r.left - caixa.left + lista.scrollLeft - folga;
+    const dir = r.right - caixa.left + lista.scrollLeft + folga;
+    let alvo = lista.scrollLeft;
+    if (esq < lista.scrollLeft) alvo = esq;
+    else if (dir > lista.scrollLeft + lista.clientWidth) alvo = dir - lista.clientWidth;
+    if (alvo !== lista.scrollLeft) {
+      const suave = !window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+      lista.scrollTo({ left: alvo, behavior: suave ? "smooth" : "auto" });
+    }
   };
 
   const teclas = (e: React.KeyboardEvent) => {
@@ -66,10 +89,10 @@ export function VitrineDestinos({ destinos }: { destinos: Destino[] }) {
         </p>
         <div className="vitrine__setas">
           <button type="button" className="vitrine__seta" onClick={() => ir(atual - 1, "voltar")} aria-label={t("Destino anterior", "Previous destination")}>
-            ←
+            <Icone nome="seta-esquerda" />
           </button>
           <button type="button" className="vitrine__seta" onClick={() => ir(atual + 1, "avancar")} aria-label={t("Próximo destino", "Next destination")}>
-            →
+            <Icone nome="seta-direita" />
           </button>
         </div>
       </div>

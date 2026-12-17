@@ -10,6 +10,7 @@ import { CartaoTexto } from "@/components/CartaoTexto";
 import { arte, creditoObra, type ChaveArte } from "@/content/arte";
 import { especiaisEm, nomeCategoria, textos, textosEm } from "@/content/caderno";
 import { rota, tradutor, type Lingua } from "@/lib/lingua";
+import { Icone } from "@/components/Icone";
 
 // ── Índice do Caderno ────────────────────────────────────────
 
@@ -86,7 +87,8 @@ export function TextoCaderno({ l, slug }: { l: Lingua; slug: string }) {
       )}
       <header className="texto-pagina__cabeca grade">
         <Link href={rota(l, "/caderno/")} className="texto-pagina__voltar ui link-linha">
-          ← {t("Caderno", "Notebook")}
+          <Icone nome="seta-esquerda" className="seta seta--antes" />
+          {t("Caderno", "Notebook")}
         </Link>
         <div className="texto-pagina__meta">
           <span className="rotulo">{nomeCategoria(x.categoria, l)}</span>
@@ -122,7 +124,7 @@ export function TextoCaderno({ l, slug }: { l: Lingua; slug: string }) {
         <div className="texto-pagina__fim ui">
           <span>Malu Roque · {t("Caderno", "Notebook")}</span>
           <Link href={rota(l, "/contato/")} className="link-linha">
-            {t("Comentar por mensagem", "Reply by message")} <span className="seta">→</span>
+            {t("Comentar por mensagem", "Reply by message")}<Icone nome="seta-direita" className="seta" />
           </Link>
         </div>
       </div>

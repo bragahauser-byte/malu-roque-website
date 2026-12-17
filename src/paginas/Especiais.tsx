@@ -10,6 +10,7 @@ import { fotos, fotosEn } from "@/content/fotos";
 import { destinosEm, fechoEm, intercambiosEm } from "@/content/viagens";
 import { discosEm } from "@/content/discos";
 import { rota, tradutor, type Lingua } from "@/lib/lingua";
+import { Icone } from "@/components/Icone";
 
 /** O caminho de migalhas do topo dos especiais: "Caderno · Especial · …". */
 function Kicker({ l, tema }: { l: Lingua; tema: string }) {
@@ -75,7 +76,7 @@ export function Destinos({ l }: { l: Lingua }) {
         <div className="grade">
           <div className="continuar">
             <Link href={rota(l, "/caderno/intercambios/")} className="botao">
-              {t("Os dois intercâmbios: Londres e Milão", "The two exchanges: London and Milan")} <span className="seta">→</span>
+              {t("Os dois intercâmbios: Londres e Milão", "The two exchanges: London and Milan")}<Icone nome="seta-direita" className="seta" />
             </Link>
             <Link href={rota(l, "/caderno/")} className="ui link-linha">
               {t("Voltar ao caderno", "Back to the notebook")}
@@ -152,7 +153,7 @@ export function Discos({ l }: { l: Lingua }) {
         <div className="grade">
           <div className="continuar">
             <Link href={rota(l, "/caderno/destinos/")} className="botao">
-              {t("Doze países, doze janelas", "Twelve countries, twelve windows")} <span className="seta">→</span>
+              {t("Doze países, doze janelas", "Twelve countries, twelve windows")}<Icone nome="seta-direita" className="seta" />
             </Link>
             <Link href={rota(l, "/caderno/")} className="ui link-linha">
               {t("Voltar ao caderno", "Back to the notebook")}
@@ -321,7 +322,7 @@ export function Intercambios({ l }: { l: Lingua }) {
           <p className="fecho__texto lead revelar">{fechoEm(l)}</p>
           <div className="fecho__links revelar">
             <Link href={rota(l, "/caderno/destinos/")} className="botao">
-              {t("Doze países, doze janelas", "Twelve countries, twelve windows")} <span className="seta">→</span>
+              {t("Doze países, doze janelas", "Twelve countries, twelve windows")}<Icone nome="seta-direita" className="seta" />
             </Link>
             <Link href={rota(l, "/caderno/")} className="ui link-linha">
               {t("Voltar ao caderno", "Back to the notebook")}

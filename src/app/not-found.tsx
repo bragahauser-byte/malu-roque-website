@@ -1,6 +1,7 @@
 import Link from "next/link";
 import { Arco } from "@/components/Arco";
 import { Obra } from "@/components/Obra";
+import { Icone } from "@/components/Icone";
 
 /** 404: uma só página para os dois idiomas (o GitHub Pages serve o mesmo arquivo para qualquer endereço). */
 export default function NaoEncontrado() {
@@ -22,10 +23,10 @@ export default function NaoEncontrado() {
         </p>
         <div className="nao-encontrado__botoes">
           <Link href="/" className="botao botao--cheio">
-            Voltar ao início <span className="seta">→</span>
+            <Icone nome="seta-esquerda" className="seta seta--antes" />Voltar ao início
           </Link>
           <Link href="/en/" className="botao" lang="en" hrefLang="en">
-            Back to the start <span className="seta">→</span>
+            <Icone nome="seta-esquerda" className="seta seta--antes" />Back to the start
           </Link>
         </div>
       </div>

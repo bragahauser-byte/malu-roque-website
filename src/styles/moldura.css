@@ -60,10 +60,12 @@
 }
 .passagem-botao:active, .cabecalho__abrir:active { transform: scale(0.98); }
 .cabecalho__abrir { display: none; }
-.cabecalho__abrir-icone { display: grid; gap: 5px; width: 18px; }
-.cabecalho__abrir-icone i { display: block; height: 2px; background: currentColor; border-radius: 2px; transition: transform 0.24s var(--ease); }
-.cabecalho--aberto .cabecalho__abrir-icone i:first-child { transform: translateY(3.5px) rotate(45deg); }
-.cabecalho--aberto .cabecalho__abrir-icone i:last-child { transform: translateY(-3.5px) rotate(-45deg); }
+/* menu ↔ fechar: os dois ícones Feather no mesmo lugar, um some e o outro aparece */
+.cabecalho__abrir-icone { display: grid; font-size: 1rem; }
+.cabecalho__abrir-icone .icone { grid-area: 1 / 1; width: 1.25em; height: 1.25em; vertical-align: 0; transition: opacity 0.2s var(--ease), transform 0.24s var(--ease); }
+.cabecalho__icone-fechar { opacity: 0; transform: rotate(-45deg) scale(0.8); }
+.cabecalho--aberto .cabecalho__icone-menu { opacity: 0; transform: rotate(45deg) scale(0.8); }
+.cabecalho--aberto .cabecalho__icone-fechar { opacity: 1; transform: none; }
 
 /* ── Troca de idioma PT | EN ──────────────────────────────────
    Uma pílula com o contorno dos botões; o idioma atual fica num campo de

@@ -4,6 +4,7 @@ import { Postal } from "@/components/Postal";
 import { BotaoWhatsapp } from "@/components/BotaoWhatsapp";
 import { dados, site } from "@/content/site";
 import { tradutor, type Lingua } from "@/lib/lingua";
+import { Icone } from "@/components/Icone";
 
 export const metadadosContato = (l: Lingua): Metadata =>
   l === "en"
@@ -90,7 +91,7 @@ export function Contato({ l }: { l: Lingua }) {
                 <span className="linha__ano contato__rede-nome rotulo">{r.rotulo}</span>
                 <span className="linha__titulo contato__usuario">{r.usuario}</span>
                 <span className="linha__seta" aria-hidden="true">
-                  ↗
+                  <Icone nome="seta-diagonal" />
                 </span>
               </a>
             </li>

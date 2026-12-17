@@ -2,6 +2,7 @@
 
 import { whatsappUrl } from "@/content/site";
 import { useLingua } from "@/lib/useLingua";
+import { Icone } from "@/components/Icone";
 
 /**
  * Botão de WhatsApp. Abre a conversa com a mensagem pré-preenchida
@@ -21,7 +22,7 @@ export function BotaoWhatsapp({ cheio = false, texto }: { cheio?: boolean; texto
   }
   return (
     <a className={classe} href={url} target="_blank" rel="noopener noreferrer">
-      {texto ?? t("Conversar pelo WhatsApp", "Message on WhatsApp")} <span className="seta" aria-hidden="true">↗</span>
+      {texto ?? t("Conversar pelo WhatsApp", "Message on WhatsApp")}<Icone nome="seta-diagonal" className="seta" />
       <span className="sr-only">{t(" (abre o WhatsApp em uma nova aba)", " (opens WhatsApp in a new tab)")}</span>
     </a>
   );

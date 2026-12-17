@@ -7,6 +7,7 @@ import { navegacao, site } from "@/content/site";
 import { rota } from "@/lib/lingua";
 import { useLingua } from "@/lib/useLingua";
 import { TrocaIdioma } from "./TrocaIdioma";
+import { Icone } from "@/components/Icone";
 
 /**
  * CABEÇALHO (v7)
@@ -96,8 +97,8 @@ export function Cabecalho() {
           <button ref={botao} className="cabecalho__abrir" aria-expanded={aberto} aria-controls="folha-menu" onClick={() => setAberto((v) => !v)}>
             <span className="cabecalho__abrir-texto">{aberto ? t("Fechar", "Close") : "Menu"}</span>
             <span className="cabecalho__abrir-icone" aria-hidden="true">
-              <i />
-              <i />
+              <Icone nome="menu" className="cabecalho__icone-menu" />
+              <Icone nome="fechar" className="cabecalho__icone-fechar" />
             </span>
           </button>
         </div>

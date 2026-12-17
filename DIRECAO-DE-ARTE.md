@@ -420,3 +420,8 @@ Caderno.
 - v7: *Olhos fechados* (Redon, Orsay) em "Se fosse uma experiência" foi mantido por ser arquivo enviado por ela; é melancólico. Confirmar se fica.
 - v7: revisar a versão em inglês e as mensagens dos post-its.
 
+
+## Ícones e formas dos temas (dez/2026)
+
+- **Ícones:** um só sistema, `src/components/Icone.tsx`: Feather Icons com traço 2,2, pontas e junções arredondadas, traçados exportados da seleção do Gabriel no Figma (arquivo Mindflow, página "portfolio", nós 640:2102–640:2130). Nenhuma seta em caractere de texto. A direção segue a função: → avança ou leva a outra página/seção, ← volta, ↓ desce na mesma página, ↗ sai do site; menu/fechar na folha do celular. Caixa de 1,2em com o texto (`.icone`), 0,4em entre texto e ícone (`.seta`, `.seta--antes`).
+- **Formas dos Temas de atuação:** `src/components/FormaTema.tsx`. Coleção de seis formas (círculo, losango, quadrado, estrela, meia-lua, gota) na mesma caixa de 32, com a mesma luz (alto à esquerda), três tons de uma cor (luz, cor do site, sombra da cor), um brilho pequeno e sombra projetada tingida pela própria cor. Sem contorno. Tamanhos ajustados pelo peso visual, não pela área. Cores: lilás, amarelo, menta, rosa, amarelo, lilás (vizinhos nunca repetem). Referência de acabamento: Guaracava (volume, sombra delicada), sem copiar desenhos.

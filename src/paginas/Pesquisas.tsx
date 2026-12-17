@@ -6,6 +6,7 @@ import { Arco } from "@/components/Arco";
 import { creditoObra } from "@/content/arte";
 import { perfilEm } from "@/content/perfil";
 import { tradutor, type Lingua } from "@/lib/lingua";
+import { Icone } from "@/components/Icone";
 
 export const metadadosPesquisas = (l: Lingua): Metadata =>
   l === "en"
@@ -88,7 +89,7 @@ export function Pesquisas({ l }: { l: Lingua }) {
               </ul>
               {p.link ? (
                 <a className="botao botao--cheio revelar" href={p.link.url} target="_blank" rel="noopener noreferrer">
-                  {p.link.rotulo} <span className="seta" aria-hidden="true">↗</span>
+                  {p.link.rotulo}<Icone nome="seta-diagonal" className="seta" />
                 </a>
               ) : (
                 <p className="ui suave revelar">{t("O texto completo não está disponível online.", "The full text is not available online.")}</p>
