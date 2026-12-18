@@ -23,7 +23,7 @@
   position: relative; display: inline-flex; align-items: center;
   min-height: var(--controle); padding: 0 var(--controle-pad-sm);
   font: var(--peso-medium) var(--t-nav) / var(--lh-controle) var(--gotham); letter-spacing: var(--controle-espaco-caixa); text-transform: uppercase;
-  border-radius: 999px; isolation: isolate;
+  border-radius: var(--raio-controle); isolation: isolate;
   transition: color 0.18s var(--ease);
 }
 .menu__item::before {
@@ -36,7 +36,7 @@
 .menu__item:hover::before, .menu__item:focus-visible::before { transform: none; opacity: 1; }
 .menu__item--atual { box-shadow: inset 0 0 0 var(--controle-borda) currentColor; }
 .menu__item--atual:hover { box-shadow: none; }
-.menu__item:focus-visible { outline-offset: 2px; border-radius: 999px; }
+.menu__item:focus-visible { outline-offset: 2px; }
 
 .cabecalho__acoes { grid-column: 10 / -1; justify-self: end; display: flex; align-items: center; gap: var(--space-2); }
 
@@ -44,7 +44,7 @@
 .passagem-botao, .cabecalho__abrir {
   display: inline-flex; align-items: center; gap: var(--space-2);
   min-height: var(--controle); padding: 0 var(--controle-pad-sm);
-  border: var(--controle-borda) solid currentColor; border-radius: 999px;
+  border: var(--controle-borda) solid currentColor; border-radius: var(--raio-controle);
   font: var(--peso-medium) var(--t-nav) / var(--lh-controle) var(--gotham); letter-spacing: var(--controle-espaco);
   transition: background-color 0.18s var(--ease), color 0.18s var(--ease), border-color 0.18s var(--ease), transform 0.2s var(--ease);
 }
@@ -73,18 +73,18 @@
 .idioma {
   --largura: 2.75rem;
   position: relative; display: inline-grid; grid-template-columns: repeat(2, var(--largura));
-  height: var(--controle); padding: 2px; border: var(--controle-borda) solid currentColor; border-radius: 999px;
+  height: var(--controle); padding: 2px; border: var(--controle-borda) solid currentColor; border-radius: var(--raio-controle);
   font: var(--peso-medium) var(--t-nav) / var(--lh-controle) var(--gotham); letter-spacing: var(--controle-espaco-caixa);
   isolation: isolate;
 }
 .idioma__campo {
   position: absolute; z-index: -1; top: 2px; bottom: 2px; left: 2px; width: var(--largura);
-  border-radius: 999px; background: var(--texto);
+  border-radius: var(--raio-dentro); background: var(--texto);
   transition: transform 0.42s cubic-bezier(0.64, 0.02, 0.18, 1), background-color 0.18s var(--ease);
 }
 .idioma--en .idioma__campo { transform: translateX(var(--largura)); }
 .idioma__opcao {
-  position: relative; display: grid; place-items: center; border-radius: 999px;
+  position: relative; display: grid; place-items: center; border-radius: var(--raio-dentro);
   padding-left: 0.08em; /* compensa o espaçamento da caixa-alta */
   transition: color 0.3s var(--ease);
 }
@@ -100,7 +100,7 @@
 }
 .idioma a.idioma__opcao:focus-visible { outline: 2px solid var(--foco); outline-offset: 2px; }
 /* na folha do menu: a mesma pílula, só mais alta (alvo de 48) */
-.idioma--grande { --largura: 3.5rem; height: var(--botao); }
+.idioma--grande { --largura: 3.5rem; height: var(--botao); --raio-controle: var(--raio-botao); --raio-dentro: calc(var(--raio-botao) - 2px - var(--controle-borda)); }
 
 /* Tablet e celular (v7): o nome à esquerda, o menu à direita. A troca de
    idioma entra na folha do menu. */
@@ -137,20 +137,28 @@
 html.menu-aberto { overflow: hidden; }
 
 /* ── Rodapé ────────────────────────────────────────────────── */
-/* v10 (rodada 7): o rodapé tem o MESMO fundo do lado em que a pessoa está
-   (creme no visível, verde no simbólico). Sem faixa de contraste: só um fio
-   sutil e o respiro de seção separam o rodapé do conteúdo. */
+/* v11 (rodada 9): o rodapé tem o MESMO fundo do lado em que a pessoa está
+   (creme no visível, verde no simbólico); nenhuma superfície nova.
+   - RESPIRO: antes dele, uma pausa maior que a de seção (--respiro-rodape,
+     240/192/160/128, ver tokens.css).
+   - ENCERRAMENTO: uma frase em Gotham Condensed com uma imagem entre as
+     palavras, na altura das maiúsculas (princípio do rodapé da obama.org,
+     "Donate [imagem] Today"), e um complemento em corpo de leitura.
+   - LINHAS: só UM fio de 1 px, dentro da grade (respeita margens e
+     colunas), entre o encerramento e as informações. Nada de borda na
+     largura da tela nem régua de 4 px. */
 .rodape {
-  margin-top: var(--secao);
+  margin-top: var(--respiro-rodape);
   color: var(--tx-corpo);
-  border-top: 1px solid var(--linha);
-  padding-block: var(--secao-cab) var(--space-8);
+  padding-bottom: var(--space-8);
 }
-.rodape__topo { row-gap: var(--space-8); align-items: end; padding-bottom: var(--space-16); }
-.rodape__convite { grid-column: 1 / span 7; font-size: var(--t-h1); }
-.rodape__cta { grid-column: 9 / -1; display: flex; flex-wrap: wrap; align-items: center; gap: var(--space-4) var(--space-6); justify-self: end; }
+.rodape__topo { row-gap: var(--space-6); padding-bottom: var(--space-16); container-type: inline-size; }
+.rodape .rodape__frase { grid-column: 1 / -1; font-size: min(var(--t-display), calc(100cqi / var(--medida, 12))); line-height: var(--lh-display); text-wrap: nowrap; }
+.rodape .rodape__frase .frase__img { height: 0.72em; }
+.rodape__complemento { grid-column: 1 / span 6; font-family: var(--serif); font-size: var(--t-corpo-g); line-height: var(--lh-lead); color: var(--tx-secundario); }
+.rodape__cta { grid-column: 9 / -1; align-self: end; display: flex; flex-wrap: wrap; align-items: center; gap: var(--space-4) var(--space-6); justify-self: end; }
 .rodape__grade { row-gap: var(--space-12); }
-.rodape__grade::before { content: ""; grid-column: 1 / -1; height: 4px; background: var(--regua); margin-bottom: var(--space-2); }
+.rodape__grade::before { content: ""; grid-column: 1 / -1; height: 1px; background: var(--linha); margin-bottom: var(--space-4); }
 .rodape__col { grid-column: span 2; display: grid; gap: var(--space-3); align-content: start; }
 .rodape__col--id { grid-column: 1 / span 6; }
 .rodape__lado { margin-top: var(--space-4); }
@@ -159,19 +167,20 @@ html.menu-aberto { overflow: hidden; }
 .rodape__col ul li + li { margin-top: var(--space-2); }
 .rodape__col a:hover { text-decoration: underline; text-underline-offset: 0.25em; }
 .rodape__suave { color: var(--texto-suave); }
-.rodape__nota { margin-top: var(--space-16); padding-top: var(--space-6); border-top: 1px solid var(--linha); row-gap: var(--space-3); color: var(--tx-meta); align-items: baseline; }
+.rodape__nota { margin-top: var(--space-16); row-gap: var(--space-3); color: var(--tx-meta); align-items: baseline; }
 .rodape__nota > p:first-child { grid-column: 1 / span 7; }
 /* assinatura de desenvolvimento: mesma linha, mesmo corpo, sem competir com o registro profissional */
 .rodape__autoria { grid-column: 9 / -1; justify-self: end; text-align: right; }
 .rodape__autoria .link-linha { color: var(--tx-secundario); }
 
 @media (max-width: 1023px) {
-  .rodape__convite, .rodape__cta { grid-column: 1 / -1; justify-self: start; }
+  .rodape__complemento, .rodape__cta { grid-column: 1 / -1; justify-self: start; }
   .rodape__col--id { grid-column: 1 / -1; }
   .rodape__nota > p:first-child, .rodape__autoria { grid-column: 1 / -1; justify-self: start; text-align: left; }
 }
 @media (max-width: 639px) {
   .rodape__col { grid-column: span 4; }
+  .rodape .rodape__frase { font-size: var(--t-frase); text-wrap: balance; }
 }
 
 /* ── Peças comuns ──────────────────────────────────────────── */

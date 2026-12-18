@@ -13,9 +13,9 @@ import { fonteImagem } from "@/lib/imagens";
  */
 export type ParteFrase = string | { img: ChaveFoto | ChaveArte; forma?: "arco" | "pilula" | "circulo" | "retangulo"; largura?: number };
 
-export function Frase({ partes, como: Tag = "p", className = "", id }: { partes: ParteFrase[]; como?: "p" | "h2" | "h3"; className?: string; id?: string }) {
+export function Frase({ partes, como: Tag = "p", className = "", id, style }: { partes: ParteFrase[]; como?: "p" | "h2" | "h3"; className?: string; id?: string; style?: React.CSSProperties }) {
   return (
-    <Tag className={`frase ${className}`} id={id}>
+    <Tag className={`frase ${className}`} id={id} style={style}>
       {partes.map((p, i) =>
         typeof p === "string" ? (
           <span key={i}>{p} </span>

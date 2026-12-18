@@ -183,6 +183,7 @@
      --ritmo-cartoes entre linhas de cartões 64      48         48      40
      conteúdo → rodapé = --secao (margem de cima do rodapé).               */
   --secao: 10rem;
+  --respiro-rodape: 15rem; /* 240: a pausa antes do rodapé (1,5 × seção) */
   --secao-cab: 5rem;
   --bloco: 6rem;
   --abertura: 5rem;
@@ -217,6 +218,15 @@
      discreto = contorno na cor da linha. Selecionado = campo cheio. */
   --controle: 2.5rem;                                /* 40 */
   --controle-borda: 1.5px;
+  /* CANTOS (v11, rodada 9): o desenho dos controles era uma superelipse
+     (corner-shape), que só o Chrome sabe desenhar; no Safari do iPhone e no
+     Firefox ela virava uma pílula redonda: o "segundo botão" do celular.
+     Agora o canto é um raio comum, igual em todos os navegadores, medido
+     sobre a superelipse do desktop (menor diferença de área: raio = 0,41 da
+     altura). O raio acompanha a altura: 48 → 20, 40 → 16, 44 (toque) → 18. */
+  --raio-botao: calc(var(--botao) * 0.41);
+  --raio-controle: calc(var(--controle) * 0.41);
+  --raio-dentro: calc(var(--raio-controle) - 2px - var(--controle-borda)); /* campo interno (idioma, Mesa | Lista): 2 px de folga dentro do contorno */
   --controle-pad: 1.5rem;                            /* 24: lateral do botão */
   --controle-pad-sm: 1rem;                           /* 16: lateral do controle */
   --controle-espaco: 0.02em;                         /* caixa normal */
@@ -318,13 +328,13 @@
 }
 
 /* Degraus do ritmo vertical (ver o quadro no :root) */
-@media (max-width: 1279px) { :root { --secao: 8rem; --secao-cab: 4rem; --bloco: 5rem; --abertura: 4rem; --ritmo-cartoes: 3rem; } }
-@media (max-width: 1023px) { :root { --bloco: 4rem; --abertura: 3rem; --ritmo-texto: 1.25rem; } }
-@media (max-width: 639px) { :root { --secao: 6rem; --secao-cab: 3rem; --abertura: 2.5rem; --ritmo-midia: 0.75rem; --ritmo-cartoes: 2.5rem; } }
+@media (max-width: 1279px) { :root { --respiro-rodape: 12rem; --secao: 8rem; --secao-cab: 4rem; --bloco: 5rem; --abertura: 4rem; --ritmo-cartoes: 3rem; } }
+@media (max-width: 1023px) { :root { --respiro-rodape: 10rem; --bloco: 4rem; --abertura: 3rem; --ritmo-texto: 1.25rem; } }
+@media (max-width: 639px) { :root { --respiro-rodape: 8rem; --secao: 6rem; --secao-cab: 3rem; --abertura: 2.5rem; --ritmo-midia: 0.75rem; --ritmo-cartoes: 2.5rem; } }
 
 /* Toque: controles com 44 px de altura (alvo confortável para o dedo) */
 @media (pointer: coarse) {
-  :root { --controle: 2.75rem; }
+  :root { --controle: 2.75rem; --raio-controle: calc(var(--controle) * 0.41); --raio-dentro: calc(var(--raio-controle) - 2px - var(--controle-borda)); }
 }
 /* Tablet: 8 colunas */
 @media (max-width: 1023px) {

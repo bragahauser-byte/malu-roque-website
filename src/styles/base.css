@@ -53,7 +53,7 @@ strong { font-weight: 700; }
 .pular {
   position: fixed; top: var(--space-3); left: var(--space-3); z-index: 200;
   display: inline-flex; align-items: center;
-  min-height: var(--controle); padding: 0 var(--controle-pad-sm); border-radius: 999px;
+  min-height: var(--controle); padding: 0 var(--controle-pad-sm); border-radius: var(--raio-controle);
   background: var(--texto); color: var(--fundo);
   font: var(--peso-medium) var(--t-botao) / var(--lh-controle) var(--gotham); letter-spacing: var(--controle-espaco);
   transform: translateY(-200%);
@@ -157,7 +157,7 @@ strong { font-weight: 700; }
 .botao {
   display: inline-flex; align-items: center; justify-content: center; gap: var(--space-2);
   min-height: var(--botao); padding: 0 var(--controle-pad);
-  border: var(--controle-borda) solid currentColor; border-radius: 999px;
+  border: var(--controle-borda) solid currentColor; border-radius: var(--raio-botao);
   font: var(--peso-medium) var(--t-botao) / var(--lh-controle) var(--gotham); letter-spacing: var(--controle-espaco);
   text-align: center;
   transition: background-color 0.2s var(--ease), color 0.2s var(--ease), border-color 0.2s var(--ease), transform 0.2s var(--ease);
@@ -178,14 +178,8 @@ strong { font-weight: 700; }
 .botao:not([aria-disabled="true"]):hover .seta { transform: translateX(4px); }
 .botao:not([aria-disabled="true"]):hover .seta--antes { transform: translateX(-4px); }
 
-/* Cantos: a pílula vira uma superelipse onde o navegador sabe desenhar
-   (corner-shape); nos outros, continua a pílula redonda. */
-@supports (corner-shape: superellipse(1.4)) {
-  .botao, .pular, .passagem-botao, .cabecalho__abrir, .menu__item, .menu__item::before,
-  .idioma, .idioma__campo, .idioma__opcao, .idioma a.idioma__opcao::before,
-  .caderno-indice__modos, .caderno-indice__modos button, .caderno-indice__filtro,
-  .portal__acao, .etiquetas-linha li { corner-shape: superellipse(1.4); }
-}
+/* Cantos: um raio comum (--raio-botao, --raio-controle; ver tokens.css),
+   o mesmo em todos os navegadores e em todas as telas. Sem corner-shape. */
 
 /* Links no texto: cor própria + sublinhado fino. Hover não depende só da cor:
    o campo de destaque entra por trás da palavra (o mesmo gesto do menu). */
@@ -249,7 +243,7 @@ html:not([data-mundo="simbolico"]) .so-simbolico { display: none !important; }
    desses títulos (o *asterisco* do componente Palavras) muda de peso, não
    de família: Bold → Light.
    display/página 56→160 · h1 40→80 · h2 32→56 (tokens.css)           */
-.capa__titulo, .abertura__titulo, .contato__titulo, .texto-pagina__titulo, .rodape__convite,
+.capa__titulo, .abertura__titulo, .contato__titulo, .texto-pagina__titulo,
 .vitrine__nome, .capitulo__lugar, .pesquisa__titulo, .linha .contato__usuario, .ficha-disco__titulo,
 .secao-cabeca__titulo:not(.rotulo):not(.vitrine__total), .universo__frase, .t-display, .t-h1, .t-h2 {
   font-family: var(--gotham);
@@ -264,9 +258,9 @@ html:not([data-mundo="simbolico"]) .so-simbolico { display: none !important; }
   hyphens: manual;
 }
 .capa__titulo, .abertura__titulo, .contato__titulo, .t-display { font-size: var(--t-display); line-height: var(--lh-display); letter-spacing: var(--tr-display); }
-.texto-pagina__titulo, .rodape__convite, .vitrine__nome, .capitulo__lugar, .universo__frase, .t-h1 { line-height: var(--lh-h1); }
+.texto-pagina__titulo, .vitrine__nome, .capitulo__lugar, .universo__frase, .t-h1 { line-height: var(--lh-h1); }
 .secao-cabeca__titulo:not(.rotulo):not(.vitrine__total), .pesquisa__titulo, .linha .contato__usuario, .ficha-disco__titulo, .t-h2 { line-height: var(--lh-h2); letter-spacing: var(--tr-h2); }
-:is(.capa__titulo, .abertura__titulo, .contato__titulo, .texto-pagina__titulo, .rodape__convite, .secao-cabeca__titulo, .pesquisa__titulo, .universo__frase, .t-display, .t-h1, .t-h2) em {
+:is(.capa__titulo, .abertura__titulo, .contato__titulo, .texto-pagina__titulo, .secao-cabeca__titulo, .pesquisa__titulo, .universo__frase, .t-display, .t-h1, .t-h2) em {
   font-style: normal;
   font-weight: var(--peso-light);
 }
@@ -277,7 +271,7 @@ html:not([data-mundo="simbolico"]) .so-simbolico { display: none !important; }
    o rótulo que abre cada página ganham a cor de destaque; no visível,
    eles ficam no primário e a hierarquia vem só de peso e tamanho.
    A linguagem também muda (components/Lado.tsx). */
-[data-mundo="simbolico"] :is(.capa__titulo, .abertura__titulo, .contato__titulo, .texto-pagina__titulo, .secao-cabeca__titulo, .pesquisa__titulo, .universo__frase, .rodape__convite) em { color: var(--tx-destaque); }
+[data-mundo="simbolico"] :is(.capa__titulo, .abertura__titulo, .contato__titulo, .texto-pagina__titulo, .secao-cabeca__titulo, .pesquisa__titulo, .universo__frase) em { color: var(--tx-destaque); }
 [data-mundo="simbolico"] :is(.abertura__kicker, .capa__kicker) { color: var(--tx-destaque); }
 
 /* ── Medida de leitura PELA GRADE (v10, rodada 8) ─────────────

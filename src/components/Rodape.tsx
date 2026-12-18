@@ -7,18 +7,53 @@ import { useLingua } from "@/lib/useLingua";
 import { BotaoWhatsapp } from "./BotaoWhatsapp";
 import { BotaoPassagem } from "./Passagem";
 import { Lado } from "./Lado";
+import { Frase, type ParteFrase } from "./Frase";
 
-/** Rodapé: um campo de cor sólida, a grade de sempre, o registro profissional e a troca de lado. */
+/**
+ * Largura da frase em "em" (medida na Gotham Condensed Bold em caixa-alta:
+ * ≈ 0,47 em por caractere, espaços incluídos, mais as imagens). No desktop a
+ * letra é o menor entre o display e o que cabe numa linha (como "Donate
+ * [imagem] Today" na referência); no celular a frase quebra normalmente.
+ */
+function medida(partes: ParteFrase[]) {
+  return partes.reduce<number>((m, p) => m + (typeof p === "string" ? (p.length + 1) * 0.47 : (p.largura ?? 1.6) + 0.3), 0).toFixed(2);
+}
+
+/** Rodapé: o fundo do lado atual, uma frase de encerramento com imagem, a grade de sempre, o registro profissional e a troca de lado. */
 export function Rodape() {
   const { l, t } = useLingua();
   const s = dados(l);
+  const encerramentos: [string, ParteFrase[]][] = [
+    [
+      "visivel",
+      l === "en"
+        ? ["Until the", { img: "milao-canal", forma: "retangulo", largura: 1.5 }, "next conversation."]
+        : ["Até a", { img: "milao-canal", forma: "retangulo", largura: 1.5 }, "próxima conversa."],
+    ],
+    [
+      "simbolico",
+      l === "en"
+        ? ["The dream", { img: "redon-olhos-fechados-tela", forma: "arco", largura: 1.1 }, "goes on."]
+        : ["O sonho", { img: "redon-olhos-fechados-tela", forma: "arco", largura: 1.1 }, "continua."],
+    ],
+  ];
   return (
     <footer className="rodape">
+      {/* ENCERRAMENTO EDITORIAL (rodada 9; princípio do rodapé da obama.org,
+          "Donate [imagem] Today"): uma frase curta em que a imagem entra entre
+          as palavras, na altura das maiúsculas, e um complemento em corpo de
+          leitura. Cada lado fecha com a própria voz. */}
       <div className="rodape__topo grade">
-        <p className="rodape__convite">
+        {encerramentos.map(([lado, partes]) => (
+          <Frase key={lado} className={`rodape__frase so-${lado}`} partes={partes} style={{ "--medida": medida(partes) } as React.CSSProperties} />
+        ))}
+        <p className="rodape__complemento">
           <Lado
-            v={<>{t("Para agendar ou tirar dúvidas, ", "To book a session or ask a question, ")}<em>{t("escreva.", "write.")}</em></>}
-            s={<>{t("Se alguma imagem ficou com você, ", "If an image stayed with you, ")}<em>{t("escreva.", "write.")}</em></>}
+            v={t(
+              "Atendimento online em Psicologia Analítica, em português e em inglês. Para agendar ou tirar dúvidas, escreva.",
+              "Online sessions in Analytical Psychology, in Portuguese and in English. To book a session or ask a question, write.",
+            )}
+            s={t("Se alguma imagem ficou com você, escreva.", "If an image stayed with you, write.")}
           />
         </p>
         <div className="rodape__cta">

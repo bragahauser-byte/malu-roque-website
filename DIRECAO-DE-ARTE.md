@@ -671,3 +671,17 @@ de coluna (esquerda e direita), o primeiro bloco de cada item contra a borda
 do item, o cabeçalho e o rodapé contra a margem, e o transbordo. Resultado:
 26.208 medidas, nenhuma fora da linha. Mais a bateria da rodada 6
 (transbordo, espaçamento de texto WCAG, texto a 200 %, contraste).
+
+## Rodada 9 (v11) — botões, rodapé editorial e CDs em 3D
+
+**Botões.** A diferença entre desktop e celular vinha do `corner-shape: superellipse(1.4)`: só o Chrome desenha esse canto; no Safari do iPhone (e no Firefox) a mesma regra caía no `border-radius: 999px` e virava uma pílula redonda. Agora não há `corner-shape` em lugar nenhum: o canto é um raio comum, medido sobre a superelipse do desktop (menor diferença de área: raio = 0,41 da altura). Tokens `--raio-botao` (48 → 20 px), `--raio-controle` (40 → 16 px; 44 no toque → 18 px) e `--raio-dentro` (campo interno do PT|EN e do Mesa|Lista). Todos os controles usam esses tokens; muda só a altura no toque.
+
+**Rodapé.** Princípio do rodapé da obama.org ("Donate [imagem] Today"), com o componente `Frase` do site: uma frase em Gotham Condensed com uma imagem na altura das maiúsculas, um complemento em Georgia e os contatos. Visível: "Até a [foto de Milão] próxima conversa." + atendimento e convite a escrever. Simbólico: "O sonho [Redon, *Olhos fechados*] continua." + "Se alguma imagem ficou com você, escreva." No desktop a frase fica numa linha (a letra é o menor entre o display e o que cabe); no celular quebra. Linhas: só um fio de 1 px dentro da grade (margens e colunas), entre o encerramento e as informações; saíram a borda na largura da tela e a régua de 4 px. Respiro antes do rodapé: `--respiro-rodape` 240/192/160/128 (1,5 × seção). Fundo: o do lado atual (transparente).
+
+**CDs — desktop/tablet (modo leque).** Estudo do Music Playground da Belinatti em funcionamento (WebGL): capas em pé numa fileira que se abre como um livro; à direita a FRENTE, à esquerda o VERSO (a capa gira continuamente ao atravessar o vão central, ≈ 90° no centro, ≈ 45° na primeira, ≈ 35° nas pontas); as de trás recuam e se afastam do centro; câmera acima; a fileira desliza com impulso ao arrastar; uma etiqueta "álbum · artista" acompanha o mouse; coleção circular. Reconstruído em CSS 3D (sem código nem imagens da referência).
+
+**CDs — celular (modo anel).** Estudo quadro a quadro do vídeo `Downloads/6b141ea13c9caf4b5e1bcd49.mp4`: cartões em pé num anel sobre uma base redonda, vistos de cima (≈ 25°), cada um como um raio do círculo (de perfil na frente, de face nos lados); deslizar gira o anel; o escolhido sobe do anel à frente e à direita, vira de frente e cresce. Aqui com as 15 caixas (24° entre elas).
+
+**A caixa.** Seis faces (frente, verso, duas bordas, topo, base), todas com `backface-visibility: hidden`: o volume aparece para os dois lados (antes só existia a lombada da direita, e a caixa ficava oca girando para a esquerda). Luz calculada por face a partir do giro. O verso é o encarte de trás na cor da capa, com título, artista, faixas conhecidas e ano na tipografia do site (não imita o encarte original). Sem `will-change` (com ele o Chrome não refaz a imagem na escala final e a capa ampliada fica borrada).
+
+**O disco.** Continua sem aparecer: não há foto licenciada da face impressa desses CDs, e a pasta `recursos/albuns` só tem as capas. O campo `disco` em `content/discos.ts` recebe a foto quando ela existir.
