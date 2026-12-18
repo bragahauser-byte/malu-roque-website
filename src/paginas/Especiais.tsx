@@ -131,7 +131,7 @@ export function Discos({ l }: { l: Lingua }) {
             />
           </p>
           <p className="ui suave revelar">
-            {t("Clique numa caixa para escolhê-la, arraste para folhear a estante ou use as setas, na tela ou no teclado. No celular, deslize para girar o anel e toque na caixa da frente para vê-la de perto.", "Click a case to choose it, drag to flip through the shelf, or use the arrows, on screen or on the keyboard. On a phone, swipe to turn the ring and tap the front case to see it up close.")}
+            {t("Clique numa caixa para trazê-la para perto, arraste para folhear a estante ou use as setas, na tela ou no teclado. De perto, arraste para girar a caixa, veja o verso ou abra a tampa. No celular, deslize para girar o anel e toque na caixa da frente.", "Click a case to bring it up close, drag to flip through the shelf, or use the arrows, on screen or on the keyboard. Up close, drag to turn the case, see the back or open the lid. On a phone, swipe to turn the ring and tap the front case.")}
           </p>
         </div>
       </section>
@@ -155,8 +155,8 @@ export function Discos({ l }: { l: Lingua }) {
         <p className="grade creditos__nota ui suave">
           <span>
             {t(
-              "As capas são reproduzidas a partir dos arquivos enviados pela Malu, sem alteração. Os direitos pertencem aos artistas e gravadoras.",
-              "The covers are reproduced, unaltered, from the files provided by Malu. Rights belong to the artists and record labels.",
+              "As capas da ficha são os arquivos enviados pela Malu, sem alteração. As caixas e os discos em 3D usam as digitalizações de cada edição em CD (frente, verso, lombadas, disco e bandeja) do Cover Art Archive, do MusicBrainz. Os direitos pertencem aos artistas e gravadoras.",
+              "The covers in the record notes are the files provided by Malu, unaltered. The 3D cases and discs use scans of each CD edition (front, back, spines, disc and tray) from the MusicBrainz Cover Art Archive. Rights belong to the artists and record labels.",
             )}
           </span>
         </p>

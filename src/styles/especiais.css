@@ -209,14 +209,14 @@ html:not(.js) .aviao__persiana { transform: translateY(-100%); }
 @media (max-width: 1023px) { .fecho__texto, .fecho__links { grid-column: 1 / -1; } }
 .continuar { border-top: 1px solid var(--linha); padding-top: var(--space-8); }
 
-/* ── Estante de CDs (v12, rodada 10: 3D real em WebGL) ────────
+/* ── Estante de CDs (v13, rodada 11: caixas físicas em WebGL) ──
    A cena é desenhada pelo Three.js (lib/estante3d.ts) num <canvas> que
    ocupa o palco; o fundo do canvas é transparente (o da página aparece).
    - LEQUE (≥ 640): a composição do Music Playground da Belinatti.
    - ANEL (< 640): a base redonda com as caixas em pé, do vídeo de referência.
    O palco tem proporção fixa (sem salto de layout enquanto a cena carrega).
    --base-anel e --sombra-estante: cores lidas pela cena, por lado do site. */
-.colecao { container-type: inline-size; display: grid; grid-template-columns: repeat(var(--cols), minmax(0, 1fr)); column-gap: var(--calha); row-gap: var(--space-6); align-items: start; }
+.colecao { position: relative; container-type: inline-size; display: grid; grid-template-columns: repeat(var(--cols), minmax(0, 1fr)); column-gap: var(--calha); row-gap: var(--space-6); align-items: start; }
 .estante {
   grid-column: 1 / -1; position: relative; overflow: hidden;
   --base-anel: #efe8d6; --sombra-estante: 0.16;
@@ -238,17 +238,31 @@ html:not(.js) .aviao__persiana { transform: translateY(-100%); }
 .estante__plana img { width: 100%; height: 100%; object-fit: cover; }
 .estante__plana button[aria-pressed="true"] { outline: 2px solid var(--texto); outline-offset: 3px; }
 
-/* celular, disco aberto: voltar à coleção (o ✕ do vídeo, com texto) */
-.estante__fechar {
-  position: absolute; top: var(--space-3); left: var(--space-3); z-index: 2;
-  display: inline-flex; align-items: center; gap: var(--space-2);
-  min-height: var(--controle); padding: 0 var(--controle-pad-sm);
-  border-radius: var(--raio-controle); background: var(--texto); color: var(--fundo);
-  font: var(--peso-medium) var(--t-botao) / var(--lh-controle) var(--gotham); letter-spacing: var(--controle-espaco);
+/* disco em destaque: voltar, verso, abrir a caixa (sobre a cena, no alto) */
+.estante__foco {
+  position: absolute; top: var(--space-3); left: var(--space-3); right: var(--space-3); z-index: 2;
+  grid-row: 1; display: flex; flex-wrap: wrap; gap: var(--space-2);
+  pointer-events: none;
   animation: estante-chega 400ms 200ms var(--ease) both;
 }
+.estante__botao {
+  pointer-events: auto;
+  display: inline-flex; align-items: center; gap: var(--space-2);
+  min-height: var(--controle); padding: 0 var(--controle-pad-sm);
+  border: 1px solid color-mix(in srgb, var(--texto) 24%, transparent);
+  border-radius: var(--raio-controle); background: var(--fundo); color: var(--texto);
+  font: var(--peso-medium) var(--t-botao) / var(--lh-controle) var(--gotham); letter-spacing: var(--controle-espaco);
+  cursor: pointer;
+}
+.estante__botao--forte { background: var(--texto); color: var(--fundo); border-color: var(--texto); }
+.estante__botao[aria-pressed="true"] { border-color: var(--texto); }
+.estante__botao:focus-visible { outline: 2px solid var(--foco); outline-offset: 2px; }
+.ficha-disco__edicao { margin-top: var(--space-4); }
+.ficha-disco__edicao a { color: inherit; text-decoration: underline; text-underline-offset: 0.2em; }
 .colecao__abrir { margin-left: var(--space-2); }
 @media (max-width: 639px) {
+  /* no celular os botões do destaque ficam logo abaixo da cena, sem cobrir a capa */
+  .estante__foco { position: static; grid-column: 1 / -1; grid-row: auto; margin-top: calc(-1 * var(--space-3)); }
   .colecao__controles { flex-wrap: wrap; row-gap: var(--space-4); }
   .colecao__abrir { flex-basis: 100%; margin-left: 0; }
 }
@@ -303,7 +317,7 @@ html:not(.js) .aviao__persiana { transform: translateY(-100%); }
   .ficha-disco__faixas { grid-column: 1 / -1; grid-row: auto; }
 }
 @media (prefers-reduced-motion: reduce) {
-  .ficha-disco, .estante__tela, .estante__fechar { transition: none; animation: none; }
+  .ficha-disco, .estante__tela, .estante__foco { transition: none; animation: none; }
 }
 
 /* o numeral grande à direita da cabeça de seção ("destinations/ 25" na referência) */

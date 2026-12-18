@@ -694,3 +694,15 @@ do item, o cabeçalho e o rodapé contra a margem, e o transbordo. Resultado:
 - **Celular (< 640):** anel do vídeo de referência: base redonda (cor por lado: `--base-anel`) com as caixas em pé; a caixa da vez sobe e encara a pessoa. Tocar nela (ou "Ver este disco") a traz para perto, grande; "Voltar à coleção" (ou Esc) devolve.
 - **Discos:** geometria pronta (anel com furo, espessura, borda), mas só aparecem com foto verdadeira no campo `disco` de `content/discos.ts`. Hoje nenhuma; não há arte inventada.
 - **Acessibilidade:** setas, Home/End, Enter/Esc; lista escondida de botões (aria-pressed) para leitor de tela; movimento reduzido = troca instantânea; sem WebGL = grade de capas clicáveis.
+
+## Rodada 11 (v13): a estante refeita como objetos físicos
+
+A v12 foi reprovada (fileira de capas, frentes de um lado e versos do outro, sem discos). Refeita do modelo à cena:
+
+- **Artes da edição em CD**: para cada disco, digitalizações da MESMA edição (frente, verso com as duas lombadas, face do disco e, em 6 discos, a arte sob a bandeja), do Cover Art Archive / MusicBrainz. Fontes, edição escolhida e o que faltou em `src/content/cds.json`; arquivos em `public/img/cds/<disco>/`. Discogs só para conferência (as condições de uso não permitem republicar). Nada gerado ou inventado.
+- **A caixa** (`src/lib/estante3d.ts`): jewel case 142 × 125 × 10,4 mm. Tampa e base de acrílico (corpo levíssimo + reflexo somado de um "estúdio" com réguas de luz laterais: de frente a capa fica legível, inclinada a caixa pega o brilho vertical), encarte de 120 mm por dentro da tampa, encarte de trás dobrado (verso no fundo, lombadas nas laterais, com a tipografia original), bandeja preta com cubo central (ou transparente com a arte da bandeja), pinos da dobradiça. A tampa abre na dobradiça.
+- **O CD**: anel de 120 mm com furo de 15 mm, borda, face impressa (foto da mídia, recortada no círculo) e face de dados prateada iridescente. Proporção real (não vira vinil).
+- **Desktop (leque)**: a linguagem da Belinatti, mas com as FRENTES visíveis dos dois lados (espelhados, nada de "versos de um lado"); cada caixa em pé, girada para fora, as de trás em camadas, o CD de cada uma em pé atrás dela saindo pelo lado de fora; vão no centro. Cinco caixas de cada lado, as outras entram ao folhear. Clicar traz a caixa para a frente a partir de onde ela está; o CD sai ao lado; arrastar gira a caixa; botões "Ver o verso", "Abrir a caixa", "Voltar à coleção".
+- **Celular (anel)**: base redonda, caixas em pé como raios, a da vez sobe com o CD aparecendo por cima; tocar a traz para perto (mesmo modelo, mesmos botões, agora abaixo da cena).
+- **Luz**: chave suave com sombra, preenchimento, recorte por trás, ambiente suave; no celular a chave vem do lado (a câmera alta espelharia a luz na capa).
+- **Peso**: Three.js só nesta página; texturas de 768 px (verso 960), 3,8 MB no total, carregadas da escolhida para as vizinhas.

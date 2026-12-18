@@ -1,0 +1,568 @@
+{
+  "_sobre": "Imagens da embalagem de cada disco: digitalizações da MESMA edição em CD, do Cover Art Archive (catálogo comunitário do MusicBrainz). Escolhidas por edição (capa idêntica à da coleção), conferidas uma a uma. Processadas com sharp: frente recortada no quadrado, disco recortado no círculo pela borda detectada, verso inteiro (as lombadas ficam nas pontas). Direitos: das gravadoras e artistas; o Cover Art Archive não concede licença sobre as artes, e o uso aqui é ilustrativo, como o das capas. Não usamos imagens do Discogs (as condições de uso não permitem republicar).",
+  "_ausentes": "Encarte interno (livreto) não usado: a cena só mostra a capa e o verso do livreto (papel liso). Arte da bandeja só existe na edição escolhida de 6 discos; nos demais a bandeja é preta (como na edição) e nada é inventado.",
+  "californication": {
+    "titulo": "Californication",
+    "artista": "Red Hot Chili Peppers",
+    "edicao": {
+      "musicbrainz": "be580d1c-181f-4ad9-9bfd-172c3960979e",
+      "pagina": "https://musicbrainz.org/release/be580d1c-181f-4ad9-9bfd-172c3960979e",
+      "pais": "US",
+      "data": "1999-06-08",
+      "formato": "CD"
+    },
+    "bandeja": false,
+    "imagens": [
+      {
+        "tipo": "frente",
+        "arquivo": "/img/cds/californication/frente.webp",
+        "origem": "https://coverartarchive.org/release/be580d1c-181f-4ad9-9bfd-172c3960979e/32072862302.png",
+        "coverartarchive": 32072862302
+      },
+      {
+        "tipo": "verso (com as duas lombadas)",
+        "arquivo": "/img/cds/californication/verso.webp",
+        "origem": "https://coverartarchive.org/release/be580d1c-181f-4ad9-9bfd-172c3960979e/32072862703.png",
+        "coverartarchive": 32072862703
+      },
+      {
+        "tipo": "disco (face impressa)",
+        "arquivo": "/img/cds/californication/disco.webp",
+        "origem": "https://coverartarchive.org/release/be580d1c-181f-4ad9-9bfd-172c3960979e/24795507658.jpg",
+        "coverartarchive": 24795507658
+      }
+    ],
+    "licenca": "© gravadora/artista; reprodução ilustrativa; fonte: Cover Art Archive",
+    "faltando": [
+      "bandeja"
+    ]
+  },
+  "blood-sugar-sex-magik": {
+    "titulo": "Blood Sugar Sex Magik",
+    "artista": "Red Hot Chili Peppers",
+    "edicao": {
+      "musicbrainz": "8b69a5f2-d3de-4df0-ae61-54b2227862c8",
+      "pagina": "https://musicbrainz.org/release/8b69a5f2-d3de-4df0-ae61-54b2227862c8",
+      "pais": "US",
+      "data": "1991-09-24",
+      "formato": "CD"
+    },
+    "bandeja": false,
+    "imagens": [
+      {
+        "tipo": "frente",
+        "arquivo": "/img/cds/blood-sugar-sex-magik/frente.webp",
+        "origem": "http://coverartarchive.org/release/8b69a5f2-d3de-4df0-ae61-54b2227862c8/10539214308.jpg",
+        "coverartarchive": 10539214308
+      },
+      {
+        "tipo": "verso (com as duas lombadas)",
+        "arquivo": "/img/cds/blood-sugar-sex-magik/verso.webp",
+        "origem": "http://coverartarchive.org/release/8b69a5f2-d3de-4df0-ae61-54b2227862c8/10539215815.jpg",
+        "coverartarchive": 10539215815
+      },
+      {
+        "tipo": "disco (face impressa)",
+        "arquivo": "/img/cds/blood-sugar-sex-magik/disco.webp",
+        "origem": "http://coverartarchive.org/release/8b69a5f2-d3de-4df0-ae61-54b2227862c8/27525666745.jpg",
+        "coverartarchive": 27525666745
+      }
+    ],
+    "licenca": "© gravadora/artista; reprodução ilustrativa; fonte: Cover Art Archive",
+    "faltando": [
+      "bandeja"
+    ]
+  },
+  "morning-glory": {
+    "titulo": "(What's the Story) Morning Glory?",
+    "artista": "Oasis",
+    "edicao": {
+      "musicbrainz": "ed286309-6e64-48e3-835b-61aaf86cdb86",
+      "pagina": "https://musicbrainz.org/release/ed286309-6e64-48e3-835b-61aaf86cdb86",
+      "pais": "GB",
+      "data": "1995-10-02",
+      "formato": "CD"
+    },
+    "bandeja": true,
+    "imagens": [
+      {
+        "tipo": "frente",
+        "arquivo": "/img/cds/morning-glory/frente.webp",
+        "origem": "https://coverartarchive.org/release/ed286309-6e64-48e3-835b-61aaf86cdb86/39250165476.png",
+        "coverartarchive": 39250165476
+      },
+      {
+        "tipo": "verso (com as duas lombadas)",
+        "arquivo": "/img/cds/morning-glory/verso.webp",
+        "origem": "https://coverartarchive.org/release/ed286309-6e64-48e3-835b-61aaf86cdb86/32451259245.jpg",
+        "coverartarchive": 32451259245
+      },
+      {
+        "tipo": "disco (face impressa)",
+        "arquivo": "/img/cds/morning-glory/disco.webp",
+        "origem": "https://coverartarchive.org/release/ed286309-6e64-48e3-835b-61aaf86cdb86/32451260051.jpg",
+        "coverartarchive": 32451260051
+      },
+      {
+        "tipo": "bandeja",
+        "arquivo": "/img/cds/morning-glory/bandeja.webp",
+        "origem": "https://coverartarchive.org/release/ed286309-6e64-48e3-835b-61aaf86cdb86/32451263546.jpg",
+        "coverartarchive": 32451263546
+      }
+    ],
+    "licenca": "© gravadora/artista; reprodução ilustrativa; fonte: Cover Art Archive",
+    "faltando": []
+  },
+  "definitely-maybe": {
+    "titulo": "Definitely Maybe",
+    "artista": "Oasis",
+    "edicao": {
+      "musicbrainz": "ef927fa4-2f6b-4431-8867-0573b0e9c234",
+      "pagina": "https://musicbrainz.org/release/ef927fa4-2f6b-4431-8867-0573b0e9c234",
+      "pais": "XE",
+      "data": "1994-08-30",
+      "formato": "CD"
+    },
+    "bandeja": true,
+    "imagens": [
+      {
+        "tipo": "frente",
+        "arquivo": "/img/cds/definitely-maybe/frente.webp",
+        "origem": "https://coverartarchive.org/release/ef927fa4-2f6b-4431-8867-0573b0e9c234/7689847838.jpg",
+        "coverartarchive": 7689847838
+      },
+      {
+        "tipo": "verso (com as duas lombadas)",
+        "arquivo": "/img/cds/definitely-maybe/verso.webp",
+        "origem": "https://coverartarchive.org/release/ef927fa4-2f6b-4431-8867-0573b0e9c234/23545024530.jpg",
+        "coverartarchive": 23545024530
+      },
+      {
+        "tipo": "disco (face impressa)",
+        "arquivo": "/img/cds/definitely-maybe/disco.webp",
+        "origem": "https://coverartarchive.org/release/ef927fa4-2f6b-4431-8867-0573b0e9c234/7689851068.jpg",
+        "coverartarchive": 7689851068
+      },
+      {
+        "tipo": "bandeja",
+        "arquivo": "/img/cds/definitely-maybe/bandeja.webp",
+        "origem": "https://coverartarchive.org/release/ef927fa4-2f6b-4431-8867-0573b0e9c234/7689852397.jpg",
+        "coverartarchive": 7689852397
+      }
+    ],
+    "licenca": "© gravadora/artista; reprodução ilustrativa; fonte: Cover Art Archive",
+    "faltando": []
+  },
+  "back-to-black": {
+    "titulo": "Back to Black",
+    "artista": "Amy Winehouse",
+    "edicao": {
+      "musicbrainz": "59d53bb2-fbd8-4b5c-88aa-00398fa67200",
+      "pagina": "https://musicbrainz.org/release/59d53bb2-fbd8-4b5c-88aa-00398fa67200",
+      "pais": "XE",
+      "data": "2006",
+      "formato": "CD"
+    },
+    "bandeja": true,
+    "imagens": [
+      {
+        "tipo": "frente",
+        "arquivo": "/img/cds/back-to-black/frente.webp",
+        "origem": "http://coverartarchive.org/release/59d53bb2-fbd8-4b5c-88aa-00398fa67200/19498081856.jpg",
+        "coverartarchive": 19498081856
+      },
+      {
+        "tipo": "verso (com as duas lombadas)",
+        "arquivo": "/img/cds/back-to-black/verso.webp",
+        "origem": "http://coverartarchive.org/release/59d53bb2-fbd8-4b5c-88aa-00398fa67200/19498090190.jpg",
+        "coverartarchive": 19498090190
+      },
+      {
+        "tipo": "disco (face impressa)",
+        "arquivo": "/img/cds/back-to-black/disco.webp",
+        "origem": "http://coverartarchive.org/release/59d53bb2-fbd8-4b5c-88aa-00398fa67200/19498085439.jpg",
+        "coverartarchive": 19498085439
+      },
+      {
+        "tipo": "bandeja",
+        "arquivo": "/img/cds/back-to-black/bandeja.webp",
+        "origem": "http://coverartarchive.org/release/59d53bb2-fbd8-4b5c-88aa-00398fa67200/19498087453.jpg",
+        "coverartarchive": 19498087453
+      }
+    ],
+    "licenca": "© gravadora/artista; reprodução ilustrativa; fonte: Cover Art Archive",
+    "faltando": []
+  },
+  "led-zeppelin-iv": {
+    "titulo": "Led Zeppelin IV",
+    "artista": "Led Zeppelin",
+    "edicao": {
+      "musicbrainz": "f9212b00-bd3a-4f9f-8c05-506b9df5888d",
+      "pagina": "https://musicbrainz.org/release/f9212b00-bd3a-4f9f-8c05-506b9df5888d",
+      "pais": "GB",
+      "data": "1989",
+      "formato": "CD"
+    },
+    "bandeja": false,
+    "imagens": [
+      {
+        "tipo": "frente",
+        "arquivo": "/img/cds/led-zeppelin-iv/frente.webp",
+        "origem": "http://coverartarchive.org/release/f9212b00-bd3a-4f9f-8c05-506b9df5888d/34385361185.jpg",
+        "coverartarchive": 34385361185
+      },
+      {
+        "tipo": "verso (com as duas lombadas)",
+        "arquivo": "/img/cds/led-zeppelin-iv/verso.webp",
+        "origem": "http://coverartarchive.org/release/f9212b00-bd3a-4f9f-8c05-506b9df5888d/34385362010.jpg",
+        "coverartarchive": 34385362010
+      },
+      {
+        "tipo": "disco (face impressa)",
+        "arquivo": "/img/cds/led-zeppelin-iv/disco.webp",
+        "origem": "http://coverartarchive.org/release/f9212b00-bd3a-4f9f-8c05-506b9df5888d/34385362562.jpg",
+        "coverartarchive": 34385362562
+      }
+    ],
+    "licenca": "© gravadora/artista; reprodução ilustrativa; fonte: Cover Art Archive",
+    "faltando": [
+      "bandeja"
+    ]
+  },
+  "abbey-road": {
+    "titulo": "Abbey Road",
+    "artista": "The Beatles",
+    "edicao": {
+      "musicbrainz": "72db542f-9bcc-4fc4-9191-6a487c1d4853",
+      "pagina": "https://musicbrainz.org/release/72db542f-9bcc-4fc4-9191-6a487c1d4853",
+      "pais": "GB",
+      "data": "1992",
+      "formato": "CD"
+    },
+    "bandeja": false,
+    "imagens": [
+      {
+        "tipo": "frente",
+        "arquivo": "/img/cds/abbey-road/frente.webp",
+        "origem": "http://coverartarchive.org/release/72db542f-9bcc-4fc4-9191-6a487c1d4853/18085116763.jpg",
+        "coverartarchive": 18085116763
+      },
+      {
+        "tipo": "verso (com as duas lombadas)",
+        "arquivo": "/img/cds/abbey-road/verso.webp",
+        "origem": "http://coverartarchive.org/release/72db542f-9bcc-4fc4-9191-6a487c1d4853/18085118734.jpg",
+        "coverartarchive": 18085118734
+      },
+      {
+        "tipo": "disco (face impressa)",
+        "arquivo": "/img/cds/abbey-road/disco.webp",
+        "origem": "http://coverartarchive.org/release/72db542f-9bcc-4fc4-9191-6a487c1d4853/18085119451.jpg",
+        "coverartarchive": 18085119451
+      }
+    ],
+    "licenca": "© gravadora/artista; reprodução ilustrativa; fonte: Cover Art Archive",
+    "faltando": [
+      "bandeja"
+    ]
+  },
+  "dark-side-of-the-moon": {
+    "titulo": "The Dark Side of the Moon",
+    "artista": "Pink Floyd",
+    "edicao": {
+      "musicbrainz": "68e536bc-a621-3d82-b3ba-b6923617a168",
+      "pagina": "https://musicbrainz.org/release/68e536bc-a621-3d82-b3ba-b6923617a168",
+      "pais": "GB",
+      "data": "1994-07-25",
+      "formato": "CD"
+    },
+    "bandeja": false,
+    "imagens": [
+      {
+        "tipo": "frente",
+        "arquivo": "/img/cds/dark-side-of-the-moon/frente.webp",
+        "origem": "http://coverartarchive.org/release/68e536bc-a621-3d82-b3ba-b6923617a168/16940563810.jpg",
+        "coverartarchive": 16940563810
+      },
+      {
+        "tipo": "verso (com as duas lombadas)",
+        "arquivo": "/img/cds/dark-side-of-the-moon/verso.webp",
+        "origem": "http://coverartarchive.org/release/68e536bc-a621-3d82-b3ba-b6923617a168/16940568721.jpg",
+        "coverartarchive": 16940568721
+      },
+      {
+        "tipo": "disco (face impressa)",
+        "arquivo": "/img/cds/dark-side-of-the-moon/disco.webp",
+        "origem": "http://coverartarchive.org/release/68e536bc-a621-3d82-b3ba-b6923617a168/16940565817.jpg",
+        "coverartarchive": 16940565817
+      }
+    ],
+    "licenca": "© gravadora/artista; reprodução ilustrativa; fonte: Cover Art Archive",
+    "faltando": [
+      "bandeja"
+    ]
+  },
+  "rumours": {
+    "titulo": "Rumours",
+    "artista": "Fleetwood Mac",
+    "edicao": {
+      "musicbrainz": "a4a1bf75-b90a-4c79-b0eb-c191688cf53d",
+      "pagina": "https://musicbrainz.org/release/a4a1bf75-b90a-4c79-b0eb-c191688cf53d",
+      "pais": "XE",
+      "data": null,
+      "formato": "CD"
+    },
+    "bandeja": false,
+    "imagens": [
+      {
+        "tipo": "frente",
+        "arquivo": "/img/cds/rumours/frente.webp",
+        "origem": "http://coverartarchive.org/release/a4a1bf75-b90a-4c79-b0eb-c191688cf53d/22786625235.jpg",
+        "coverartarchive": 22786625235
+      },
+      {
+        "tipo": "verso (com as duas lombadas)",
+        "arquivo": "/img/cds/rumours/verso.webp",
+        "origem": "http://coverartarchive.org/release/a4a1bf75-b90a-4c79-b0eb-c191688cf53d/22786629019.jpg",
+        "coverartarchive": 22786629019
+      },
+      {
+        "tipo": "disco (face impressa)",
+        "arquivo": "/img/cds/rumours/disco.webp",
+        "origem": "http://coverartarchive.org/release/a4a1bf75-b90a-4c79-b0eb-c191688cf53d/22786627223.jpg",
+        "coverartarchive": 22786627223
+      }
+    ],
+    "licenca": "© gravadora/artista; reprodução ilustrativa; fonte: Cover Art Archive",
+    "faltando": [
+      "bandeja"
+    ]
+  },
+  "thriller": {
+    "titulo": "Thriller",
+    "artista": "Michael Jackson",
+    "edicao": {
+      "musicbrainz": "6bc658fc-c2ad-38ec-a829-0cf8ffef53d8",
+      "pagina": "https://musicbrainz.org/release/6bc658fc-c2ad-38ec-a829-0cf8ffef53d8",
+      "pais": "US",
+      "data": "1982",
+      "formato": "CD"
+    },
+    "bandeja": false,
+    "imagens": [
+      {
+        "tipo": "frente",
+        "arquivo": "/img/cds/thriller/frente.webp",
+        "origem": "http://coverartarchive.org/release/6bc658fc-c2ad-38ec-a829-0cf8ffef53d8/6682031533.jpg",
+        "coverartarchive": 6682031533
+      },
+      {
+        "tipo": "verso (com as duas lombadas)",
+        "arquivo": "/img/cds/thriller/verso.webp",
+        "origem": "http://coverartarchive.org/release/6bc658fc-c2ad-38ec-a829-0cf8ffef53d8/5350165532.jpg",
+        "coverartarchive": 5350165532
+      },
+      {
+        "tipo": "disco (face impressa)",
+        "arquivo": "/img/cds/thriller/disco.webp",
+        "origem": "http://coverartarchive.org/release/6bc658fc-c2ad-38ec-a829-0cf8ffef53d8/5350197819.jpg",
+        "coverartarchive": 5350197819
+      }
+    ],
+    "licenca": "© gravadora/artista; reprodução ilustrativa; fonte: Cover Art Archive",
+    "faltando": [
+      "bandeja"
+    ]
+  },
+  "arrival": {
+    "titulo": "Arrival",
+    "artista": "ABBA",
+    "edicao": {
+      "musicbrainz": "1d2d8e45-c73a-445f-9807-0121d9e63935",
+      "pagina": "https://musicbrainz.org/release/1d2d8e45-c73a-445f-9807-0121d9e63935",
+      "pais": "XE",
+      "data": "1984",
+      "formato": "CD"
+    },
+    "bandeja": false,
+    "imagens": [
+      {
+        "tipo": "frente",
+        "arquivo": "/img/cds/arrival/frente.webp",
+        "origem": "http://coverartarchive.org/release/1d2d8e45-c73a-445f-9807-0121d9e63935/37936380486.jpg",
+        "coverartarchive": 37936380486
+      },
+      {
+        "tipo": "verso (com as duas lombadas)",
+        "arquivo": "/img/cds/arrival/verso.webp",
+        "origem": "http://coverartarchive.org/release/1d2d8e45-c73a-445f-9807-0121d9e63935/37936382966.jpg",
+        "coverartarchive": 37936382966
+      },
+      {
+        "tipo": "disco (face impressa)",
+        "arquivo": "/img/cds/arrival/disco.webp",
+        "origem": "http://coverartarchive.org/release/1d2d8e45-c73a-445f-9807-0121d9e63935/37936383544.jpg",
+        "coverartarchive": 37936383544
+      }
+    ],
+    "licenca": "© gravadora/artista; reprodução ilustrativa; fonte: Cover Art Archive",
+    "faltando": [
+      "bandeja"
+    ]
+  },
+  "lemonade": {
+    "titulo": "Lemonade",
+    "artista": "Beyoncé",
+    "edicao": {
+      "musicbrainz": "3287a560-657b-4557-a93d-16052aa09117",
+      "pagina": "https://musicbrainz.org/release/3287a560-657b-4557-a93d-16052aa09117",
+      "pais": "US",
+      "data": "2016-05-06",
+      "formato": "CD+DVD"
+    },
+    "bandeja": false,
+    "imagens": [
+      {
+        "tipo": "frente",
+        "arquivo": "/img/cds/lemonade/frente.webp",
+        "origem": "http://coverartarchive.org/release/3287a560-657b-4557-a93d-16052aa09117/35752255294.jpg",
+        "coverartarchive": 35752255294
+      },
+      {
+        "tipo": "verso (com as duas lombadas)",
+        "arquivo": "/img/cds/lemonade/verso.webp",
+        "origem": "http://coverartarchive.org/release/3287a560-657b-4557-a93d-16052aa09117/35752256499.jpg",
+        "coverartarchive": 35752256499
+      },
+      {
+        "tipo": "disco (face impressa)",
+        "arquivo": "/img/cds/lemonade/disco.webp",
+        "origem": "http://coverartarchive.org/release/3287a560-657b-4557-a93d-16052aa09117/35752255814.jpg",
+        "coverartarchive": 35752255814
+      }
+    ],
+    "licenca": "© gravadora/artista; reprodução ilustrativa; fonte: Cover Art Archive",
+    "faltando": [
+      "bandeja"
+    ]
+  },
+  "the-end": {
+    "titulo": "The E.N.D.",
+    "artista": "Black Eyed Peas",
+    "edicao": {
+      "musicbrainz": "a53ff218-7aed-4f49-8f0a-8d044205d612",
+      "pagina": "https://musicbrainz.org/release/a53ff218-7aed-4f49-8f0a-8d044205d612",
+      "pais": "DE",
+      "data": "2009-06-05",
+      "formato": "CD"
+    },
+    "bandeja": true,
+    "imagens": [
+      {
+        "tipo": "frente",
+        "arquivo": "/img/cds/the-end/frente.webp",
+        "origem": "http://coverartarchive.org/release/a53ff218-7aed-4f49-8f0a-8d044205d612/4413492005.jpg",
+        "coverartarchive": 4413492005
+      },
+      {
+        "tipo": "verso (com as duas lombadas)",
+        "arquivo": "/img/cds/the-end/verso.webp",
+        "origem": "http://coverartarchive.org/release/a53ff218-7aed-4f49-8f0a-8d044205d612/29233024985.jpg",
+        "coverartarchive": 29233024985
+      },
+      {
+        "tipo": "disco (face impressa)",
+        "arquivo": "/img/cds/the-end/disco.webp",
+        "origem": "http://coverartarchive.org/release/a53ff218-7aed-4f49-8f0a-8d044205d612/29233026201.jpg",
+        "coverartarchive": 29233026201
+      },
+      {
+        "tipo": "bandeja",
+        "arquivo": "/img/cds/the-end/bandeja.webp",
+        "origem": "http://coverartarchive.org/release/a53ff218-7aed-4f49-8f0a-8d044205d612/29233026963.jpg",
+        "coverartarchive": 29233026963
+      }
+    ],
+    "licenca": "© gravadora/artista; reprodução ilustrativa; fonte: Cover Art Archive",
+    "faltando": []
+  },
+  "the-fame": {
+    "titulo": "The Fame",
+    "artista": "Lady Gaga",
+    "edicao": {
+      "musicbrainz": "e82077eb-eec0-4c1a-830c-43f34b6020d8",
+      "pagina": "https://musicbrainz.org/release/e82077eb-eec0-4c1a-830c-43f34b6020d8",
+      "pais": "US",
+      "data": null,
+      "formato": "CD"
+    },
+    "bandeja": true,
+    "imagens": [
+      {
+        "tipo": "frente",
+        "arquivo": "/img/cds/the-fame/frente.webp",
+        "origem": "https://coverartarchive.org/release/e82077eb-eec0-4c1a-830c-43f34b6020d8/46550342294.jpg",
+        "coverartarchive": 46550342294
+      },
+      {
+        "tipo": "verso (com as duas lombadas)",
+        "arquivo": "/img/cds/the-fame/verso.webp",
+        "origem": "https://coverartarchive.org/release/e82077eb-eec0-4c1a-830c-43f34b6020d8/46550343309.jpg",
+        "coverartarchive": 46550343309
+      },
+      {
+        "tipo": "disco (face impressa)",
+        "arquivo": "/img/cds/the-fame/disco.webp",
+        "origem": "https://coverartarchive.org/release/e82077eb-eec0-4c1a-830c-43f34b6020d8/46550345117.jpg",
+        "coverartarchive": 46550345117
+      },
+      {
+        "tipo": "bandeja",
+        "arquivo": "/img/cds/the-fame/bandeja.webp",
+        "origem": "https://coverartarchive.org/release/e82077eb-eec0-4c1a-830c-43f34b6020d8/46550346789.jpg",
+        "coverartarchive": 46550346789
+      }
+    ],
+    "licenca": "© gravadora/artista; reprodução ilustrativa; fonte: Cover Art Archive",
+    "faltando": []
+  },
+  "the-fame-monster": {
+    "titulo": "The Fame Monster",
+    "artista": "Lady Gaga",
+    "edicao": {
+      "musicbrainz": "f3008c16-163a-357c-820e-c28551be3769",
+      "pagina": "https://musicbrainz.org/release/f3008c16-163a-357c-820e-c28551be3769",
+      "pais": "US",
+      "data": "2009-11-23",
+      "formato": "CD"
+    },
+    "bandeja": true,
+    "imagens": [
+      {
+        "tipo": "frente",
+        "arquivo": "/img/cds/the-fame-monster/frente.webp",
+        "origem": "http://coverartarchive.org/release/f3008c16-163a-357c-820e-c28551be3769/18977218554.jpg",
+        "coverartarchive": 18977218554
+      },
+      {
+        "tipo": "verso (com as duas lombadas)",
+        "arquivo": "/img/cds/the-fame-monster/verso.webp",
+        "origem": "http://coverartarchive.org/release/f3008c16-163a-357c-820e-c28551be3769/18977219300.jpg",
+        "coverartarchive": 18977219300
+      },
+      {
+        "tipo": "disco (face impressa)",
+        "arquivo": "/img/cds/the-fame-monster/disco.webp",
+        "origem": "http://coverartarchive.org/release/f3008c16-163a-357c-820e-c28551be3769/38037255627.jpg",
+        "coverartarchive": 38037255627
+      },
+      {
+        "tipo": "bandeja",
+        "arquivo": "/img/cds/the-fame-monster/bandeja.webp",
+        "origem": "http://coverartarchive.org/release/f3008c16-163a-357c-820e-c28551be3769/38037256072.jpg",
+        "coverartarchive": 38037256072
+      }
+    ],
+    "licenca": "© gravadora/artista; reprodução ilustrativa; fonte: Cover Art Archive",
+    "faltando": []
+  }
+}

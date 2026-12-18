@@ -2,39 +2,41 @@
 
 import { useEffect, useRef, useState } from "react";
 import type { Disco } from "@/content/discos";
+import cds from "@/content/cds.json";
+import { asset } from "@/lib/asset";
 import { fonteImagem } from "@/lib/imagens";
 import { useLingua } from "@/lib/useLingua";
 import { Icone } from "@/components/Icone";
-import type { Estante, Modo } from "@/lib/estante3d";
+import type { Estante, EstadoFoco, Modo } from "@/lib/estante3d";
+
+type Edicao = { edicao: { pais: string | null; data: string | null; pagina: string }; bandeja: boolean };
+const edicoes = cds as unknown as Record<string, Edicao>;
 
 /**
- * A ESTANTE (v12, rodada 10) — a coleção de CDs em 3D real (Three.js).
+ * A ESTANTE (v13, rodada 11) — os quinze CDs como objetos físicos em 3D.
  *
- * A cena fica em lib/estante3d.ts (carregada só nesta página, sob demanda).
- * Aqui ficam o que não é 3D: a ficha do disco, as setas e o contador, o
- * teclado, a lista acessível (leitores de tela escolhem o disco por ela) e
- * a alternativa sem WebGL (as capas em grade).
+ * A cena fica em lib/estante3d.ts (Three.js, carregado só nesta página). Cada
+ * caixa usa as digitalizações da própria edição em CD (frente, verso com as
+ * lombadas, face do disco e, quando existe, a bandeja): ver content/cds.json.
  *
- * Desktop/tablet: o leque da Belinatti (dois grupos em camadas, frente à
- * direita, verso à esquerda). Celular: o anel do vídeo de referência; tocar na
- * caixa da vez a traz para a frente, grande, e "Voltar à coleção" a devolve.
- *
- * O disco (geometria real, com furo e borda) só aparece com foto verdadeira
- * (campo `disco` em content/discos.ts). Hoje nenhuma: só as caixas.
+ * Aqui ficam o que não é 3D: a ficha do disco, as setas, os botões do disco em
+ * destaque (verso, abrir a caixa, voltar), o teclado, a lista acessível e a
+ * alternativa sem WebGL (as capas em grade).
  */
 export function ColecaoCDs({ discos, rotulo }: { discos: Disco[]; rotulo: string }) {
   const { t } = useLingua();
   const n = discos.length;
   const [ativo, setAtivo] = useState(0);
   const [modo, setModo] = useState<Modo>("leque");
-  const [aberto, setAberto] = useState(false);
+  const [foco, setFoco] = useState<EstadoFoco>({ aberto: false, virado: false, tampa: false });
   const [estado, setEstado] = useState<"carregando" | "pronto" | "sem-3d">("carregando");
   const palco = useRef<HTMLDivElement>(null);
   const estante = useRef<Estante | null>(null);
   const etiqueta = useRef<HTMLDivElement>(null);
   const d = discos[ativo];
+  const ed = edicoes[d.capa]?.edicao;
+  const lugar = ed ? [ed.pais === "XE" ? t("Europa", "Europe") : ed.pais, ed.data?.slice(0, 4)].filter(Boolean).join(", ") : "";
 
-  // cria a cena (uma vez) e troca a composição conforme a largura
   useEffect(() => {
     const el = palco.current;
     if (!el) return;
@@ -56,30 +58,25 @@ export function ColecaoCDs({ discos, rotulo }: { discos: Disco[]; rotulo: string
       return;
     }
     (async () => {
-      const fonte = getComputedStyle(document.documentElement).getPropertyValue("--gotham").trim() || "sans-serif";
-      const [{ criarEstante }] = await Promise.all([
-        import("@/lib/estante3d"),
-        Promise.all(["700", "500", "400"].map((p) => document.fonts.load(`${p} 40px ${fonte}`).catch(() => null))),
-      ]);
+      const { criarEstante } = await import("@/lib/estante3d");
       if (!vivo) return;
+      const pasta = (k: string) => asset(`/img/cds/${k}/`);
       const lista = discos.map((x) => ({
-        capa: fonteImagem(x.capa).src,
-        disco: x.disco ? fonteImagem(x.disco).src : undefined,
+        frente: pasta(x.capa) + "frente.webp",
+        verso: pasta(x.capa) + "verso.webp",
+        disco: pasta(x.capa) + "disco.webp",
+        bandeja: edicoes[x.capa]?.bandeja ? pasta(x.capa) + "bandeja.webp" : undefined,
         titulo: x.titulo,
         artista: x.artista,
-        ano: x.ano,
-        faixas: x.faixas,
         lombada: x.lombada,
-        tinta: x.tinta,
       }));
       try {
         estante.current = criarEstante(el, lista, {
           modo: m0,
           ativo: 0,
           reduzido,
-          fonte,
           aoEscolher: (i) => setAtivo(i),
-          aoAbrir: (a) => setAberto(a),
+          aoFoco: (e) => setFoco(e),
           aoPassar: (i, x, y) => {
             const et = etiqueta.current;
             if (!et) return;
@@ -101,11 +98,10 @@ export function ColecaoCDs({ discos, rotulo }: { discos: Disco[]; rotulo: string
     const trocar = () => {
       const m: Modo = mq.matches ? "anel" : "leque";
       setModo(m);
-      setAberto(false);
       estante.current?.modo(m);
     };
     mq.addEventListener("change", trocar);
-    // a troca de lado (visível ↔ simbólico) muda a cor da base e da sombra
+    // a troca de lado (visível ↔ simbólico) muda o fundo, a base e a sombra
     const obs = new MutationObserver(() => estante.current?.cores());
     obs.observe(document.documentElement, { attributes: true, attributeFilter: ["data-mundo"] });
     return () => {
@@ -135,21 +131,17 @@ export function ColecaoCDs({ discos, rotulo }: { discos: Disco[]; rotulo: string
   };
 
   const teclas = (ev: React.KeyboardEvent) => {
-    if (ev.key === "Escape" && aberto) {
+    if (ev.target !== palco.current) return;
+    if (ev.key === "Escape" && foco.aberto) {
       estante.current?.fechar();
       ev.preventDefault();
-      return;
-    }
-    if (ev.key === "Enter" && modo === "anel" && !aberto && ev.target === palco.current) {
-      estante.current?.abrir();
+    } else if (ev.key === "Enter" || ev.key === " ") {
+      if (foco.aberto) estante.current?.virar();
+      else estante.current?.abrir();
       ev.preventDefault();
-      return;
-    }
-    if (aberto) return;
-    const mov = ev.key === "ArrowRight" ? 1 : ev.key === "ArrowLeft" ? -1 : 0;
-    if (mov) {
+    } else if (ev.key === "ArrowRight" || ev.key === "ArrowLeft") {
       ev.preventDefault();
-      andar(mov);
+      andar(ev.key === "ArrowRight" ? 1 : -1);
     } else if (ev.key === "Home" || ev.key === "End") {
       ev.preventDefault();
       escolher(ev.key === "Home" ? 0 : n - 1);
@@ -157,11 +149,12 @@ export function ColecaoCDs({ discos, rotulo }: { discos: Disco[]; rotulo: string
   };
 
   return (
-    <div className={`colecao colecao--${modo} ${aberto ? "colecao--aberta" : ""}`}>
+    <div className={`colecao colecao--${modo} ${foco.aberto ? "colecao--aberta" : ""}`}>
       <p id="estante-ajuda" className="sr-only">
-        {modo === "anel"
-          ? t("Setas para girar o anel, Enter para abrir o disco da vez, Esc para voltar.", "Arrow keys turn the ring, Enter opens the current record, Esc goes back.")
-          : t("Setas para passar os discos; Início e Fim vão ao primeiro e ao último.", "Arrow keys move through the records; Home and End go to the first and last.")}
+        {t(
+          "Setas para passar os discos, Enter para ver o disco da vez de perto (Enter de novo vira a caixa), Esc para voltar à coleção.",
+          "Arrow keys move through the records, Enter brings the current one up close (Enter again turns the case over), Esc goes back to the collection.",
+        )}
       </p>
       <div
         className={`estante estante--${modo} estante--${estado}`}
@@ -192,12 +185,21 @@ export function ColecaoCDs({ discos, rotulo }: { discos: Disco[]; rotulo: string
           <b />
           <span />
         </div>
-        {modo === "anel" && aberto && (
-          <button type="button" className="estante__fechar" onClick={() => estante.current?.fechar()}>
+      </div>
+
+      {foco.aberto && (
+        <div className="estante__foco">
+          <button type="button" className="estante__botao estante__botao--forte" onClick={() => estante.current?.fechar()}>
             <Icone nome="seta-esquerda" /> {t("Voltar à coleção", "Back to the collection")}
           </button>
-        )}
-      </div>
+          <button type="button" className="estante__botao" onClick={() => estante.current?.virar()} aria-pressed={foco.virado}>
+            {foco.virado ? t("Ver a frente", "See the front") : t("Ver o verso", "See the back")}
+          </button>
+          <button type="button" className="estante__botao" onClick={() => estante.current?.tampa()} aria-pressed={foco.tampa}>
+            {foco.tampa ? t("Fechar a caixa", "Close the case") : t("Abrir a caixa", "Open the case")}
+          </button>
+        </div>
+      )}
 
       {/* escolha acessível: leitores de tela e teclado escolhem o disco pela lista */}
       <ul className="sr-only" aria-label={t("Discos da coleção", "Records in the collection")}>
@@ -211,18 +213,18 @@ export function ColecaoCDs({ discos, rotulo }: { discos: Disco[]; rotulo: string
       </ul>
 
       <div className="colecao__controles">
-        <button type="button" className="colecao__seta" onClick={() => andar(-1)} disabled={aberto} aria-label={t("Disco anterior", "Previous record")}>
+        <button type="button" className="colecao__seta" onClick={() => andar(-1)} aria-label={t("Disco anterior", "Previous record")}>
           <Icone nome="seta-esquerda" />
         </button>
         <p className="rotulo colecao__contador" aria-hidden="true">
           {String(ativo + 1).padStart(2, "0")} <span className="suave">/ {String(n).padStart(2, "0")}</span>
         </p>
-        <button type="button" className="colecao__seta" onClick={() => andar(1)} disabled={aberto} aria-label={t("Próximo disco", "Next record")}>
+        <button type="button" className="colecao__seta" onClick={() => andar(1)} aria-label={t("Próximo disco", "Next record")}>
           <Icone nome="seta-direita" />
         </button>
-        {modo === "anel" && !aberto && estado === "pronto" && (
+        {!foco.aberto && estado === "pronto" && (
           <button type="button" className="botao colecao__abrir" onClick={() => estante.current?.abrir()}>
-            {t("Ver este disco", "See this record")}
+            {t("Ver de perto", "See up close")}
           </button>
         )}
       </div>
@@ -245,6 +247,16 @@ export function ColecaoCDs({ discos, rotulo }: { discos: Disco[]; rotulo: string
           </ol>
         </div>
         {d.nota && <p className="ficha-disco__nota">{d.nota}</p>}
+        {ed && (
+          <p className="ui suave ficha-disco__edicao">
+            {t("Caixa e disco da edição em CD", "Case and disc from the CD edition")}
+            {lugar && ` (${lugar})`}
+            {" · "}
+            <a href={ed.pagina} target="_blank" rel="noopener noreferrer">
+              MusicBrainz
+            </a>
+          </p>
+        )}
       </div>
     </div>
   );
