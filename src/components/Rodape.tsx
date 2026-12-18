@@ -13,7 +13,7 @@ export function Rodape() {
   const { l, t } = useLingua();
   const s = dados(l);
   return (
-    <footer className="rodape tema-escuro">
+    <footer className="rodape">
       <div className="rodape__topo grade">
         <p className="rodape__convite">
           <Lado

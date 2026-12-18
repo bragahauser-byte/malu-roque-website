@@ -507,7 +507,7 @@ Lição: um alias definido no `:root` (`--tx-primario: var(--tx-titulo)`) é
 resolvido ali e herdado pronto; toda superfície que troca a escala (`.campo`,
 `.tema-escuro`, o rodapé simbólico) precisa redefinir os aliases também.
 
-### Rodapé: o lado invertido
+### Rodapé: o lado invertido (SUBSTITUÍDO na rodada 7: ver abaixo)
 
 | Lado | Fundo da página | Rodapé |
 | --- | --- | --- |
@@ -562,3 +562,112 @@ vale na navegação, na troca PT ⇄ EN e ao recarregar (testado).
   texto), grades de uma coluna usam `minmax(0, 1fr)` e o `body` quebra
   palavras longas em vez de vazar (`overflow-wrap: break-word`).
 - `npm run auditar` agora também acusa tamanhos de letra fora da escala.
+
+## Rodada 7 (v10): Caderno, estante de CDs, post-its e consistência
+
+### Rodapé acompanha o lado
+O rodapé tem o mesmo fundo do lado em que a pessoa está: creme no visível,
+verde no simbólico. Não há faixa de contraste; um fio de 1 px (`--linha`) e o
+respiro de seção (`--secao`) separam o rodapé do conteúdo. A inversão da v9
+saiu (`.rodape` sem `.tema-escuro`; `.tema-claro` continua disponível para
+superfícies claras pontuais).
+
+### Botões no celular
+Medição em 10 rotas, nos dois lados, a 1440 e a 390 (com toque): canto,
+contorno, peso, família, espaçamento entre letras, caixa e respiro lateral
+são idênticos. Só a altura muda (40 → 44 px nos controles com ponteiro
+grosso), como o briefing permite. Corrigido: os botões da página 404
+esticavam até 128 px de altura (flex sem `align-items`).
+
+### Etiquetas "psicologia, cultura, cotidiano"
+A palavra "cotidiano" quebrava ao meio em TODAS as larguras: o recuo da
+escada somado ao `max-width: 100%` prendia a etiqueta à largura da primeira,
+e o `overflow-wrap: anywhere` cortava a palavra. Agora cada etiqueta é uma
+palavra inteira (`white-space: nowrap`), os recuos são em em e o tamanho da
+letra é o menor entre o pedido (40/32) e o que a coluna comporta
+(`100cqi / --etiquetas-medida`, calculada no componente para cada idioma).
+Conferido de 320 a 1920 e com o texto a 200 %: nenhuma palavra partida.
+
+### Anotações do caderno (o "rascunho")
+Os três lugares que dizem "rascunho" falam uma só língua editorial
+(`.anotacao`): fio vertical na margem na cor de destaque, rótulo pequeno em
+Gotham ("Nota do caderno") e o texto em Georgia itálica um tom abaixo do
+corpo, como uma nota escrita à margem. Nos cartões, a palavra vira uma marca
+tipográfica (`.marca-rascunho`: itálico com travessão), não uma pílula. Saiu
+o bloco amarelo.
+
+### A estante de CDs
+Referências estudadas: o vídeo da Plasma (savee-g2j7Ke-.mp4, analisado
+quadro a quadro sem alterar o arquivo), ssemenov.com/plasma.org e o Music
+Playground da belinatti.com. Elas compartilham uma lógica: cada objeto gira
+em torno do eixo vertical em função da sua distância do centro, passa de
+perfil ao atravessar o meio e se sobrepõe ao vizinho; a fileira desliza com
+aceleração e freada suaves. Aplicado às caixas de CD (nada de vinil):
+- a escolhida fica de frente, avança e sobe; as outras formam dois leques
+  girados a ~72°; à direita, as lombadas aparecem com a cor e o nome;
+- a posição é um número contínuo: trocar de disco é deslizar a fileira, e as
+  caixas giram continuamente ao passar pelo centro (não há troca de slide);
+- perspectiva real, sombra de contato mais escura perto do centro, caixas ao
+  fundo um tom abaixo, reflexo do acrílico que acompanha o giro;
+- clique/toque numa caixa, arrastar a fileira, setas na tela e no teclado
+  (← → Home End); a ficha entra junto (subida de 8 px);
+- "reduzir movimento": troca imediata.
+
+O disco: as fotos da face impressa dos CDs originais disponíveis na web são
+de colecionadores e lojas, sem licença de uso; não há fotos dos discos nas
+pastas da Malu (recursos/albuns tem só as capas). Seguindo o briefing ("prefiro
+uma solução que preserve a caixa e não revele o disco"), o disco genérico
+saiu e nenhum disco aparece. O componente aceita a foto verdadeira:
+`disco: "<chave da imagem>"` em `content/discos.ts`, e o disco sai pela borda
+direita da caixa escolhida.
+
+### Post-its
+Referência: guglieri.com/feed (composição em colunas com calhas justas,
+peças que entram uma a uma e assentam com um desfoque que some).
+- Letra: só Gotham Condensed. Cabeçalho em Medium 12 caixa-alta, mensagem em
+  Book 20/24 (16/20 no celular), data em micro com um fio acima. A Georgia e
+  a manuscrita (Caveat) saíram; a Caveat deixou de ser baixada.
+- Composição: cada bilhete ocupa colunas da grade (2 de 12 a partir de 1280,
+  3 de 12 abaixo, 3 de 8, 2 de 4), em lugares que alternam os lados; só o
+  giro (1° a 4°) e um pequeno desvio vertical variam. O lado nunca passa da
+  altura livre (celular deitado: no máximo 2 bilhetes).
+- Papel: sombra em camadas (contato, ambiente e a ponta de baixo levantada).
+- Entrada: o papel sobe 20 px, perde o desfoque e assenta; o texto entra
+  depois. Os gatilhos continuam: 10 s sem gesto para aparecer, o primeiro
+  movimento derruba todos.
+
+## Rodada 8 (v10): grade global, alinhamento e ritmo vertical
+
+### Grade
+12 colunas (≥1024), 8 (640–1023), 4 (<640). Margem 32/32/24 (20 abaixo de
+375), calha 24/20/16 (12 abaixo de 375), em px. Conteúdo até 1856 px
+(`--largura-max` 1920 com as margens): acima disso a página centraliza.
+Containers: `.grade` e `.envoltorio`. Sangria total só quando intencional.
+
+### Medida de leitura pela grade
+Os blocos de texto que são itens da grade não têm mais `max-width` em rem:
+quem dá a medida é o número de colunas, para começarem e terminarem numa
+linha de coluna. Vãos: 4 de 12 (≥1600), 5 de 12 (1024–1599), 6 de 8 (tablet),
+4 de 4 (celular), o que mantém a linha entre ~55 e ~75 caracteres.
+
+### Ritmo vertical
+Tokens em degraus de 8 (sem `clamp()`/vw): `--secao`, `--secao-cab`,
+`--bloco`, `--abertura`, `--ritmo-titulo`, `--ritmo-texto`, `--ritmo-midia`,
+`--ritmo-cartoes` (quadro completo em tokens.css). Os espaçamentos soltos em
+rem viraram `--space-*` (63 trocas). Saíram as margens negativas das
+etiquetas.
+
+### Overlay da grade (só em desenvolvimento)
+`components/GradeDebug.tsx`: com `npm run dev`, Ctrl+Shift+G (ou `?grade` na
+URL) mostra colunas, calhas e a caixa de margens. No `next build` o
+componente devolve null e o código sai do pacote: o overlay não existe no
+site publicado.
+
+### Validação medida
+Script de Playwright (no navegador, sem estimativa): 14 rotas × 16 larguras
+(320, 360, 375, 390, 414, 430, 600, 768, 820, 900, 1024, 1280, 1366, 1440,
+1600, 1920) × 2 lados. Mede cada item direto de `.grade` contra as linhas
+de coluna (esquerda e direita), o primeiro bloco de cada item contra a borda
+do item, o cabeçalho e o rodapé contra a margem, e o transbordo. Resultado:
+26.208 medidas, nenhuma fora da linha. Mais a bateria da rodada 6
+(transbordo, espaçamento de texto WCAG, texto a 200 %, contraste).

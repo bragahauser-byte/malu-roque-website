@@ -19,56 +19,89 @@
 }
 
 /* ── Post-its (components/Lembretes.tsx) ──────────────────────
-   Referência: guglieri.com/feed. Um quadrado de papel colorido colado na
-   tela, com um pedaço de fita no topo, o cabeçalho escrito à mão, a
-   mensagem e uma data fictícia no canto de baixo. Colar: o papel chega um
-   pouco maior e mais alto, com sombra longa, e assenta. Cair: solta, gira
-   e despenca para fora da tela. */
+   Referência: guglieri.com/feed — composição em colunas, peças que entram
+   uma a uma e assentam (opacidade, subida curta e um desfoque que some).
+   Rodada 7: os bilhetes ocupam colunas da grade do site; o giro é pequeno
+   (1° a 4°); papel com sombra em camadas (contato + ambiente) e a ponta de
+   baixo um pouco levantada; letra só Gotham Condensed: o cabeçalho em
+   versaletes Medium, a mensagem em Book 20/24, a data em micro. */
 .lembretes { position: fixed; inset: 0; z-index: 45; pointer-events: none; overflow: hidden; }
+.lembretes__grade {
+  position: absolute; inset: calc(var(--cabecalho) + var(--space-6)) var(--margem) var(--space-6);
+  max-width: calc(var(--largura-max) - 2 * var(--margem)); margin-inline: auto;
+  container-type: size; /* o bilhete nunca é mais alto que a área livre (celular deitado) */
+  --vaos: 3;
+}
 .lembrete {
-  --lado: clamp(9.5rem, 7.2rem + 6vw, 13.5rem);
+  /* largura: 3 colunas (2 no celular); passo de coluna = (100% + calha) / colunas */
+  --passo: calc((100cqw + var(--calha)) / var(--cols));
+  --lado: min(calc(var(--vaos) * var(--passo) - var(--calha)), 100cqh);
   position: absolute;
-  left: calc(var(--x) * (100% - var(--lado)));
-  top: calc(var(--cabecalho) + var(--y) * (100% - var(--cabecalho) - var(--lado) - var(--space-4)));
-  width: var(--lado); min-height: var(--lado);
-  display: flex; flex-direction: column; gap: var(--space-2);
-  padding: var(--space-5) var(--space-4) var(--space-4);
+  left: calc(var(--col) * var(--passo));
+  top: calc(var(--y) * (100cqh - var(--lado)));
+  width: var(--lado); height: var(--lado);
+  display: flex; flex-direction: column; gap: var(--space-3);
+  padding: var(--space-6) var(--space-5) var(--space-5);
   background: var(--cor); color: var(--preto);
-  border-radius: 2px 2px 3px 18px / 2px 2px 3px 10px; /* o canto de baixo levemente curvado, como papel */
-  box-shadow: 0 1px 1px rgb(12 13 8 / 0.08), 0 10px 18px -10px rgb(12 13 8 / 0.35);
+  border-radius: 2px 2px 2px 12px / 2px 2px 2px 8px;
+  /* contato + ambiente + a ponta de baixo levantada (a camada deslocada para a direita) */
+  box-shadow:
+    0 1px 1px rgb(12 13 8 / 0.06),
+    0 2px 4px -1px rgb(12 13 8 / 0.08),
+    0 16px 28px -12px rgb(12 13 8 / 0.24),
+    8px 12px 16px -12px rgb(12 13 8 / 0.22);
   transform: rotate(var(--giro));
-  animation: lembrete-cola 460ms cubic-bezier(0.22, 1, 0.36, 1) both;
+  animation: lembrete-cola 820ms cubic-bezier(0.16, 1, 0.3, 1) both;
 }
 .lembrete__fita {
-  position: absolute; top: -10px; left: 50%; width: 46%; height: 20px;
-  transform: translateX(-50%) rotate(calc(var(--giro) * -0.6));
-  background: rgb(254 250 238 / 0.62);
-  box-shadow: 0 0 0 1px rgb(12 13 8 / 0.05);
+  position: absolute; top: -12px; left: 50%; width: 38%; height: 24px;
+  transform: translateX(-50%) rotate(calc(var(--giro) * -0.8));
+  background: rgb(254 250 238 / 0.58);
+  box-shadow: 0 0 0 1px rgb(12 13 8 / 0.04);
 }
-.lembrete__cabeca { font: 700 var(--fs-24) / 1 var(--mao); color: var(--verde); transform: rotate(-2deg); transform-origin: left; }
-.lembrete__texto { font: 400 var(--fs-16) / var(--lh-corpo-p) var(--serif); flex: 1; }
-.lembrete__data { font: var(--peso-medium) var(--t-micro) / var(--lh-ui) var(--gotham); letter-spacing: 0.08em; text-transform: uppercase; opacity: 0.72; }
+.lembrete__cabeca { font: var(--peso-medium) var(--fs-12) / var(--lh-ui) var(--gotham); letter-spacing: 0.08em; text-transform: uppercase; opacity: 0.72; }
+.lembrete__texto { font: var(--peso-book) var(--fs-20) / var(--fs-24) var(--gotham); flex: 1; text-wrap: pretty; }
+.lembrete__data { font: var(--peso-medium) var(--fs-12) / var(--lh-ui) var(--gotham); letter-spacing: 0.08em; text-transform: uppercase; opacity: 0.6; padding-top: var(--space-2); border-top: 1px solid rgb(12 13 8 / 0.16); }
+/* o conteúdo entra depois do papel, como as legendas da referência */
+.lembrete > p { animation: lembrete-escrita 600ms 260ms cubic-bezier(0.16, 1, 0.3, 1) both; }
+.lembrete > .lembrete__texto { animation-delay: 340ms; }
+.lembrete > .lembrete__data { animation-delay: 420ms; }
 
 @keyframes lembrete-cola {
-  0% { opacity: 0; transform: translate3d(0, -24px, 0) rotate(calc(var(--giro) + 6deg)) scale(1.18); box-shadow: 0 30px 40px -12px rgb(12 13 8 / 0.3); }
-  60% { opacity: 1; }
+  0% { opacity: 0; transform: translate3d(0, 20px, 0) rotate(calc(var(--giro) * 2.5)) scale(1.04); filter: blur(8px); box-shadow: 0 32px 44px -16px rgb(12 13 8 / 0.22); }
+  55% { opacity: 1; filter: blur(0); }
   100% { opacity: 1; transform: rotate(var(--giro)); }
 }
-.lembrete--caindo { animation: lembrete-cai var(--queda-dur) var(--queda-atraso) cubic-bezier(0.55, 0, 0.9, 0.45) both; }
+@keyframes lembrete-escrita { from { opacity: 0; transform: translateY(4px); } }
+.lembrete--caindo, .lembrete--caindo > p { animation: lembrete-cai var(--queda-dur) var(--queda-atraso) cubic-bezier(0.55, 0, 0.9, 0.45) both; }
+.lembrete--caindo > p { animation: none; }
 @keyframes lembrete-cai {
   0% { transform: rotate(var(--giro)); }
-  12% { transform: translate3d(0, -6px, 0) rotate(calc(var(--giro) - 2deg)); }
+  12% { transform: translate3d(0, -8px, 0) rotate(calc(var(--giro) - 2deg)); }
   100% { transform: translate3d(var(--queda-x), 115vh, 0) rotate(var(--queda-giro)); }
 }
+@media (min-width: 1280px) { .lembretes__grade { --vaos: 2; } }
+@media (max-width: 1023px) { .lembrete { padding: var(--space-5) var(--space-4) var(--space-4); } }
 @media (max-width: 639px) {
-  .lembrete { --lado: 9rem; padding: var(--space-4) var(--space-3) var(--space-3); }
-  .lembrete__cabeca { font-size: var(--fs-20); }
-  .lembrete__texto { font-size: var(--fs-16); line-height: var(--lh-ui); }
+  .lembretes__grade { --vaos: 2; }
+  .lembrete { padding: var(--space-4) var(--space-3) var(--space-3); gap: var(--space-2); }
+  .lembrete__texto { font-size: var(--fs-16); line-height: var(--fs-20); }
 }
 @media (prefers-reduced-motion: reduce) {
-  .lembrete, .lembrete--caindo { animation: none; }
+  .lembrete, .lembrete--caindo, .lembrete > p { animation: none; }
   .lembrete--caindo { display: none; }
 }
 
 /* 404: os dois botões, um por idioma */
-.nao-encontrado__botoes { display: flex; flex-wrap: wrap; gap: var(--space-3); }
+.nao-encontrado__botoes { display: flex; flex-wrap: wrap; align-items: flex-start; align-content: flex-start; gap: var(--space-3); }
+
+/* ── Overlay da grade (components/GradeDebug.tsx; só em desenvolvimento) ── */
+.grade-debug { position: fixed; inset: 0; z-index: 9999; pointer-events: none; }
+.grade-debug__grade { height: 100%; }
+.grade-debug__coluna {
+  height: 100%; background: rgb(255 0 80 / 0.08);
+  box-shadow: inset 1px 0 rgb(255 0 80 / 0.35), inset -1px 0 rgb(255 0 80 / 0.35);
+}
+.grade-debug__coluna b { display: block; padding: 4px; font: 500 12px/1 var(--gotham); color: rgb(200 0 60); }
+/* a margem: a caixa da grade inteira, com o teto de largura */
+.grade-debug__grade { outline: 1px dashed rgb(0 120 255 / 0.5); outline-offset: -1px; }

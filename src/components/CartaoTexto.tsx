@@ -33,7 +33,7 @@ export function CartaoTexto({ texto, className = "", indice = 0, tamanhos = "(ma
             <span>{nomeCategoria(t.categoria, l)}</span>
             <span aria-hidden="true">·</span>
             <span>{t.leitura}</span>
-            {t.rascunho && <span className="cartao__selo">{tr("rascunho", "draft")}</span>}
+            {t.rascunho && <span className="cartao__selo marca-rascunho">{tr("rascunho", "draft")}</span>}
             {t.especial && <span className="cartao__selo cartao__selo--especial">{tr("especial", "special")}</span>}
           </p>
           <h3 className="cartao__titulo">{t.titulo}</h3>

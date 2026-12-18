@@ -203,15 +203,21 @@ strong { font-weight: 700; }
 .link-linha:focus-visible { outline: 2px solid var(--foco); outline-offset: 4px; }
 
 /* ── Etiquetas empilhadas (da referência 4162) ─────────────── */
-.etiquetas { display: inline-flex; flex-direction: column; align-items: flex-start; max-width: 100%; }
+/* v10 (rodada 7): cada etiqueta é UMA palavra inteira e nunca quebra por
+   dentro (nada de overflow-wrap: anywhere). A escada é feita com recuos em
+   em, que contam na largura do bloco; quem garante que cabe é a composição:
+   o bloco mede a coluna (container) e a letra fica no menor entre o tamanho
+   pedido e o que a coluna comporta (--etiquetas-medida: largura do conjunto
+   em em, medida com a palavra mais longa + o maior recuo). */
+.etiquetas { display: inline-flex; flex-direction: column; align-items: flex-start; }
 .etiquetas > span {
   display: inline-block; padding: 0.08em 0.4em 0.16em;
   background: var(--c, var(--destaque)); color: var(--preto);
   font-family: var(--serif); line-height: 1.16; border-radius: 4px;
-  max-width: 100%; overflow-wrap: anywhere; /* etiqueta decorativa: com o texto ampliado, quebra dentro da palavra */
+  white-space: nowrap;
 }
-.etiquetas > span:nth-child(2) { margin-left: min(1.5em, 12%); margin-top: -0.08em; }
-.etiquetas > span:nth-child(3) { margin-left: min(3em, 24%); margin-top: -0.08em; }
+.etiquetas > span:nth-child(2) { margin-left: 1.5em; }
+.etiquetas > span:nth-child(3) { margin-left: 3em; }
 
 /* ── O arco ──────────────────────────────────────────────────
    Enquadramento editorial: topo em semicírculo, laterais retas, sem
@@ -273,3 +279,24 @@ html:not([data-mundo="simbolico"]) .so-simbolico { display: none !important; }
    A linguagem também muda (components/Lado.tsx). */
 [data-mundo="simbolico"] :is(.capa__titulo, .abertura__titulo, .contato__titulo, .texto-pagina__titulo, .secao-cabeca__titulo, .pesquisa__titulo, .universo__frase, .rodape__convite) em { color: var(--tx-destaque); }
 [data-mundo="simbolico"] :is(.abertura__kicker, .capa__kicker) { color: var(--tx-destaque); }
+
+/* ── Medida de leitura PELA GRADE (v10, rodada 8) ─────────────
+   Antes, os blocos de texto tinham um max-width em rem (--medida,
+   --medida-lead) e terminavam no meio de uma coluna. Agora quem dá a
+   medida é o número de colunas: todo bloco de texto que é item de .grade
+   começa E termina numa linha de coluna. Os vãos foram escolhidos para a
+   linha ficar entre ~55 e ~75 caracteres em cada faixa de largura:
+     ≥1600: 4 de 12 · 1024–1599: 5 de 12 · tablet: 6 de 8 · celular: 4 de 4.
+   (--medida continua valendo para texto que NÃO é item da grade.) */
+.grade > :is(.texto-corrido, .lead, .texto-pagina__corpo, .anotacao, .capitulo__texto, .mosaico__texto, .ponte__texto, .dupla__texto),
+.capitulo__texto > p { max-width: none; }
+@media (min-width: 1600px) {
+  .grade > :is(.dupla__texto, .capitulo__texto, .texto-pagina__corpo, .mosaico__texto, .ponte__texto) { grid-column-end: span 4; }
+  .grade > .texto-pagina__chamada { grid-column-end: span 6; }
+}
+@media (min-width: 640px) and (max-width: 1023px) {
+  .grade > :is(.dupla__texto, .capitulo__texto, .texto-pagina__corpo, .mosaico__texto, .ponte__texto, .texto-pagina__chamada, .anotacao) { grid-column: 1 / span 6; }
+}
+@media (min-width: 1024px) {
+  .grade > .anotacao { grid-column: 1 / span 6; }
+}

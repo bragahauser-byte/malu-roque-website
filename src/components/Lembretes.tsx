@@ -5,8 +5,14 @@ import { useLingua } from "@/lib/useLingua";
 import type { Lingua } from "@/lib/lingua";
 
 /**
- * OS POST-ITS — referência: guglieri.com/feed (bilhetes que aparecem na tela
- * quando ninguém mexe no site e caem quando a pessoa volta).
+ * OS POST-ITS — referência: guglieri.com/feed (composição em colunas com
+ * calhas justas, entrada escalonada em que cada peça assenta com um leve
+ * desfoque que some). Os bilhetes aparecem quando ninguém mexe no site e
+ * caem quando a pessoa volta.
+ *
+ * Espontaneidade organizada (rodada 7): cada post-it ocupa colunas da grade
+ * do site (2 de 12 a partir de 1280, 3 de 12 abaixo disso, 3 de 8, 2 de 4) e só o giro e um pequeno desvio vertical
+ * variam. Letra: só Gotham Condensed (sem Georgia, sem manuscrita).
  *
  * Depois de 10 s sem nenhum gesto (mouse, rolagem, toque, teclado), post-its
  * começam a ser colados na tela, um de cada vez: as "tarefas do dia" de uma
@@ -56,11 +62,15 @@ const CORES = ["var(--amarelo)", "var(--rosa)", "var(--lilas)", "var(--menta)"];
 const ESPERA = 10_000; // inatividade antes do primeiro post-it
 const INTERVALO = 1_600; // entre um post-it e o próximo
 
-type Colado = { id: number; nota: Nota; x: number; y: number; giro: number; cor: string; caindo: boolean; queda: { dx: number; giro: number; atraso: number; dur: number } };
+type Colado = { id: number; nota: Nota; col: number; y: number; giro: number; cor: string; caindo: boolean; queda: { dx: number; giro: number; atraso: number; dur: number } };
 
-/** Lugares na tela (frações da área útil), embaralhados a cada rodada para os post-its não se empilharem. */
+/**
+ * Lugares: [fração da coluna, fração da altura]. A coluna é arredondada para a
+ * grade de cada largura; os lugares saem nesta ordem (alternando lados), para
+ * a composição ficar equilibrada desde o primeiro bilhete.
+ */
 const LUGARES = [
-  [0.06, 0.18], [0.72, 0.14], [0.38, 0.52], [0.08, 0.62], [0.78, 0.58], [0.5, 0.2], [0.26, 0.3], [0.62, 0.38],
+  [0, 0.08], [1, 0.16], [0.34, 0.58], [0.67, 0.04], [1, 0.7], [0, 0.66],
 ];
 
 export function Lembretes() {
@@ -71,7 +81,7 @@ export function Lembretes() {
   useEffect(() => {
     const e = estado.current;
     const reduzido = () => matchMedia("(prefers-reduced-motion: reduce)").matches;
-    const maximo = () => (innerWidth < 640 ? 3 : innerWidth < 1024 ? 4 : 6);
+    const maximo = () => (innerHeight < 560 ? 2 : innerWidth < 640 ? 3 : innerWidth < 1024 ? 4 : 6);
     const bloqueado = () => document.hidden || document.documentElement.classList.contains("menu-aberto") || document.documentElement.classList.contains("em-passagem");
 
     const colarUm = () => {
@@ -81,17 +91,20 @@ export function Lembretes() {
         return;
       }
       e.presos++;
-      if (!e.lugares.length) e.lugares = [...LUGARES].sort(() => Math.random() - 0.5);
+      if (!e.lugares.length) e.lugares = (Math.random() < 0.5 ? LUGARES : LUGARES.map(([x, y]) => [1 - x, y])).slice().reverse();
       const [fx, fy] = e.lugares.pop()!;
+      const raiz = getComputedStyle(document.documentElement);
+      const cols = parseInt(raiz.getPropertyValue("--cols")) || 12;
+      const vao = cols - (cols <= 4 || innerWidth >= 1280 ? 2 : 3); // mesmo vão do CSS (--vaos)
       const lista = NOTAS[document.documentElement.lang === "en" ? "en" : "pt"];
       const nota = lista[e.fila++ % lista.length];
-      const giro = (Math.random() * 2 - 1) * 7;
+      const giro = (Math.random() < 0.5 ? -1 : 1) * (1 + Math.random() * 3);
       const id = ++e.id;
       const novo: Colado = {
         id,
         nota,
-        x: fx + (Math.random() - 0.5) * 0.06,
-        y: fy + (Math.random() - 0.5) * 0.06,
+        col: Math.round(fx * vao),
+        y: Math.min(1, Math.max(0, fy + (Math.random() - 0.5) * 0.08)),
         giro,
         cor: CORES[id % CORES.length],
         caindo: false,
@@ -102,9 +115,6 @@ export function Lembretes() {
 
     const comecar = () => {
       e.ativo = true;
-      // a letra manuscrita só é baixada agora
-      const mao = getComputedStyle(document.documentElement).getPropertyValue("--font-mao").trim();
-      if (mao) document.fonts?.load?.(`500 24px ${mao}`).catch(() => {});
       colarUm();
       e.colando = window.setInterval(colarUm, INTERVALO);
     };
@@ -142,13 +152,14 @@ export function Lembretes() {
   if (!colados.length) return null;
   return (
     <div className="lembretes" aria-hidden="true">
+      <div className="lembretes__grade">
       {colados.map((c) => (
         <div
           key={c.id}
           className={`lembrete ${c.caindo ? "lembrete--caindo" : ""}`}
           style={
             {
-              "--x": c.x,
+              "--col": c.col,
               "--y": c.y,
               "--giro": `${c.giro}deg`,
               "--cor": c.cor,
@@ -165,6 +176,7 @@ export function Lembretes() {
           <p className="lembrete__data">{c.nota.data}</p>
         </div>
       ))}
+      </div>
     </div>
   );
 }

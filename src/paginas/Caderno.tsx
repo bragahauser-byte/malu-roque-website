@@ -52,7 +52,7 @@ export function Caderno({ l }: { l: Lingua }) {
               )}
             />
           </p>
-          <p className="aviso-rascunho ui revelar">
+          <p className="anotacao aviso-rascunho revelar" role="note" data-rotulo={t("Nota do caderno", "Notebook note")}>
             <strong>{t("Especiais e rascunhos.", "Specials and drafts.")}</strong>{" "}
             {t(
               "Os três especiais (intercâmbios, destinos e discos) têm conteúdo real. Os demais textos são rascunhos ilustrativos, criados para testar o desenho do caderno, e ainda não são artigos publicados.",
@@ -88,7 +88,7 @@ export function TextoCaderno({ l, slug }: { l: Lingua; slug: string }) {
     <article className="texto-pagina">
       {x.rascunho && (
         <div className="grade">
-          <p className="texto-pagina__aviso ui inteira" role="note">
+          <p className="anotacao texto-pagina__aviso inteira" role="note" data-rotulo={t("Nota do caderno", "Notebook note")}>
             <strong>{t("Rascunho de demonstração.", "Demonstration draft.")}</strong>{" "}
             {t("Este texto existe só para testar o layout do caderno e ainda não foi escrito pela autora.", "This text exists only to test the notebook layout and has not yet been written by the author.")}
           </p>

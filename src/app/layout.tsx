@@ -1,13 +1,14 @@
 import type { Metadata, Viewport } from "next";
 import { existsSync } from "node:fs";
 import { join } from "node:path";
-import { Barlow_Condensed, Caveat, Gelasio } from "next/font/google";
+import { Barlow_Condensed, Gelasio } from "next/font/google";
 import { site, SITE_URL } from "@/content/site";
 import { Cabecalho } from "@/components/Cabecalho";
 import { Rodape } from "@/components/Rodape";
 import { Revelador } from "@/components/Revelador";
 import { Passagens } from "@/components/Passagens";
 import { Lembretes } from "@/components/Lembretes";
+import { GradeDebug } from "@/components/GradeDebug";
 import { asset } from "@/lib/asset";
 import { scriptMundo } from "@/lib/mundo";
 import { dadosEstruturados, PREVIA } from "@/lib/seo";
@@ -38,8 +39,6 @@ const gelasio = Gelasio({ subsets: ["latin"], weight: ["400", "500", "700"], sty
  */
 const barlow = Barlow_Condensed({ subsets: ["latin"], weight: ["300", "400", "500", "700"], style: ["normal", "italic"], variable: "--font-condensada", display: "swap" });
 
-/** Letra manuscrita dos post-its (Caveat, SIL OFL). Só é baixada quando o primeiro post-it aparece. */
-const caveat = Caveat({ subsets: ["latin"], weight: ["500", "700"], variable: "--font-mao", preload: false, display: "swap" });
 
 /**
  * Gotham Condensed (Hoefler & Co.), arquivos em public/fonts/gotham/.
@@ -88,7 +87,7 @@ export const viewport: Viewport = { themeColor: "#fefaee" };
 
 export default function RootLayout({ children }: { children: React.ReactNode }) {
   return (
-    <html lang="pt-BR" data-mundo="visivel" className={`${gelasio.variable} ${barlow.variable} ${caveat.variable}`} suppressHydrationWarning>
+    <html lang="pt-BR" data-mundo="visivel" className={`${gelasio.variable} ${barlow.variable}`} suppressHydrationWarning>
       <head>
         <script dangerouslySetInnerHTML={{ __html: scriptMundo + scriptEntrada + scriptIdioma }} />
         {temGotham && <link rel="preload" href={asset("/fonts/gotham/GothamCond-Medium.woff2")} as="font" type="font/woff2" crossOrigin="anonymous" />}
@@ -102,6 +101,7 @@ export default function RootLayout({ children }: { children: React.ReactNode }) 
         <Revelador />
         <Passagens />
         <Lembretes />
+        <GradeDebug />
       </body>
     </html>
   );

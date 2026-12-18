@@ -94,7 +94,6 @@
          títulos pequenos (H3/H4). Nunca a condensada em texto longo.     */
   --serif: Georgia, var(--font-gelasio), "Times New Roman", serif;
   --gotham: "Gotham Cond", "Gotham Condensed", var(--font-condensada), "Arial Narrow", "Helvetica Neue", Arial, sans-serif;
-  --mao: var(--font-mao), "Segoe Print", "Bradley Hand", cursive;
 
   --peso-light: 300;   /* Gotham: o destaque dentro dos títulos grandes, numerais */
   --peso-book: 400;    /* Gotham: legendas e metadados; Georgia: tudo */
@@ -170,13 +169,27 @@
   --space-32: 8rem;    /* 128 */
   --space-40: 10rem;   /* 160 */
 
-  /* Ritmo entre blocos (papéis, não valores soltos)
-     --secao:     entre grandes seções       96 (celular) → 128 (tablet) → 160 (desktop)
-     --secao-cab: régua/título → conteúdo    48 → 80
-     --bloco:     entre blocos de uma seção  64 → 96                                     */
-  --secao: clamp(6rem, 4.514rem + 6.1vw, 10rem);
-  --secao-cab: clamp(3rem, 2.257rem + 3.05vw, 5rem);
-  --bloco: clamp(4rem, 3.257rem + 3.05vw, 6rem);
+  /* RITMO VERTICAL (v10, rodada 8) — papéis, não valores soltos. Todos em
+     múltiplos de 8 e em DEGRAUS (sem clamp/vw: o valor é sempre um ponto
+     da escala). Os degraus mudam nos mesmos pontos de quebra da grade.
+                                        ≥1280  1024–1279  640–1023  <640
+     --secao        entre grandes seções   160      128        128      96
+     --secao-cab    régua/título → conteúdo 80       64         64      48
+     --bloco        entre blocos da seção   96       80         64      64
+     --abertura     cabeçalho → 1º conteúdo 80       64         48      40
+     --ritmo-titulo título → subtítulo      16       16         16      16
+     --ritmo-texto  entre parágrafos        24       24         20      20
+     --ritmo-midia  imagem ↔ legenda/texto  16       16         16      12
+     --ritmo-cartoes entre linhas de cartões 64      48         48      40
+     conteúdo → rodapé = --secao (margem de cima do rodapé).               */
+  --secao: 10rem;
+  --secao-cab: 5rem;
+  --bloco: 6rem;
+  --abertura: 5rem;
+  --ritmo-titulo: 1rem;
+  --ritmo-texto: 1.5rem;
+  --ritmo-midia: 1rem;
+  --ritmo-cartoes: 4rem;
 
   /* ── Grade ───────────────────────────────────────────────────
      Desktop ≥1024: 12 colunas · margem 32 · calha 24 · conteúdo até 1856
@@ -251,10 +264,10 @@
   --sobre-campo: var(--preto);
 }
 
-/* ── Superfície CLARA dentro do lado simbólico (v9) ─────────────
-   O rodapé inverte o lado: verde sob o creme do visível, creme sob o verde
-   do simbólico (antes era preto). Mesma escala do lado visível. */
-.tema-claro, [data-mundo="simbolico"] .rodape {
+/* ── Superfície CLARA dentro do lado simbólico ─────────────────
+   (v9 usava esta escala no rodapé do simbólico; na v10 o rodapé acompanha o
+   lado, e a classe fica para superfícies claras pontuais.) */
+.tema-claro {
   --fundo: var(--creme);
   --fundo-2: var(--creme-2);
   --tx-titulo: var(--claro-titulo);
@@ -303,6 +316,11 @@
 @media (max-width: 374px) {
   :root { --t-display: var(--fs-56); --t-frase: var(--fs-40); }
 }
+
+/* Degraus do ritmo vertical (ver o quadro no :root) */
+@media (max-width: 1279px) { :root { --secao: 8rem; --secao-cab: 4rem; --bloco: 5rem; --abertura: 4rem; --ritmo-cartoes: 3rem; } }
+@media (max-width: 1023px) { :root { --bloco: 4rem; --abertura: 3rem; --ritmo-texto: 1.25rem; } }
+@media (max-width: 639px) { :root { --secao: 6rem; --secao-cab: 3rem; --abertura: 2.5rem; --ritmo-midia: 0.75rem; --ritmo-cartoes: 2.5rem; } }
 
 /* Toque: controles com 44 px de altura (alvo confortável para o dedo) */
 @media (pointer: coarse) {

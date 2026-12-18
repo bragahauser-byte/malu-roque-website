@@ -17,6 +17,12 @@ export type Disco = {
   lombada: string;
   /** texto da lombada claro ou escuro, conforme a cor */
   tinta: "claro" | "escuro";
+  /**
+   * Foto da face impressa do CD (chave de imagens.json), SÓ se for uma foto
+   * autorizada (o ideal: fotos dos discos da própria Malu). Sem ela, o disco
+   * não aparece: nunca um disco genérico no lugar do verdadeiro.
+   */
+  disco?: string;
 };
 
 /**

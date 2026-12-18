@@ -53,9 +53,6 @@
   border-radius: 999px 999px 0 0;
   background: var(--verde); box-shadow: 0 0 0 1px currentColor;
 }
-/* no rodapé, a amostra tem a cor do outro lado: creme no visível (sobre o verde), verde no simbólico (sobre o creme) */
-.rodape .passagem-botao__amostra { background: var(--creme); }
-[data-mundo="simbolico"] .rodape .passagem-botao__amostra { background: var(--creme); box-shadow: 0 0 0 1.5px var(--verde); }
 @media (hover: hover) {
   .passagem-botao:hover, .cabecalho__abrir:hover { background: var(--destaque); border-color: var(--destaque); color: var(--sobre-destaque); }
 }
@@ -140,16 +137,15 @@
 html.menu-aberto { overflow: hidden; }
 
 /* ── Rodapé ────────────────────────────────────────────────── */
+/* v10 (rodada 7): o rodapé tem o MESMO fundo do lado em que a pessoa está
+   (creme no visível, verde no simbólico). Sem faixa de contraste: só um fio
+   sutil e o respiro de seção separam o rodapé do conteúdo. */
 .rodape {
-  /* cores tipográficas: escala escura (.tema-escuro, ver tokens.css) */
-  --destaque: var(--rosa); --sobre-destaque: var(--preto);
   margin-top: var(--secao);
-  background: var(--verde); color: var(--tx-corpo);
+  color: var(--tx-corpo);
+  border-top: 1px solid var(--linha);
   padding-block: var(--secao-cab) var(--space-8);
 }
-/* v9: o rodapé inverte o lado. Visível: campo verde (escala escura, .tema-escuro).
-   Simbólico: campo creme (escala clara, ver tokens.css), no lugar do antigo preto. */
-[data-mundo="simbolico"] .rodape { background: var(--creme); color: var(--tx-corpo); --destaque: var(--rosa); --sobre-destaque: var(--tx-titulo); }
 .rodape__topo { row-gap: var(--space-8); align-items: end; padding-bottom: var(--space-16); }
 .rodape__convite { grid-column: 1 / span 7; font-size: var(--t-h1); }
 .rodape__cta { grid-column: 9 / -1; display: flex; flex-wrap: wrap; align-items: center; gap: var(--space-4) var(--space-6); justify-self: end; }
