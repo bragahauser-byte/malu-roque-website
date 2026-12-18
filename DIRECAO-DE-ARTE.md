@@ -685,3 +685,12 @@ do item, o cabeçalho e o rodapé contra a margem, e o transbordo. Resultado:
 **A caixa.** Seis faces (frente, verso, duas bordas, topo, base), todas com `backface-visibility: hidden`: o volume aparece para os dois lados (antes só existia a lombada da direita, e a caixa ficava oca girando para a esquerda). Luz calculada por face a partir do giro. O verso é o encarte de trás na cor da capa, com título, artista, faixas conhecidas e ano na tipografia do site (não imita o encarte original). Sem `will-change` (com ele o Chrome não refaz a imagem na escala final e a capa ampliada fica borrada).
 
 **O disco.** Continua sem aparecer: não há foto licenciada da face impressa desses CDs, e a pasta `recursos/albuns` só tem as capas. O campo `disco` em `content/discos.ts` recebe a foto quando ela existir.
+
+## Rodada 10 (v12): a estante de CDs em 3D real
+
+- **Motor:** Three.js 0.187 (`src/lib/estante3d.ts`, sem React), carregado só na página de discos (import dinâmico, ~147 KB gzip). Renderiza sob demanda: parado, não gasta GPU.
+- **Objeto:** caixa de CD em mm reais (142 × 125 × 10), cantos arredondados, acrílico (clearcoat) com bandeja preta, dobradiça com frisos, encarte frontal = capa oficial, verso = encarte tipográfico (título, artista, faixas, ano em Gotham Cond), lombadas com texto. Sombras projetadas no chão.
+- **Desktop (≥ 640):** composição do Music Playground da Belinatti: dois grupos em camadas, frente à direita, verso à esquerda, a capa da vez de perfil atravessa o vão; cada caixa recua em profundidade e tem pequena variação de ângulo. Etiqueta "Álbum · Artista" acompanha o mouse.
+- **Celular (< 640):** anel do vídeo de referência: base redonda (cor por lado: `--base-anel`) com as caixas em pé; a caixa da vez sobe e encara a pessoa. Tocar nela (ou "Ver este disco") a traz para perto, grande; "Voltar à coleção" (ou Esc) devolve.
+- **Discos:** geometria pronta (anel com furo, espessura, borda), mas só aparecem com foto verdadeira no campo `disco` de `content/discos.ts`. Hoje nenhuma; não há arte inventada.
+- **Acessibilidade:** setas, Home/End, Enter/Esc; lista escondida de botões (aria-pressed) para leitor de tela; movimento reduzido = troca instantânea; sem WebGL = grade de capas clicáveis.

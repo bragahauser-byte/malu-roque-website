@@ -131,7 +131,7 @@ export function Discos({ l }: { l: Lingua }) {
             />
           </p>
           <p className="ui suave revelar">
-            {t("Clique ou toque numa caixa para escolhê-la, arraste para folhear a coleção (no celular, para girar o anel) ou use as setas, na tela ou no teclado.", "Click or tap a case to choose it, drag to flip through the collection (on a phone, to turn the ring), or use the arrows, on screen or on the keyboard.")}
+            {t("Clique numa caixa para escolhê-la, arraste para folhear a estante ou use as setas, na tela ou no teclado. No celular, deslize para girar o anel e toque na caixa da frente para vê-la de perto.", "Click a case to choose it, drag to flip through the shelf, or use the arrows, on screen or on the keyboard. On a phone, swipe to turn the ring and tap the front case to see it up close.")}
           </p>
         </div>
       </section>

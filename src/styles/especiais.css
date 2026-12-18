@@ -209,196 +209,49 @@ html:not(.js) .aviao__persiana { transform: translateY(-100%); }
 @media (max-width: 1023px) { .fecho__texto, .fecho__links { grid-column: 1 / -1; } }
 .continuar { border-top: 1px solid var(--linha); padding-top: var(--space-8); }
 
-/* ── Estante de CDs (v11, rodada 9: objetos em 3D) ─────────────
-   Ver ColecaoCDs.tsx. Duas apresentações da MESMA caixa:
-   - LEQUE (≥ 640): a fileira aberta como um livro do Music Playground da
-     Belinatti: frente à direita, verso à esquerda, vão no centro, câmera
-     um pouco acima (perspective-origin acima da cena).
-   - ANEL (< 640): o anel sobre uma base redonda do vídeo de referência do
-     celular, visto de cima; a escolhida sobe do anel e vira de frente.
-   --u = 1 mm da caixa real (jewel case 142 × 125 × 10 mm, encarte 120 mm).
-   A caixa tem SEIS faces (frente, verso, duas bordas, topo, base), todas com
-   backface-visibility: hidden: o volume aparece girando para os dois lados.
-   A luz é calculada por face no componente (--l-frente, --l-verso, --l-dir,
-   --l-esq = quanto a face escurece) e aplicada como uma película escura.
-   Exceção documentada à regra "sem degradê": aqui os degradês são MATERIAL
-   (acrílico, frisos da dobradiça, sombra), nunca fundo ou decoração.
-   Sem WebGL: transform e opacity, compostos pela GPU. */
+/* ── Estante de CDs (v12, rodada 10: 3D real em WebGL) ────────
+   A cena é desenhada pelo Three.js (lib/estante3d.ts) num <canvas> que
+   ocupa o palco; o fundo do canvas é transparente (o da página aparece).
+   - LEQUE (≥ 640): a composição do Music Playground da Belinatti.
+   - ANEL (< 640): a base redonda com as caixas em pé, do vídeo de referência.
+   O palco tem proporção fixa (sem salto de layout enquanto a cena carrega).
+   --base-anel e --sombra-estante: cores lidas pela cena, por lado do site. */
 .colecao { container-type: inline-size; display: grid; grid-template-columns: repeat(var(--cols), minmax(0, 1fr)); column-gap: var(--calha); row-gap: var(--space-6); align-items: start; }
 .estante {
-  grid-column: 1 / -1; position: relative;
-  overflow: hidden; touch-action: pan-y; user-select: none; -webkit-user-select: none; cursor: grab;
+  grid-column: 1 / -1; position: relative; overflow: hidden;
+  --base-anel: #efe8d6; --sombra-estante: 0.16;
+  aspect-ratio: 1376 / 630;
+  user-select: none; -webkit-user-select: none;
+  border-radius: 4px;
 }
-.estante:active { cursor: grabbing; }
-/* câmera e cena não recebem o ponteiro: as caixas que recuam ficam atrás do plano delas */
-.estante__camera { position: absolute; inset: 0; transform-style: preserve-3d; pointer-events: none; }
-.estante__cena { position: absolute; left: 50%; width: 0; height: 0; transform-style: preserve-3d; pointer-events: none; }
-.estante__cena .cd { pointer-events: auto; }
+[data-mundo="simbolico"] .estante { --base-anel: #1d6347; --sombra-estante: 0.32; }
+.estante--anel { aspect-ratio: 1 / 1.02; }
+.estante:focus-visible { outline: 2px solid var(--foco); outline-offset: 4px; }
+.estante__tela { position: absolute; inset: 0; width: 100% !important; height: 100% !important; display: block; touch-action: pan-y; animation: estante-chega 600ms var(--ease) both; }
+@keyframes estante-chega { from { opacity: 0; } }
+.estante--carregando { background: linear-gradient(var(--fundo-2), var(--fundo-2)) center / 60% 1px no-repeat; }
 
-/* LEQUE: câmera acima da cena (as capas ao fundo sobem em direção ao horizonte) */
-.estante--leque {
-  --u: clamp(1.2px, calc(100cqw / 540), 3.2px);
-  height: calc(196 * var(--u));
-  perspective: calc(700 * var(--u)); perspective-origin: 50% -30%;
-}
-.estante--leque .estante__cena { top: calc(108 * var(--u)); }
+/* sem WebGL: as capas em grade, ainda escolhíveis */
+.estante--sem-3d { aspect-ratio: auto; }
+.estante__plana { display: grid; grid-template-columns: repeat(auto-fill, minmax(6.5rem, 1fr)); gap: var(--space-3); }
+.estante__plana button { display: block; width: 100%; aspect-ratio: 1; padding: 0; border: 0; background: none; cursor: pointer; }
+.estante__plana img { width: 100%; height: 100%; object-fit: cover; }
+.estante__plana button[aria-pressed="true"] { outline: 2px solid var(--texto); outline-offset: 3px; }
 
-/* ANEL: vista de cima (≈ 24°), a base redonda sob as caixas */
-.estante--anel {
-  --u: calc(100cqw / 500);
-  height: calc(460 * var(--u));
-  perspective: calc(1300 * var(--u)); perspective-origin: 50% 10%;
-  touch-action: pan-y;
+/* celular, disco aberto: voltar à coleção (o ✕ do vídeo, com texto) */
+.estante__fechar {
+  position: absolute; top: var(--space-3); left: var(--space-3); z-index: 2;
+  display: inline-flex; align-items: center; gap: var(--space-2);
+  min-height: var(--controle); padding: 0 var(--controle-pad-sm);
+  border-radius: var(--raio-controle); background: var(--texto); color: var(--fundo);
+  font: var(--peso-medium) var(--t-botao) / var(--lh-controle) var(--gotham); letter-spacing: var(--controle-espaco);
+  animation: estante-chega 400ms 200ms var(--ease) both;
 }
-.estante--anel .estante__camera { transform: rotateX(-26deg); transform-origin: 50% calc(250 * var(--u)); }
-.estante--anel .estante__cena { top: calc(250 * var(--u)); }
-.estante__base {
-  position: absolute; left: calc(-200 * var(--u)); top: calc(-200 * var(--u));
-  width: calc(400 * var(--u)); height: calc(400 * var(--u)); border-radius: 50%;
-  transform: translateY(calc(63 * var(--u))) rotateX(90deg);
-  background:
-    radial-gradient(closest-side, var(--fundo) 0 27%, rgb(0 0 0 / 0.06) 29%, rgb(0 0 0 / 0) 34%),
-    radial-gradient(closest-side, rgb(255 255 255 / 0.5), rgb(255 255 255 / 0) 80%),
-    var(--fundo-2);
-  box-shadow: inset 0 0 0 calc(1.2 * var(--u)) rgb(255 255 255 / 0.55);
+.colecao__abrir { margin-left: var(--space-2); }
+@media (max-width: 639px) {
+  .colecao__controles { flex-wrap: wrap; row-gap: var(--space-4); }
+  .colecao__abrir { flex-basis: 100%; margin-left: 0; }
 }
-.estante__base--borda { transform: translateY(calc(75 * var(--u))) rotateX(90deg); background: color-mix(in srgb, var(--fundo-2), #000 14%); box-shadow: 0 0 calc(40 * var(--u)) rgb(0 0 0 / 0.16); }
-[data-mundo="simbolico"] .estante__base { background: radial-gradient(closest-side, var(--fundo) 0 27%, rgb(0 0 0 / 0.14) 29%, rgb(0 0 0 / 0) 34%), radial-gradient(closest-side, rgb(255 255 255 / 0.12), rgb(255 255 255 / 0) 80%), color-mix(in srgb, var(--fundo), #fff 10%); box-shadow: inset 0 0 0 calc(1.2 * var(--u)) rgb(255 255 255 / 0.18); }
-[data-mundo="simbolico"] .estante__base--borda { background: color-mix(in srgb, var(--fundo), #000 30%); }
-
-/* a caixa: um objeto 3D centrado na origem da cena; o transform vem do componente */
-.cd {
-  --perto: 0; --l-frente: 0; --l-verso: 0; --l-dir: 0; --l-esq: 0;
-  position: absolute; left: calc(-71 * var(--u)); top: calc(-62.5 * var(--u));
-  width: calc(142 * var(--u)); height: calc(125 * var(--u));
-  padding: 0; border: 0; background: none; cursor: inherit;
-  transform-style: preserve-3d;
-  -webkit-tap-highlight-color: transparent;
-}
-.cd__face { position: absolute; overflow: hidden; backface-visibility: hidden; -webkit-backface-visibility: hidden; }
-/* a película de luz de cada face */
-.cd__luz { position: absolute; inset: 0; background: #0a0b08; pointer-events: none; }
-.cd__luz--frente { opacity: var(--l-frente); }
-.cd__luz--verso { opacity: var(--l-verso); }
-.cd__luz--dir { opacity: var(--l-dir); }
-.cd__luz--esq { opacity: var(--l-esq); }
-
-/* FRENTE: bandeja preta vista através da tampa, dobradiça à esquerda, encarte quadrado */
-.cd__frente {
-  inset: 0; transform: translateZ(calc(5 * var(--u)));
-  background: #101110; border-radius: calc(1.2 * var(--u));
-}
-.cd__dobradica {
-  position: absolute; left: 0; top: 0; bottom: 0; width: calc(13 * var(--u));
-  background:
-    repeating-linear-gradient(90deg, rgb(255 255 255 / 0.13) 0 calc(0.7 * var(--u)), rgb(255 255 255 / 0) calc(0.7 * var(--u)) calc(1.8 * var(--u))),
-    #1b1c1a;
-  box-shadow: inset calc(-0.6 * var(--u)) 0 0 rgb(255 255 255 / 0.18);
-}
-.cd__capa {
-  position: absolute; left: calc(15.5 * var(--u)); top: calc(2.5 * var(--u));
-  width: calc(120 * var(--u)); height: calc(120 * var(--u)); object-fit: cover;
-  -webkit-user-drag: none; user-select: none; pointer-events: none;
-}
-/* TAMPA de acrílico: abas do encarte e um reflexo que corre conforme o giro (--l-frente) */
-.cd__tampa {
-  position: absolute; inset: 0; border-radius: inherit; pointer-events: none;
-  background:
-    linear-gradient(rgb(255 255 255 / 0.3), rgb(255 255 255 / 0.3)) right calc(2.6 * var(--u)) top calc(7 * var(--u)) / calc(3 * var(--u)) calc(8 * var(--u)) no-repeat,
-    linear-gradient(rgb(255 255 255 / 0.3), rgb(255 255 255 / 0.3)) right calc(2.6 * var(--u)) bottom calc(7 * var(--u)) / calc(3 * var(--u)) calc(8 * var(--u)) no-repeat,
-    linear-gradient(112deg, rgb(255 255 255 / 0) 34%, rgb(255 255 255 / 0.22) 41%, rgb(255 255 255 / 0.07) 47%, rgb(255 255 255 / 0) 52%, rgb(255 255 255 / 0) 56%, rgb(255 255 255 / 0.14) 57.5%, rgb(255 255 255 / 0) 59%) calc(var(--l-frente) * 160%) 0 / 260% 100% no-repeat,
-    rgb(255 255 255 / 0.035);
-  box-shadow:
-    inset 0 calc(0.5 * var(--u)) 0 rgb(255 255 255 / 0.55),
-    inset calc(13.6 * var(--u)) 0 0 calc(-12.8 * var(--u)) rgb(255 255 255 / 0.22),
-    inset 0 calc(-0.5 * var(--u)) 0 rgb(0 0 0 / 0.5);
-  outline: calc(0.5 * var(--u)) solid rgb(255 255 255 / 0.16); outline-offset: calc(-2 * var(--u));
-}
-
-/* VERSO: o encarte de trás (cor da capa), com as duas lombadas dobradas nas pontas,
-   e o nome, o artista, as faixas conhecidas e o ano compostos na tipografia do
-   site. Não imita o encarte original: é a etiqueta da coleção dela. */
-.cd__verso {
-  inset: 0; transform: rotateY(180deg) translateZ(calc(5 * var(--u)));
-  background: #101110; border-radius: calc(1.2 * var(--u));
-}
-.cd__encarte {
-  position: absolute; inset: calc(2.5 * var(--u)) calc(3 * var(--u));
-  display: grid; grid-template-columns: calc(6.5 * var(--u)) 1fr calc(6.5 * var(--u));
-  background: var(--lombada); color: #f6f1e2;
-}
-.cd--tinta-escuro .cd__encarte { color: #141510; }
-.cd__encarte-lombada { display: grid; place-items: center; overflow: hidden; box-shadow: inset calc(-0.4 * var(--u)) 0 0 rgb(0 0 0 / 0.22), inset calc(0.4 * var(--u)) 0 0 rgb(0 0 0 / 0.22); }
-.cd__encarte-lombada span, .cd__borda span {
-  writing-mode: vertical-rl; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; max-height: calc(110 * var(--u));
-  font: 700 calc(3.6 * var(--u)) / 1 var(--gotham); letter-spacing: 0.04em; text-transform: uppercase;
-}
-.cd__encarte-lombada span { transform: rotate(180deg); }
-.cd__encarte-lombada i, .cd__borda i { font-style: normal; opacity: 0.55; }
-.cd__encarte-corpo {
-  display: flex; flex-direction: column; gap: calc(1.6 * var(--u));
-  padding: calc(9 * var(--u)) calc(9 * var(--u)) calc(8 * var(--u));
-  font: 400 calc(4.4 * var(--u)) / 1.3 var(--gotham); letter-spacing: 0.02em;
-}
-.cd__encarte-corpo b { font: 700 calc(8 * var(--u)) / 1.05 var(--gotham); text-transform: uppercase; letter-spacing: 0.01em; }
-.cd__encarte-corpo > span:not(.cd__encarte-ano) { text-transform: uppercase; letter-spacing: 0.06em; opacity: 0.8; }
-.cd__encarte-corpo ol { margin-top: auto; counter-reset: f; }
-.cd__encarte-corpo li { counter-increment: f; display: flex; gap: calc(2.4 * var(--u)); padding-block: calc(1.2 * var(--u)); border-top: calc(0.3 * var(--u)) solid currentColor; }
-.cd__encarte-corpo li::before { content: counter(f, decimal-leading-zero); opacity: 0.6; }
-.cd__encarte-ano { opacity: 0.6; }
-.cd__tampa--verso { box-shadow: inset 0 calc(0.5 * var(--u)) 0 rgb(255 255 255 / 0.45), inset 0 calc(-0.5 * var(--u)) 0 rgb(0 0 0 / 0.5); outline: 0; }
-
-/* BORDAS (as duas lombadas): a cor da capa, o nome, as pontas pretas da bandeja e o plástico por cima */
-.cd__borda {
-  left: calc(66 * var(--u)); top: 0; width: calc(10 * var(--u)); height: 100%;
-  background:
-    linear-gradient(90deg, rgb(255 255 255 / 0.32) 0 calc(0.5 * var(--u)), rgb(255 255 255 / 0) calc(0.5 * var(--u)) calc(9.4 * var(--u)), rgb(0 0 0 / 0.35) calc(9.4 * var(--u))),
-    linear-gradient(#0d0e0c, #0d0e0c) top / 100% calc(3.2 * var(--u)) no-repeat,
-    linear-gradient(#0d0e0c, #0d0e0c) bottom / 100% calc(3.2 * var(--u)) no-repeat,
-    linear-gradient(rgb(0 0 0 / 0.16), rgb(0 0 0 / 0.16)),
-    var(--lombada);
-  display: grid; place-items: center;
-  color: #f6f1e2;
-}
-.cd--tinta-escuro .cd__borda { color: #141510; }
-.cd__borda span { font-size: calc(4.6 * var(--u)); }
-.cd__borda--dir { transform: rotateY(90deg) translateZ(calc(71 * var(--u))); }
-.cd__borda--esq { transform: rotateY(-90deg) translateZ(calc(71 * var(--u))); }
-/* TOPO e BASE: acrílico, com a linha escura da bandeja por dentro */
-.cd__topo, .cd__base {
-  left: 0; top: calc(57.5 * var(--u)); width: 100%; height: calc(10 * var(--u));
-  background:
-    linear-gradient(rgb(255 255 255 / 0.85) 0 calc(0.5 * var(--u)), rgb(0 0 0 / 0) calc(0.5 * var(--u))),
-    linear-gradient(rgb(0 0 0 / 0) calc(4.6 * var(--u)), #1a1b19 calc(4.6 * var(--u)) calc(9.4 * var(--u)), rgb(0 0 0 / 0) calc(9.4 * var(--u))),
-    rgb(226 228 222 / 0.92);
-}
-.cd__topo { transform: rotateX(90deg) translateZ(calc(62.5 * var(--u))); }
-.cd__base { transform: rotateX(-90deg) translateZ(calc(62.5 * var(--u))); filter: brightness(0.7); }
-
-/* O DISCO — só quando existe a foto do CD verdadeiro (discos.ts, campo `disco`).
-   Fica dentro da caixa e sai pela borda direita da escolhida (Belinatti: o
-   disco aparece pela boca da capa), girando um quarto de volta. */
-.cd__disco {
-  position: absolute; left: calc(17 * var(--u)); top: calc(3.5 * var(--u));
-  width: calc(118 * var(--u)); height: calc(118 * var(--u)); border-radius: 50%; overflow: hidden;
-  transform: translateZ(calc(-1 * var(--u))); opacity: 0;
-  transition: transform 900ms var(--ease-passagem), opacity 240ms linear;
-}
-.cd__disco img { width: 100%; height: 100%; object-fit: cover; }
-.cd--ativo .cd__disco { opacity: 1; transform: translateX(calc(62 * var(--u))) translateZ(calc(-1 * var(--u))) rotate(90deg); transition-delay: 380ms, 300ms; }
-
-/* SOMBRA DE CONTATO: no chão, sob a caixa (no anel, a base faz esse papel) */
-.cd__sombra {
-  position: absolute; left: calc(-14 * var(--u)); top: calc(102 * var(--u)); width: calc(170 * var(--u)); height: calc(60 * var(--u));
-  transform: translateY(calc(23 * var(--u))) rotateX(90deg);
-  background: radial-gradient(closest-side, rgb(12 13 8 / 0.24), rgb(12 13 8 / 0.08) 60%, rgb(12 13 8 / 0));
-  pointer-events: none;
-}
-[data-mundo="simbolico"] .cd__sombra { background: radial-gradient(closest-side, rgb(0 0 0 / 0.5), rgb(0 0 0 / 0.18) 60%, rgb(0 0 0 / 0)); }
-.estante--anel .cd__sombra { display: none; }
-
-.cd:focus-visible { outline: none; }
-.cd:focus-visible .cd__frente { outline: 2px solid var(--foco); outline-offset: calc(3 * var(--u)); }
 
 /* a etiqueta que acompanha o mouse (Belinatti): "Álbum  Artista" */
 .estante__etiqueta {
@@ -450,7 +303,7 @@ html:not(.js) .aviao__persiana { transform: translateY(-100%); }
   .ficha-disco__faixas { grid-column: 1 / -1; grid-row: auto; }
 }
 @media (prefers-reduced-motion: reduce) {
-  .cd__disco, .ficha-disco { transition: none; animation: none; }
+  .ficha-disco, .estante__tela, .estante__fechar { transition: none; animation: none; }
 }
 
 /* o numeral grande à direita da cabeça de seção ("destinations/ 25" na referência) */
