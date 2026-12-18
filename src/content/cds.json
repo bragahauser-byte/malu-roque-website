@@ -35,6 +35,89 @@
     "licenca": "© gravadora/artista; reprodução ilustrativa; fonte: Cover Art Archive",
     "faltando": [
       "bandeja"
+    ],
+    "apple": {
+      "id": 945575406,
+      "url": "https://music.apple.com/us/album/californication-remastered/945575406",
+      "nome": "Californication (Remastered)",
+      "genero": "Alternative"
+    },
+    "faixas": [
+      {
+        "titulo": "Around the World",
+        "duracao": 239,
+        "previa": "https://audio-ssl.itunes.apple.com/itunes-assets/AudioPreview221/v4/3d/42/65/3d426522-dd21-64a7-022a-1dc2e3de196a/mzaf_9448375703980597862.plus.aac.p.m4a"
+      },
+      {
+        "titulo": "Parallel Universe",
+        "duracao": 271,
+        "previa": "https://audio-ssl.itunes.apple.com/itunes-assets/AudioPreview211/v4/34/ca/28/34ca28dd-c57b-543a-5a15-46a4469d360c/mzaf_11437164132552079726.plus.aac.p.m4a"
+      },
+      {
+        "titulo": "Scar Tissue",
+        "duracao": 217,
+        "previa": "https://audio-ssl.itunes.apple.com/itunes-assets/AudioPreview211/v4/97/33/df/9733df1f-2726-c5be-bc9f-5ebac09cc0a2/mzaf_17322781035119617458.plus.aac.p.m4a"
+      },
+      {
+        "titulo": "Otherside",
+        "duracao": 256,
+        "previa": "https://audio-ssl.itunes.apple.com/itunes-assets/AudioPreview211/v4/3f/00/92/3f009217-812d-9bb5-95cc-2c2e94bebb66/mzaf_49028740488899740.plus.aac.p.m4a"
+      },
+      {
+        "titulo": "Get On Top",
+        "duracao": 198,
+        "previa": "https://audio-ssl.itunes.apple.com/itunes-assets/AudioPreview221/v4/ae/b5/bb/aeb5bbff-184f-f702-9ef7-02f20eca1528/mzaf_843838281540248990.plus.aac.p.m4a"
+      },
+      {
+        "titulo": "Californication",
+        "duracao": 321,
+        "previa": "https://audio-ssl.itunes.apple.com/itunes-assets/AudioPreview221/v4/fc/1a/01/fc1a01fe-375d-5cb2-93ef-55a693524abe/mzaf_6269587594887308656.plus.aac.p.m4a"
+      },
+      {
+        "titulo": "Easily",
+        "duracao": 231,
+        "previa": "https://audio-ssl.itunes.apple.com/itunes-assets/AudioPreview221/v4/4b/5d/a7/4b5da7eb-491b-0605-eae1-57f5a1d5f028/mzaf_18401896580735726322.plus.aac.p.m4a"
+      },
+      {
+        "titulo": "Porcelain",
+        "duracao": 164,
+        "previa": "https://audio-ssl.itunes.apple.com/itunes-assets/AudioPreview211/v4/a6/97/07/a6970725-830f-ee90-754b-53c5f053ce0e/mzaf_3084671178629079724.plus.aac.p.m4a"
+      },
+      {
+        "titulo": "Emit Remmus",
+        "duracao": 240,
+        "previa": "https://audio-ssl.itunes.apple.com/itunes-assets/AudioPreview211/v4/a1/a9/6d/a1a96dc7-315c-ef4c-9e2e-984a9b712157/mzaf_17915600326963115118.plus.aac.p.m4a"
+      },
+      {
+        "titulo": "I Like Dirt",
+        "duracao": 158,
+        "previa": "https://audio-ssl.itunes.apple.com/itunes-assets/AudioPreview221/v4/99/30/59/993059e8-e5c9-2160-18a6-aaf59ecf0eb9/mzaf_16965081716321196981.plus.aac.p.m4a"
+      },
+      {
+        "titulo": "This Velvet Glove",
+        "duracao": 225,
+        "previa": "https://audio-ssl.itunes.apple.com/itunes-assets/AudioPreview221/v4/74/a5/e6/74a5e6ab-a530-fffb-658d-7c865382e3b4/mzaf_4133130319268618671.plus.aac.p.m4a"
+      },
+      {
+        "titulo": "Savior",
+        "duracao": 292,
+        "previa": "https://audio-ssl.itunes.apple.com/itunes-assets/AudioPreview211/v4/49/53/cc/4953cc36-de87-25ce-9f81-8accb3713f56/mzaf_13090989416575167913.plus.aac.p.m4a"
+      },
+      {
+        "titulo": "Purple Stain",
+        "duracao": 253,
+        "previa": "https://audio-ssl.itunes.apple.com/itunes-assets/AudioPreview211/v4/f3/34/a2/f334a22e-e24c-9791-15db-90d2ad0cbb54/mzaf_11045835130293648606.plus.aac.p.m4a"
+      },
+      {
+        "titulo": "Right On Time",
+        "duracao": 112,
+        "previa": "https://audio-ssl.itunes.apple.com/itunes-assets/AudioPreview211/v4/6d/9b/e5/6d9be567-164a-36bb-c84c-cb0bc1b5ceea/mzaf_1600469339025458739.plus.aac.p.m4a"
+      },
+      {
+        "titulo": "Road Trippin'",
+        "duracao": 206,
+        "previa": "https://audio-ssl.itunes.apple.com/itunes-assets/AudioPreview211/v4/f0/35/f4/f035f4d3-e819-ea8b-7525-e7039cb6a8b3/mzaf_17755627608618270760.plus.aac.p.m4a"
+      }
     ]
   },
   "blood-sugar-sex-magik": {
@@ -71,6 +154,99 @@
     "licenca": "© gravadora/artista; reprodução ilustrativa; fonte: Cover Art Archive",
     "faltando": [
       "bandeja"
+    ],
+    "apple": {
+      "id": 945581828,
+      "url": "https://music.apple.com/us/album/blood-sugar-sex-magik/945581828",
+      "nome": "Blood Sugar Sex Magik",
+      "genero": "Rock"
+    },
+    "faixas": [
+      {
+        "titulo": "The Power of Equality",
+        "duracao": 243,
+        "previa": "https://audio-ssl.itunes.apple.com/itunes-assets/AudioPreview221/v4/e4/fd/8f/e4fd8f07-6258-0f2c-bbd2-02b9b5ee9bb0/mzaf_12364036903806302514.plus.aac.p.m4a"
+      },
+      {
+        "titulo": "If You Have to Ask",
+        "duracao": 217,
+        "previa": "https://audio-ssl.itunes.apple.com/itunes-assets/AudioPreview211/v4/5b/a1/12/5ba1121c-029f-6925-b0cf-2c9cbb24576d/mzaf_7495112070282101682.plus.aac.p.m4a"
+      },
+      {
+        "titulo": "Breaking the Girl",
+        "duracao": 295,
+        "previa": "https://audio-ssl.itunes.apple.com/itunes-assets/AudioPreview221/v4/0c/c0/d1/0cc0d12a-8f32-0ae2-7503-d78c1e0ba990/mzaf_12567994049627210926.plus.aac.p.m4a"
+      },
+      {
+        "titulo": "Funky Monks",
+        "duracao": 323,
+        "previa": "https://audio-ssl.itunes.apple.com/itunes-assets/AudioPreview211/v4/1a/54/77/1a54773c-c148-9159-5253-51d8fdf98643/mzaf_11792790337913602349.plus.aac.p.m4a"
+      },
+      {
+        "titulo": "Suck My Kiss",
+        "duracao": 217,
+        "previa": "https://audio-ssl.itunes.apple.com/itunes-assets/AudioPreview221/v4/0d/ba/e5/0dbae51b-129f-c445-1916-e06bd932be5e/mzaf_8761019637968998344.plus.aac.p.m4a"
+      },
+      {
+        "titulo": "I Could Have Lied",
+        "duracao": 244,
+        "previa": "https://audio-ssl.itunes.apple.com/itunes-assets/AudioPreview211/v4/07/20/3d/07203da8-c4a0-d09d-8569-035a30162260/mzaf_2816272396067638178.plus.aac.p.m4a"
+      },
+      {
+        "titulo": "Mellowship Slinky In B Major",
+        "duracao": 240,
+        "previa": "https://audio-ssl.itunes.apple.com/itunes-assets/AudioPreview221/v4/2c/f8/0d/2cf80d3c-221a-44b6-2770-eb9590298bcc/mzaf_9517176593554327235.plus.aac.p.m4a"
+      },
+      {
+        "titulo": "The Righteous & the Wicked",
+        "duracao": 248,
+        "previa": "https://audio-ssl.itunes.apple.com/itunes-assets/AudioPreview221/v4/2f/42/90/2f4290d9-53c5-aea6-1dff-d5d17b612b29/mzaf_11223920766337306881.plus.aac.p.m4a"
+      },
+      {
+        "titulo": "Give It Away",
+        "duracao": 283,
+        "previa": "https://audio-ssl.itunes.apple.com/itunes-assets/AudioPreview221/v4/ce/82/d1/ce82d1fc-7168-664d-050d-3877cddc05f8/mzaf_6727884598986083470.plus.aac.p.m4a"
+      },
+      {
+        "titulo": "Blood Sugar Sex Magik",
+        "duracao": 271,
+        "previa": "https://audio-ssl.itunes.apple.com/itunes-assets/AudioPreview221/v4/4b/b4/e8/4bb4e8b3-1613-f6ce-8994-794f60facac5/mzaf_13601453462171617447.plus.aac.p.m4a"
+      },
+      {
+        "titulo": "Under the Bridge",
+        "duracao": 264,
+        "previa": "https://audio-ssl.itunes.apple.com/itunes-assets/AudioPreview221/v4/9b/5b/76/9b5b76af-214c-82c9-2dae-5971e3bb25ba/mzaf_12325461313798845398.plus.aac.p.m4a"
+      },
+      {
+        "titulo": "Naked In the Rain",
+        "duracao": 265,
+        "previa": "https://audio-ssl.itunes.apple.com/itunes-assets/AudioPreview211/v4/8c/db/94/8cdb9428-0855-9535-91e5-a7b358f5d234/mzaf_21351585143044530.plus.aac.p.m4a"
+      },
+      {
+        "titulo": "Apache Rose Peacock",
+        "duracao": 282,
+        "previa": "https://audio-ssl.itunes.apple.com/itunes-assets/AudioPreview211/v4/73/59/f8/7359f800-d9dc-cb63-b238-43b29036bacc/mzaf_1607953154831244234.plus.aac.p.m4a"
+      },
+      {
+        "titulo": "The Greeting Song",
+        "duracao": 193,
+        "previa": "https://audio-ssl.itunes.apple.com/itunes-assets/AudioPreview211/v4/c3/bd/d7/c3bdd78c-d0b6-3162-486c-881aae1c07e0/mzaf_17672412108151067434.plus.aac.p.m4a"
+      },
+      {
+        "titulo": "My Lovely Man",
+        "duracao": 280,
+        "previa": "https://audio-ssl.itunes.apple.com/itunes-assets/AudioPreview211/v4/25/5e/b8/255eb87f-e822-672d-d150-3358e7a70d57/mzaf_17083578804998590317.plus.aac.p.m4a"
+      },
+      {
+        "titulo": "Sir Psycho Sexy",
+        "duracao": 496,
+        "previa": "https://audio-ssl.itunes.apple.com/itunes-assets/AudioPreview221/v4/d8/6f/a6/d86fa62d-0c96-b59d-4fcf-4cd3ff35694b/mzaf_927788059745919976.plus.aac.p.m4a"
+      },
+      {
+        "titulo": "They're Red Hot",
+        "duracao": 70,
+        "previa": "https://audio-ssl.itunes.apple.com/itunes-assets/AudioPreview211/v4/be/85/05/be8505c8-fa7d-ca85-8dff-840a80d028c8/mzaf_6897724363283975550.plus.aac.p.m4a"
+      }
     ]
   },
   "morning-glory": {
@@ -111,7 +287,75 @@
       }
     ],
     "licenca": "© gravadora/artista; reprodução ilustrativa; fonte: Cover Art Archive",
-    "faltando": []
+    "faltando": [],
+    "apple": {
+      "id": 1517447039,
+      "url": "https://music.apple.com/us/album/whats-the-story-morning-glory/1517447039",
+      "nome": "(What's the Story) Morning Glory?",
+      "genero": "Indie Rock"
+    },
+    "faixas": [
+      {
+        "titulo": "Hello",
+        "duracao": 203,
+        "previa": "https://audio-ssl.itunes.apple.com/itunes-assets/AudioPreview211/v4/e4/5f/cf/e45fcf9a-c83d-3b8c-45ba-7d14a0f528c3/mzaf_18088385175661683265.plus.aac.p.m4a"
+      },
+      {
+        "titulo": "Roll with It",
+        "duracao": 240,
+        "previa": "https://audio-ssl.itunes.apple.com/itunes-assets/AudioPreview211/v4/aa/d6/0c/aad60c55-b79b-1e47-614b-fbe0d5439bb1/mzaf_9432313993095398614.plus.aac.p.m4a"
+      },
+      {
+        "titulo": "Wonderwall",
+        "duracao": 259,
+        "previa": "https://audio-ssl.itunes.apple.com/itunes-assets/AudioPreview221/v4/ab/16/93/ab16933c-6203-3db9-9da9-513ff1c8496d/mzaf_16993612140334549994.plus.aac.p.m4a"
+      },
+      {
+        "titulo": "Don't Look Back in Anger",
+        "duracao": 288,
+        "previa": "https://audio-ssl.itunes.apple.com/itunes-assets/AudioPreview221/v4/3d/25/89/3d2589b0-5ecd-a519-758a-12c1110dfc7b/mzaf_9233160908779902384.plus.aac.p.m4a"
+      },
+      {
+        "titulo": "Hey Now!",
+        "duracao": 342,
+        "previa": "https://audio-ssl.itunes.apple.com/itunes-assets/AudioPreview211/v4/3b/4c/90/3b4c90a1-9231-584d-653b-a2f40d3e3c70/mzaf_1796884940266661106.plus.aac.p.m4a"
+      },
+      {
+        "titulo": "The Swamp Song (Version 1)",
+        "duracao": 45,
+        "previa": "https://audio-ssl.itunes.apple.com/itunes-assets/AudioPreview221/v4/4b/59/81/4b598161-20e0-7242-f276-1bc73e6524a5/mzaf_1910617284319253332.plus.aac.p.m4a"
+      },
+      {
+        "titulo": "Some Might Say",
+        "duracao": 328,
+        "previa": "https://audio-ssl.itunes.apple.com/itunes-assets/AudioPreview221/v4/e9/c4/69/e9c46908-26db-6516-705b-1ea29959628d/mzaf_1738401883950640798.plus.aac.p.m4a"
+      },
+      {
+        "titulo": "Cast No Shadow",
+        "duracao": 295,
+        "previa": "https://audio-ssl.itunes.apple.com/itunes-assets/AudioPreview211/v4/3b/f8/2e/3bf82e30-f37a-9197-c1f3-ffed61d6ab8d/mzaf_15052407285141311780.plus.aac.p.m4a"
+      },
+      {
+        "titulo": "She's Electric",
+        "duracao": 221,
+        "previa": "https://audio-ssl.itunes.apple.com/itunes-assets/AudioPreview211/v4/88/20/29/8820297d-5b6d-286f-c88d-3927fd1ae22f/mzaf_4846050215701792883.plus.aac.p.m4a"
+      },
+      {
+        "titulo": "Morning Glory",
+        "duracao": 304,
+        "previa": "https://audio-ssl.itunes.apple.com/itunes-assets/AudioPreview221/v4/b7/14/88/b7148894-a7dd-c91b-5b7b-23fda7e1bd6b/mzaf_5542466970877067308.plus.aac.p.m4a"
+      },
+      {
+        "titulo": "The Swamp Song (Version 2)",
+        "duracao": 39,
+        "previa": "https://audio-ssl.itunes.apple.com/itunes-assets/AudioPreview221/v4/38/23/b6/3823b6d4-5643-c337-c646-f82a12ab4706/mzaf_14462811376450843124.plus.aac.p.m4a"
+      },
+      {
+        "titulo": "Champagne Supernova",
+        "duracao": 451,
+        "previa": "https://audio-ssl.itunes.apple.com/itunes-assets/AudioPreview221/v4/26/5b/a4/265ba488-b2d6-4167-c7e7-d5e742c127f1/mzaf_3887073145349385194.plus.aac.p.m4a"
+      }
+    ]
   },
   "definitely-maybe": {
     "titulo": "Definitely Maybe",
@@ -151,7 +395,70 @@
       }
     ],
     "licenca": "© gravadora/artista; reprodução ilustrativa; fonte: Cover Art Archive",
-    "faltando": []
+    "faltando": [],
+    "apple": {
+      "id": 1517506402,
+      "url": "https://music.apple.com/us/album/definitely-maybe/1517506402",
+      "nome": "Definitely Maybe",
+      "genero": "Indie Rock"
+    },
+    "faixas": [
+      {
+        "titulo": "Rock 'n' Roll Star",
+        "duracao": 323,
+        "previa": "https://audio-ssl.itunes.apple.com/itunes-assets/AudioPreview211/v4/c5/ba/1c/c5ba1c69-10f8-a48c-f680-5370f2cc535e/mzaf_11095103929295699420.plus.aac.p.m4a"
+      },
+      {
+        "titulo": "Shakermaker",
+        "duracao": 308,
+        "previa": "https://audio-ssl.itunes.apple.com/itunes-assets/AudioPreview221/v4/4d/ac/e8/4dace819-5390-0b4d-23f8-5c7d59876af8/mzaf_17050709385886681915.plus.aac.p.m4a"
+      },
+      {
+        "titulo": "Live Forever",
+        "duracao": 277,
+        "previa": "https://audio-ssl.itunes.apple.com/itunes-assets/AudioPreview221/v4/16/f1/ac/16f1ac05-b12f-fd37-d862-ae5cd9772187/mzaf_16674267505849232959.plus.aac.p.m4a"
+      },
+      {
+        "titulo": "Up in the Sky",
+        "duracao": 269,
+        "previa": "https://audio-ssl.itunes.apple.com/itunes-assets/AudioPreview211/v4/6a/bb/1d/6abb1d22-a4b0-b0b2-2a0c-dd1a13c21d78/mzaf_6584985561398520129.plus.aac.p.m4a"
+      },
+      {
+        "titulo": "Columbia",
+        "duracao": 377,
+        "previa": "https://audio-ssl.itunes.apple.com/itunes-assets/AudioPreview221/v4/01/00/b5/0100b58f-1b0e-d116-1f62-baf962f2a058/mzaf_1144173855316168797.plus.aac.p.m4a"
+      },
+      {
+        "titulo": "Supersonic",
+        "duracao": 284,
+        "previa": "https://audio-ssl.itunes.apple.com/itunes-assets/AudioPreview221/v4/02/ab/ec/02abec76-a378-d36e-a6dd-82e58f43ad2b/mzaf_11427168020249085072.plus.aac.p.m4a"
+      },
+      {
+        "titulo": "Bring It on Down",
+        "duracao": 258,
+        "previa": "https://audio-ssl.itunes.apple.com/itunes-assets/AudioPreview211/v4/d9/b8/b2/d9b8b264-9b9f-ba44-e964-495ea3eac5a1/mzaf_12323899168146487720.plus.aac.p.m4a"
+      },
+      {
+        "titulo": "Cigarettes & Alcohol",
+        "duracao": 289,
+        "previa": "https://audio-ssl.itunes.apple.com/itunes-assets/AudioPreview211/v4/0e/eb/b2/0eebb27a-f1a3-0b1f-5995-11f924025ed2/mzaf_10543758657886768503.plus.aac.p.m4a"
+      },
+      {
+        "titulo": "Digsy's Dinner",
+        "duracao": 152,
+        "previa": "https://audio-ssl.itunes.apple.com/itunes-assets/AudioPreview221/v4/02/b3/46/02b346d3-4c35-0c4e-3291-00926d15bad4/mzaf_8880504391689294276.plus.aac.p.m4a"
+      },
+      {
+        "titulo": "Slide Away",
+        "duracao": 393,
+        "previa": "https://audio-ssl.itunes.apple.com/itunes-assets/AudioPreview221/v4/db/5e/e8/db5ee8c8-5018-6245-5476-665fdb3fbeac/mzaf_12235809280652988610.plus.aac.p.m4a"
+      },
+      {
+        "titulo": "Married With Children",
+        "duracao": 193,
+        "previa": "https://audio-ssl.itunes.apple.com/itunes-assets/AudioPreview221/v4/04/54/b1/0454b18b-baff-3dc0-1000-1038862b417b/mzaf_9831571126317812615.plus.aac.p.m4a"
+      }
+    ]
   },
   "back-to-black": {
     "titulo": "Back to Black",
@@ -191,7 +498,70 @@
       }
     ],
     "licenca": "© gravadora/artista; reprodução ilustrativa; fonte: Cover Art Archive",
-    "faltando": []
+    "faltando": [],
+    "apple": {
+      "id": 1422677780,
+      "url": "https://music.apple.com/us/album/back-to-black/1422677780",
+      "nome": "Back To Black",
+      "genero": "R&B/Soul"
+    },
+    "faixas": [
+      {
+        "titulo": "Rehab",
+        "duracao": 215,
+        "previa": "https://audio-ssl.itunes.apple.com/itunes-assets/AudioPreview221/v4/c0/7f/37/c07f37f1-a8e1-b093-f643-9e3bae02589b/mzaf_10374144630525520706.plus.aac.p.m4a"
+      },
+      {
+        "titulo": "You Know I'm No Good",
+        "duracao": 257,
+        "previa": "https://audio-ssl.itunes.apple.com/itunes-assets/AudioPreview221/v4/b8/9c/5a/b89c5aa9-5433-68c8-38d1-75fd85862ffb/mzaf_17195324683878243507.plus.aac.p.m4a"
+      },
+      {
+        "titulo": "Me & Mr Jones",
+        "duracao": 153,
+        "previa": "https://audio-ssl.itunes.apple.com/itunes-assets/AudioPreview211/v4/c2/ad/79/c2ad79ae-8444-bea4-af77-704e59091606/mzaf_4320860161111418934.plus.aac.p.m4a"
+      },
+      {
+        "titulo": "Just Friends",
+        "duracao": 193,
+        "previa": "https://audio-ssl.itunes.apple.com/itunes-assets/AudioPreview221/v4/2b/db/36/2bdb36a0-a21d-9218-4f58-755bb750b68a/mzaf_4551536709127925899.plus.aac.p.m4a"
+      },
+      {
+        "titulo": "Back To Black",
+        "duracao": 241,
+        "previa": "https://audio-ssl.itunes.apple.com/itunes-assets/AudioPreview211/v4/73/9f/24/739f24b0-91ae-c5b6-ba60-d0aa99b945b6/mzaf_17946551512137195283.plus.aac.p.m4a"
+      },
+      {
+        "titulo": "Love Is A Losing Game",
+        "duracao": 155,
+        "previa": "https://audio-ssl.itunes.apple.com/itunes-assets/AudioPreview211/v4/7f/a7/95/7fa795ad-e3ce-7f0a-e0b5-abefc99db5c6/mzaf_8043863505583913601.plus.aac.p.m4a"
+      },
+      {
+        "titulo": "Tears Dry On Their Own",
+        "duracao": 186,
+        "previa": "https://audio-ssl.itunes.apple.com/itunes-assets/AudioPreview211/v4/b8/47/76/b8477690-2973-fa26-5a8e-de2f4a074c1b/mzaf_11222995592394807402.plus.aac.p.m4a"
+      },
+      {
+        "titulo": "Wake Up Alone",
+        "duracao": 222,
+        "previa": "https://audio-ssl.itunes.apple.com/itunes-assets/AudioPreview221/v4/76/5b/3e/765b3e4b-f733-880a-565e-2e17402f80f2/mzaf_10595148639519694595.plus.aac.p.m4a"
+      },
+      {
+        "titulo": "Some Unholy War",
+        "duracao": 143,
+        "previa": "https://audio-ssl.itunes.apple.com/itunes-assets/AudioPreview211/v4/4f/7c/98/4f7c9810-eff4-cd01-a4f7-06be45909e79/mzaf_5718745609670022368.plus.aac.p.m4a"
+      },
+      {
+        "titulo": "He Can Only Hold Her",
+        "duracao": 166,
+        "previa": "https://audio-ssl.itunes.apple.com/itunes-assets/AudioPreview221/v4/89/02/87/890287f7-12fd-5f91-5ae2-3665dc8cebc0/mzaf_1644681193364109018.plus.aac.p.m4a"
+      },
+      {
+        "titulo": "Addicted",
+        "duracao": 165,
+        "previa": "https://audio-ssl.itunes.apple.com/itunes-assets/AudioPreview221/v4/a1/33/5b/a1335bf4-4089-a927-b40b-e4b5acd7731e/mzaf_9327604299575343244.plus.aac.p.m4a"
+      }
+    ]
   },
   "led-zeppelin-iv": {
     "titulo": "Led Zeppelin IV",
@@ -227,6 +597,54 @@
     "licenca": "© gravadora/artista; reprodução ilustrativa; fonte: Cover Art Archive",
     "faltando": [
       "bandeja"
+    ],
+    "apple": {
+      "id": 580708175,
+      "url": "https://music.apple.com/us/album/led-zeppelin-iv-remastered/580708175",
+      "nome": "Led Zeppelin IV (Remastered)",
+      "genero": "Rock"
+    },
+    "faixas": [
+      {
+        "titulo": "Black Dog",
+        "duracao": 295,
+        "previa": "https://audio-ssl.itunes.apple.com/itunes-assets/AudioPreview211/v4/96/53/e6/9653e686-47ae-8595-25af-85cccd820378/mzaf_68244809129836321.plus.aac.p.m4a"
+      },
+      {
+        "titulo": "Rock and Roll",
+        "duracao": 221,
+        "previa": "https://audio-ssl.itunes.apple.com/itunes-assets/AudioPreview211/v4/b4/3d/34/b43d3430-59c8-92e1-8c2c-fcecba560399/mzaf_4740108245528485571.plus.aac.p.m4a"
+      },
+      {
+        "titulo": "The Battle of Evermore",
+        "duracao": 352,
+        "previa": "https://audio-ssl.itunes.apple.com/itunes-assets/AudioPreview221/v4/bb/33/f5/bb33f502-80ba-d30f-c98c-be12a8f84915/mzaf_4614409928061981144.plus.aac.p.m4a"
+      },
+      {
+        "titulo": "Stairway to Heaven",
+        "duracao": 483,
+        "previa": "https://audio-ssl.itunes.apple.com/itunes-assets/AudioPreview211/v4/a2/e9/c8/a2e9c8fb-e282-9e9d-b5f9-d44fadb07e1e/mzaf_13939222705716798166.plus.aac.p.m4a"
+      },
+      {
+        "titulo": "Misty Mountain Hop",
+        "duracao": 279,
+        "previa": "https://audio-ssl.itunes.apple.com/itunes-assets/AudioPreview221/v4/77/41/a7/7741a7e0-dcfd-e503-0f3b-3f4633f62900/mzaf_3098321746799069069.plus.aac.p.m4a"
+      },
+      {
+        "titulo": "Four Sticks",
+        "duracao": 285,
+        "previa": "https://audio-ssl.itunes.apple.com/itunes-assets/AudioPreview211/v4/08/3d/d6/083dd6f9-4600-9117-61e3-2fc3c35d0ad2/mzaf_17712175067949934668.plus.aac.p.m4a"
+      },
+      {
+        "titulo": "Going to California",
+        "duracao": 212,
+        "previa": "https://audio-ssl.itunes.apple.com/itunes-assets/AudioPreview221/v4/aa/18/2a/aa182a19-32ff-2be4-6a26-4295572abbda/mzaf_5206693928024679946.plus.aac.p.m4a"
+      },
+      {
+        "titulo": "When the Levee Breaks",
+        "duracao": 429,
+        "previa": "https://audio-ssl.itunes.apple.com/itunes-assets/AudioPreview211/v4/36/f6/4c/36f64ce4-774b-6b20-64b4-1bbae290b301/mzaf_8305817511144618937.plus.aac.p.m4a"
+      }
     ]
   },
   "abbey-road": {
@@ -263,6 +681,99 @@
     "licenca": "© gravadora/artista; reprodução ilustrativa; fonte: Cover Art Archive",
     "faltando": [
       "bandeja"
+    ],
+    "apple": {
+      "id": 6818128121,
+      "url": "https://music.apple.com/us/album/abbey-road-remastered-2009/6818128121",
+      "nome": "Abbey Road (Remastered 2009)",
+      "genero": "Rock"
+    },
+    "faixas": [
+      {
+        "titulo": "Come Together",
+        "duracao": 260,
+        "previa": "https://audio-ssl.itunes.apple.com/itunes-assets/AudioPreview211/v4/b7/b6/f4/b7b6f4cf-a1d6-972d-9bc5-89740b5cf774/mzaf_926247360294422106.plus.aac.p.m4a"
+      },
+      {
+        "titulo": "Something",
+        "duracao": 182,
+        "previa": "https://audio-ssl.itunes.apple.com/itunes-assets/AudioPreview211/v4/8d/b4/ca/8db4ca4d-4ae6-9c3a-374a-ed1bbe756157/mzaf_14584110949844214912.plus.aac.p.m4a"
+      },
+      {
+        "titulo": "Maxwell's Silver Hammer",
+        "duracao": 208,
+        "previa": "https://audio-ssl.itunes.apple.com/itunes-assets/AudioPreview211/v4/a7/b3/f4/a7b3f4eb-e56a-5825-32fb-f999b84bb79a/mzaf_14586579628257496304.plus.aac.p.m4a"
+      },
+      {
+        "titulo": "Oh! Darling",
+        "duracao": 207,
+        "previa": "https://audio-ssl.itunes.apple.com/itunes-assets/AudioPreview211/v4/ff/b3/81/ffb381e0-47aa-62c1-77fd-ced7d25d72be/mzaf_11990037715146759183.plus.aac.p.m4a"
+      },
+      {
+        "titulo": "Octopus's Garden",
+        "duracao": 171,
+        "previa": "https://audio-ssl.itunes.apple.com/itunes-assets/AudioPreview211/v4/5f/0b/40/5f0b407a-9dd6-af40-09f9-4d5321091b83/mzaf_8194353703355338418.plus.aac.p.m4a"
+      },
+      {
+        "titulo": "I Want You (She's So Heavy)",
+        "duracao": 467,
+        "previa": "https://audio-ssl.itunes.apple.com/itunes-assets/AudioPreview221/v4/7f/8b/7f/7f8b7fa7-64bc-010a-e85c-e836874b2ca9/mzaf_5731686685555617149.plus.aac.p.m4a"
+      },
+      {
+        "titulo": "Here Comes The Sun",
+        "duracao": 186,
+        "previa": "https://audio-ssl.itunes.apple.com/itunes-assets/AudioPreview221/v4/96/e6/52/96e65255-6cf8-c9c1-c4ae-35e3825608be/mzaf_10593937727034167640.plus.aac.p.m4a"
+      },
+      {
+        "titulo": "Because",
+        "duracao": 166,
+        "previa": "https://audio-ssl.itunes.apple.com/itunes-assets/AudioPreview211/v4/05/fd/f7/05fdf758-4a4e-a162-704c-1351219a3ce9/mzaf_16142739061460967636.plus.aac.p.m4a"
+      },
+      {
+        "titulo": "You Never Give Me Your Money",
+        "duracao": 243,
+        "previa": "https://audio-ssl.itunes.apple.com/itunes-assets/AudioPreview211/v4/31/d4/bd/31d4bd25-ca6d-4bba-4d1c-a49c84d1bfcd/mzaf_3708322295412553857.plus.aac.p.m4a"
+      },
+      {
+        "titulo": "Sun King",
+        "duracao": 146,
+        "previa": "https://audio-ssl.itunes.apple.com/itunes-assets/AudioPreview211/v4/7e/98/7c/7e987c69-4a75-9351-f7ef-197383ca0c7f/mzaf_4831486228377922429.plus.aac.p.m4a"
+      },
+      {
+        "titulo": "Mean Mr Mustard",
+        "duracao": 67,
+        "previa": "https://audio-ssl.itunes.apple.com/itunes-assets/AudioPreview221/v4/ff/15/69/ff1569e9-eeab-cd41-b1c4-2b98250f852d/mzaf_6228972464529102785.plus.aac.p.m4a"
+      },
+      {
+        "titulo": "Polythene Pam",
+        "duracao": 73,
+        "previa": "https://audio-ssl.itunes.apple.com/itunes-assets/AudioPreview211/v4/2f/89/53/2f8953e6-bd63-12e4-06d7-48eadc386b72/mzaf_3093561344151818780.plus.aac.p.m4a"
+      },
+      {
+        "titulo": "She Came In Through The Bathroom Window",
+        "duracao": 119,
+        "previa": "https://audio-ssl.itunes.apple.com/itunes-assets/AudioPreview221/v4/54/d0/38/54d038ae-834a-61ba-3379-c612f52dff41/mzaf_12238139202311329299.plus.aac.p.m4a"
+      },
+      {
+        "titulo": "Golden Slumbers",
+        "duracao": 92,
+        "previa": "https://audio-ssl.itunes.apple.com/itunes-assets/AudioPreview221/v4/9d/01/8b/9d018b9a-d028-213b-9c53-b41dc519c986/mzaf_17038294942510924795.plus.aac.p.m4a"
+      },
+      {
+        "titulo": "Carry That Weight",
+        "duracao": 96,
+        "previa": "https://audio-ssl.itunes.apple.com/itunes-assets/AudioPreview211/v4/c3/b4/56/c3b456e9-bb8b-55ac-80a6-52b09db3731f/mzaf_7041956596566092154.plus.aac.p.m4a"
+      },
+      {
+        "titulo": "The End",
+        "duracao": 142,
+        "previa": "https://audio-ssl.itunes.apple.com/itunes-assets/AudioPreview211/v4/15/83/0c/15830cd6-be98-2340-617c-ea131b7436d5/mzaf_14911494578152958140.plus.aac.p.m4a"
+      },
+      {
+        "titulo": "Her Majesty",
+        "duracao": 26,
+        "previa": "https://audio-ssl.itunes.apple.com/itunes-assets/AudioPreview211/v4/79/ab/0b/79ab0b84-099f-41fe-1186-7cba007a3bca/mzaf_600487342531396760.plus.aac.p.m4a"
+      }
     ]
   },
   "dark-side-of-the-moon": {
@@ -299,6 +810,64 @@
     "licenca": "© gravadora/artista; reprodução ilustrativa; fonte: Cover Art Archive",
     "faltando": [
       "bandeja"
+    ],
+    "apple": {
+      "id": 1065973699,
+      "url": "https://music.apple.com/us/album/the-dark-side-of-the-moon/1065973699",
+      "nome": "The Dark Side of the Moon",
+      "genero": "Rock"
+    },
+    "faixas": [
+      {
+        "titulo": "Speak to Me",
+        "duracao": 64,
+        "previa": "https://audio-ssl.itunes.apple.com/itunes-assets/AudioPreview221/v4/9b/f4/c4/9bf4c4bf-04fa-7aa7-72dd-061ed46db988/mzaf_2541113892140759482.plus.aac.p.m4a"
+      },
+      {
+        "titulo": "Breathe (In the Air)",
+        "duracao": 170,
+        "previa": "https://audio-ssl.itunes.apple.com/itunes-assets/AudioPreview221/v4/81/89/f1/8189f16a-9181-0900-9d73-29bfc3551a6c/mzaf_5153718388939194858.plus.aac.p.m4a"
+      },
+      {
+        "titulo": "On the Run",
+        "duracao": 216,
+        "previa": "https://audio-ssl.itunes.apple.com/itunes-assets/AudioPreview211/v4/59/4e/82/594e8242-54db-78bc-b263-a9955a8fc6cb/mzaf_4915087858668832246.plus.aac.p.m4a"
+      },
+      {
+        "titulo": "Time",
+        "duracao": 423,
+        "previa": "https://audio-ssl.itunes.apple.com/itunes-assets/AudioPreview221/v4/a2/73/36/a27336b7-07c8-207a-74fd-9926910f9903/mzaf_10065953245083721782.plus.aac.p.m4a"
+      },
+      {
+        "titulo": "The Great Gig In the Sky",
+        "duracao": 284,
+        "previa": "https://audio-ssl.itunes.apple.com/itunes-assets/AudioPreview211/v4/d2/f9/48/d2f94857-4c9e-8b5c-f217-1d1545190a23/mzaf_6255469880857885400.plus.aac.p.m4a"
+      },
+      {
+        "titulo": "Money",
+        "duracao": 380,
+        "previa": "https://audio-ssl.itunes.apple.com/itunes-assets/AudioPreview211/v4/6d/43/69/6d43694d-0ab0-cac6-6778-d3831d043d37/mzaf_8557628658392699332.plus.aac.p.m4a"
+      },
+      {
+        "titulo": "Us and Them",
+        "duracao": 473,
+        "previa": "https://audio-ssl.itunes.apple.com/itunes-assets/AudioPreview211/v4/15/44/34/15443442-d2d6-bf9a-d98d-f4872d04a16d/mzaf_10707973549145377888.plus.aac.p.m4a"
+      },
+      {
+        "titulo": "Any Colour You Like",
+        "duracao": 206,
+        "previa": "https://audio-ssl.itunes.apple.com/itunes-assets/AudioPreview221/v4/55/77/f8/5577f8e3-8aa3-558e-47a2-00a28dcdc218/mzaf_15382453207393240964.plus.aac.p.m4a"
+      },
+      {
+        "titulo": "Brain Damage",
+        "duracao": 230,
+        "previa": "https://audio-ssl.itunes.apple.com/itunes-assets/AudioPreview221/v4/fa/1b/10/fa1b10d4-45f9-542a-85c1-b32727f2a6b4/mzaf_15184777506201061632.plus.aac.p.m4a"
+      },
+      {
+        "titulo": "Eclipse",
+        "duracao": 127,
+        "previa": "https://audio-ssl.itunes.apple.com/itunes-assets/AudioPreview221/v4/cb/e6/87/cbe6871b-2736-6139-f60e-97097212d5bd/mzaf_11795631498374214497.plus.aac.p.m4a"
+      }
     ]
   },
   "rumours": {
@@ -335,6 +904,69 @@
     "licenca": "© gravadora/artista; reprodução ilustrativa; fonte: Cover Art Archive",
     "faltando": [
       "bandeja"
+    ],
+    "apple": {
+      "id": 594061854,
+      "url": "https://music.apple.com/us/album/rumours/594061854",
+      "nome": "Rumours",
+      "genero": "Rock"
+    },
+    "faixas": [
+      {
+        "titulo": "Second Hand News",
+        "duracao": 176,
+        "previa": "https://audio-ssl.itunes.apple.com/itunes-assets/AudioPreview211/v4/4f/69/e6/4f69e68c-224c-39ce-e80c-6015940fb338/mzaf_8292619002307513028.plus.aac.p.m4a"
+      },
+      {
+        "titulo": "Dreams",
+        "duracao": 258,
+        "previa": "https://audio-ssl.itunes.apple.com/itunes-assets/AudioPreview211/v4/d4/37/e7/d437e72a-c41b-332c-f196-bee295a9d673/mzaf_11574904347171701919.plus.aac.p.m4a"
+      },
+      {
+        "titulo": "Never Going Back Again",
+        "duracao": 134,
+        "previa": "https://audio-ssl.itunes.apple.com/itunes-assets/AudioPreview211/v4/cc/40/a3/cc40a34c-abd6-9d92-0550-334961e8d97f/mzaf_3772783327912029759.plus.aac.p.m4a"
+      },
+      {
+        "titulo": "Don't Stop",
+        "duracao": 193,
+        "previa": "https://audio-ssl.itunes.apple.com/itunes-assets/AudioPreview221/v4/e4/ca/f0/e4caf07f-d12b-798a-8575-955769b944c8/mzaf_15645522731642409606.plus.aac.p.m4a"
+      },
+      {
+        "titulo": "Go Your Own Way",
+        "duracao": 224,
+        "previa": "https://audio-ssl.itunes.apple.com/itunes-assets/AudioPreview221/v4/d1/37/68/d1376853-ec1e-cce0-4ac9-2e98fc9d9c51/mzaf_7672022765745493173.plus.aac.p.m4a"
+      },
+      {
+        "titulo": "Songbird",
+        "duracao": 201,
+        "previa": "https://audio-ssl.itunes.apple.com/itunes-assets/AudioPreview211/v4/e2/e3/ed/e2e3edd6-396e-af02-2f25-a1d782a3c9ad/mzaf_17496093408504582747.plus.aac.p.m4a"
+      },
+      {
+        "titulo": "The Chain",
+        "duracao": 268,
+        "previa": "https://audio-ssl.itunes.apple.com/itunes-assets/AudioPreview211/v4/9e/f8/31/9ef83126-c5cf-f526-c26d-0c25895e4d9b/mzaf_9883179573566934970.plus.aac.p.m4a"
+      },
+      {
+        "titulo": "You Make Loving Fun",
+        "duracao": 214,
+        "previa": "https://audio-ssl.itunes.apple.com/itunes-assets/AudioPreview221/v4/cb/f1/5e/cbf15e46-6ec5-3ece-c618-cc89cf782d81/mzaf_16883027089202369242.plus.aac.p.m4a"
+      },
+      {
+        "titulo": "I Don't Want to Know",
+        "duracao": 197,
+        "previa": "https://audio-ssl.itunes.apple.com/itunes-assets/AudioPreview211/v4/fc/25/17/fc2517ca-af33-0270-ec21-38f9e337716c/mzaf_12026291331578309195.plus.aac.p.m4a"
+      },
+      {
+        "titulo": "Oh Daddy",
+        "duracao": 236,
+        "previa": "https://audio-ssl.itunes.apple.com/itunes-assets/AudioPreview211/v4/19/ef/b6/19efb6a6-7ae2-a223-f94d-926a96972b61/mzaf_4427680510731131816.plus.aac.p.m4a"
+      },
+      {
+        "titulo": "Gold Dust Woman",
+        "duracao": 296,
+        "previa": "https://audio-ssl.itunes.apple.com/itunes-assets/AudioPreview211/v4/66/53/04/6653043a-1f8f-24c0-5b34-d0ecc585a290/mzaf_16896501534090061915.plus.aac.p.m4a"
+      }
     ]
   },
   "thriller": {
@@ -371,6 +1003,59 @@
     "licenca": "© gravadora/artista; reprodução ilustrativa; fonte: Cover Art Archive",
     "faltando": [
       "bandeja"
+    ],
+    "apple": {
+      "id": 269572838,
+      "url": "https://music.apple.com/us/album/thriller/269572838",
+      "nome": "Thriller",
+      "genero": "Pop"
+    },
+    "faixas": [
+      {
+        "titulo": "Wanna Be Startin' Somethin'",
+        "duracao": 363,
+        "previa": "https://audio-ssl.itunes.apple.com/itunes-assets/AudioPreview211/v4/81/9a/e4/819ae4ff-12b7-35c4-6fca-2923fb16852c/mzaf_10788836398273150393.plus.aac.p.m4a"
+      },
+      {
+        "titulo": "Baby Be Mine",
+        "duracao": 260,
+        "previa": "https://audio-ssl.itunes.apple.com/itunes-assets/AudioPreview221/v4/b3/9c/8b/b39c8b6b-7a9f-8944-25c2-1348eaadeaac/mzaf_2663676543764471086.plus.aac.p.m4a"
+      },
+      {
+        "titulo": "The Girl Is Mine (with Paul McCartney)",
+        "duracao": 222,
+        "previa": "https://audio-ssl.itunes.apple.com/itunes-assets/AudioPreview221/v4/2d/38/1e/2d381e88-68e9-2bb9-7b00-d0c6366f8db6/mzaf_12594152365957446372.plus.aac.p.m4a"
+      },
+      {
+        "titulo": "Thriller",
+        "duracao": 359,
+        "previa": "https://audio-ssl.itunes.apple.com/itunes-assets/AudioPreview221/v4/58/8c/cb/588ccb9a-ab79-4a38-43b5-d4c24ea42859/mzaf_2083607504726567992.plus.aac.p.m4a"
+      },
+      {
+        "titulo": "Beat It",
+        "duracao": 258,
+        "previa": "https://audio-ssl.itunes.apple.com/itunes-assets/AudioPreview211/v4/88/cd/46/88cd46bd-dba7-1dc2-a63b-e8c111ac4fc3/mzaf_4042555053237612653.plus.aac.p.m4a"
+      },
+      {
+        "titulo": "Billie Jean",
+        "duracao": 294,
+        "previa": "https://audio-ssl.itunes.apple.com/itunes-assets/AudioPreview211/v4/dc/bc/8a/dcbc8a3e-4ce1-c00d-cc02-eda2212053c7/mzaf_8347559338388601510.plus.aac.p.m4a"
+      },
+      {
+        "titulo": "Human Nature",
+        "duracao": 246,
+        "previa": "https://audio-ssl.itunes.apple.com/itunes-assets/AudioPreview221/v4/ba/4c/2a/ba4c2a0a-18ff-1350-4ec6-c4e75e053600/mzaf_9049310839196982005.plus.aac.p.m4a"
+      },
+      {
+        "titulo": "P.Y.T. (Pretty Young Thing)",
+        "duracao": 238,
+        "previa": "https://audio-ssl.itunes.apple.com/itunes-assets/AudioPreview211/v4/b4/b4/24/b4b42455-0fcc-7e16-52ad-f896de9bc88d/mzaf_14227056241100382943.plus.aac.p.m4a"
+      },
+      {
+        "titulo": "The Lady in My Life",
+        "duracao": 298,
+        "previa": "https://audio-ssl.itunes.apple.com/itunes-assets/AudioPreview221/v4/c1/1d/f9/c11df9ff-ae6a-7c39-9102-62e0b83b14b4/mzaf_10649929995235674377.plus.aac.p.m4a"
+      }
     ]
   },
   "arrival": {
@@ -407,6 +1092,74 @@
     "licenca": "© gravadora/artista; reprodução ilustrativa; fonte: Cover Art Archive",
     "faltando": [
       "bandeja"
+    ],
+    "apple": {
+      "id": 1440820126,
+      "url": "https://music.apple.com/us/album/arrival-bonus-track-version/1440820126",
+      "nome": "Arrival (Bonus Track Version)",
+      "genero": "Pop"
+    },
+    "faixas": [
+      {
+        "titulo": "When I Kissed the Teacher",
+        "duracao": 182,
+        "previa": "https://audio-ssl.itunes.apple.com/itunes-assets/AudioPreview221/v4/95/5b/14/955b143e-7c35-2941-cc0f-84161255cf97/mzaf_12827274660744190109.plus.aac.p.m4a"
+      },
+      {
+        "titulo": "Dancing Queen",
+        "duracao": 232,
+        "previa": "https://audio-ssl.itunes.apple.com/itunes-assets/AudioPreview211/v4/d2/9d/e3/d29de3af-c080-8558-6c41-823b9ab5bb6b/mzaf_18371402234402526781.plus.aac.p.m4a"
+      },
+      {
+        "titulo": "My Love, My Life",
+        "duracao": 232,
+        "previa": "https://audio-ssl.itunes.apple.com/itunes-assets/AudioPreview211/v4/0d/43/4a/0d434afc-3b00-3d7a-7a27-797992fe9139/mzaf_980875495313819992.plus.aac.p.m4a"
+      },
+      {
+        "titulo": "Dum Dum Diddle",
+        "duracao": 173,
+        "previa": "https://audio-ssl.itunes.apple.com/itunes-assets/AudioPreview221/v4/9c/64/b5/9c64b557-5a95-1da1-04e8-9abe71911133/mzaf_6356486564618619565.plus.aac.p.m4a"
+      },
+      {
+        "titulo": "Knowing Me, Knowing You",
+        "duracao": 242,
+        "previa": "https://audio-ssl.itunes.apple.com/itunes-assets/AudioPreview211/v4/ad/79/21/ad79211e-325e-1c8c-042c-ea7bd8a44af5/mzaf_7294446239486323844.plus.aac.p.m4a"
+      },
+      {
+        "titulo": "Money, Money, Money",
+        "duracao": 186,
+        "previa": "https://audio-ssl.itunes.apple.com/itunes-assets/AudioPreview211/v4/2e/8e/3d/2e8e3deb-fb2d-ab20-2dfc-25d876fa4dbd/mzaf_7686466336500147090.plus.aac.p.m4a"
+      },
+      {
+        "titulo": "That's Me",
+        "duracao": 195,
+        "previa": "https://audio-ssl.itunes.apple.com/itunes-assets/AudioPreview221/v4/e4/76/ea/e476ea7b-af90-41a2-d286-a571448fb88b/mzaf_585964730111400924.plus.aac.p.m4a"
+      },
+      {
+        "titulo": "Why Did It Have to Be Me?",
+        "duracao": 201,
+        "previa": "https://audio-ssl.itunes.apple.com/itunes-assets/AudioPreview211/v4/ee/59/9f/ee599f85-05f2-7f58-2dc2-88ddf54c702e/mzaf_3860333015552880770.plus.aac.p.m4a"
+      },
+      {
+        "titulo": "Tiger",
+        "duracao": 175,
+        "previa": "https://audio-ssl.itunes.apple.com/itunes-assets/AudioPreview221/v4/b1/07/7a/b1077a37-f85f-7e2e-be9c-de1f44071590/mzaf_16865570408891629710.plus.aac.p.m4a"
+      },
+      {
+        "titulo": "Arrival",
+        "duracao": 182,
+        "previa": "https://audio-ssl.itunes.apple.com/itunes-assets/AudioPreview221/v4/31/1d/3d/311d3d8a-af4c-e87d-0d88-8b6f5111de5c/mzaf_10324267909286634044.plus.aac.p.m4a"
+      },
+      {
+        "titulo": "Fernando",
+        "duracao": 253,
+        "previa": "https://audio-ssl.itunes.apple.com/itunes-assets/AudioPreview221/v4/99/37/02/9937023f-7827-2772-b31e-10c67de063fa/mzaf_16110794486565614930.plus.aac.p.m4a"
+      },
+      {
+        "titulo": "Happy Hawaii",
+        "duracao": 263,
+        "previa": "https://audio-ssl.itunes.apple.com/itunes-assets/AudioPreview221/v4/6f/8f/fa/6f8ffa7f-6553-fd19-f9f4-e35b9552d42e/mzaf_11095917828059103571.plus.aac.p.m4a"
+      }
     ]
   },
   "lemonade": {
@@ -443,6 +1196,79 @@
     "licenca": "© gravadora/artista; reprodução ilustrativa; fonte: Cover Art Archive",
     "faltando": [
       "bandeja"
+    ],
+    "apple": {
+      "id": 1460473526,
+      "url": "https://music.apple.com/us/album/lemonade/1460473526",
+      "nome": "Lemonade",
+      "genero": "Pop"
+    },
+    "faixas": [
+      {
+        "titulo": "Pray You Catch Me",
+        "duracao": 196,
+        "previa": "https://audio-ssl.itunes.apple.com/itunes-assets/AudioPreview113/v4/95/03/7c/95037c80-749b-11d3-c1ea-4269c7fe5158/mzaf_2115821659882856525.plus.aac.p.m4a"
+      },
+      {
+        "titulo": "Hold Up",
+        "duracao": 221,
+        "previa": "https://audio-ssl.itunes.apple.com/itunes-assets/AudioPreview113/v4/d3/09/0c/d3090c3f-9f49-ad41-c6ac-111405cc7d92/mzaf_16462412748908822982.plus.aac.p.m4a"
+      },
+      {
+        "titulo": "Don't Hurt Yourself (feat. Jack White)",
+        "duracao": 234,
+        "previa": "https://audio-ssl.itunes.apple.com/itunes-assets/AudioPreview123/v4/17/01/e3/1701e333-babd-6d44-d22d-70b55993ca24/mzaf_11641273179967772277.plus.aac.p.m4a"
+      },
+      {
+        "titulo": "Sorry",
+        "duracao": 233,
+        "previa": "https://audio-ssl.itunes.apple.com/itunes-assets/AudioPreview113/v4/76/4c/3e/764c3e1c-33a6-9ed4-105d-060d937226c9/mzaf_16261394986912521252.plus.aac.p.m4a"
+      },
+      {
+        "titulo": "6 Inch (feat. The Weeknd)",
+        "duracao": 260,
+        "previa": "https://audio-ssl.itunes.apple.com/itunes-assets/AudioPreview113/v4/4c/99/5c/4c995c74-d6c4-1386-957b-87500a365957/mzaf_11625621242629128870.plus.aac.p.m4a"
+      },
+      {
+        "titulo": "Daddy Lessons",
+        "duracao": 288,
+        "previa": "https://audio-ssl.itunes.apple.com/itunes-assets/AudioPreview113/v4/62/32/fc/6232fc40-09d4-690a-f036-ac7263e74a0f/mzaf_1600633404792644802.plus.aac.p.m4a"
+      },
+      {
+        "titulo": "Love Drought",
+        "duracao": 237,
+        "previa": "https://audio-ssl.itunes.apple.com/itunes-assets/AudioPreview123/v4/7b/59/de/7b59dec4-06e9-5464-fa7f-d4d0b4d59fc1/mzaf_8871431120105698405.plus.aac.p.m4a"
+      },
+      {
+        "titulo": "Sandcastles",
+        "duracao": 183,
+        "previa": "https://audio-ssl.itunes.apple.com/itunes-assets/AudioPreview113/v4/05/e1/5d/05e15d75-62a7-bc72-6ed1-6960a2d5d037/mzaf_16670429698167515158.plus.aac.p.m4a"
+      },
+      {
+        "titulo": "Forward (feat. James Blake)",
+        "duracao": 79,
+        "previa": "https://audio-ssl.itunes.apple.com/itunes-assets/AudioPreview113/v4/dd/38/56/dd385645-381e-4ff7-2bbb-a1260755c044/mzaf_22626679841684496.plus.aac.p.m4a"
+      },
+      {
+        "titulo": "Freedom (feat. Kendrick Lamar)",
+        "duracao": 290,
+        "previa": "https://audio-ssl.itunes.apple.com/itunes-assets/AudioPreview123/v4/6d/3b/eb/6d3beb90-c152-553d-380b-8dff4a57a69f/mzaf_3601615293009854952.plus.aac.p.m4a"
+      },
+      {
+        "titulo": "All Night",
+        "duracao": 322,
+        "previa": "https://audio-ssl.itunes.apple.com/itunes-assets/AudioPreview123/v4/3a/43/43/3a4343c9-7b21-7c01-e0a1-968129425583/mzaf_17383652559826925262.plus.aac.p.m4a"
+      },
+      {
+        "titulo": "Formation",
+        "duracao": 206,
+        "previa": "https://audio-ssl.itunes.apple.com/itunes-assets/AudioPreview113/v4/19/eb/b3/19ebb347-e9f0-d7ae-82a3-18abfa95a231/mzaf_8669390701936383329.plus.aac.p.m4a"
+      },
+      {
+        "titulo": "Sorry (Original Demo)",
+        "duracao": 204,
+        "previa": "https://audio-ssl.itunes.apple.com/itunes-assets/AudioPreview113/v4/e3/40/a2/e340a256-ab84-6610-4bc3-850457505e18/mzaf_8382665665535811503.plus.aac.p.m4a"
+      }
     ]
   },
   "the-end": {
@@ -483,7 +1309,90 @@
       }
     ],
     "licenca": "© gravadora/artista; reprodução ilustrativa; fonte: Cover Art Archive",
-    "faltando": []
+    "faltando": [],
+    "apple": {
+      "id": 1440768902,
+      "url": "https://music.apple.com/us/album/the-e-n-d-the-energy-never-dies/1440768902",
+      "nome": "THE E.N.D. (THE ENERGY NEVER DIES)",
+      "genero": "Pop"
+    },
+    "faixas": [
+      {
+        "titulo": "Boom Boom Pow",
+        "duracao": 251,
+        "previa": "https://audio-ssl.itunes.apple.com/itunes-assets/AudioPreview221/v4/e5/a4/16/e5a41610-baa5-e5ba-72ad-0a124b5b0af4/mzaf_1744703649865651886.plus.aac.p.m4a"
+      },
+      {
+        "titulo": "Rock That Body",
+        "duracao": 269,
+        "previa": "https://audio-ssl.itunes.apple.com/itunes-assets/AudioPreview221/v4/df/ef/61/dfef61d0-7675-7ef0-b49e-d65a23e5e8e9/mzaf_12728078349823632101.plus.aac.p.m4a"
+      },
+      {
+        "titulo": "Meet Me Halfway",
+        "duracao": 284,
+        "previa": "https://audio-ssl.itunes.apple.com/itunes-assets/AudioPreview221/v4/66/16/77/66167790-baa0-5023-fb5d-e9adb365aaf1/mzaf_14321187790280755105.plus.aac.p.m4a"
+      },
+      {
+        "titulo": "Imma Be",
+        "duracao": 258,
+        "previa": "https://audio-ssl.itunes.apple.com/itunes-assets/AudioPreview221/v4/82/5e/33/825e3368-76ad-bc7a-d611-5557397cd1f0/mzaf_12246800789301195257.plus.aac.p.m4a"
+      },
+      {
+        "titulo": "I Gotta Feeling",
+        "duracao": 289,
+        "previa": "https://audio-ssl.itunes.apple.com/itunes-assets/AudioPreview221/v4/88/5e/6a/885e6adb-f307-d849-a3e0-47280088b5a4/mzaf_12588254824919596992.plus.aac.p.m4a"
+      },
+      {
+        "titulo": "Alive",
+        "duracao": 303,
+        "previa": "https://audio-ssl.itunes.apple.com/itunes-assets/AudioPreview211/v4/6d/d9/a7/6dd9a77b-42cd-f102-6189-77dfc22b9f59/mzaf_16880560268467715183.plus.aac.p.m4a"
+      },
+      {
+        "titulo": "Missing You",
+        "duracao": 275,
+        "previa": "https://audio-ssl.itunes.apple.com/itunes-assets/AudioPreview211/v4/ad/c4/64/adc464d7-6802-0a0b-601d-4d70a982bd5d/mzaf_1779996037226032050.plus.aac.p.m4a"
+      },
+      {
+        "titulo": "Ring-A-Ling",
+        "duracao": 273,
+        "previa": "https://audio-ssl.itunes.apple.com/itunes-assets/AudioPreview211/v4/e6/25/91/e62591b2-d891-0a74-8860-2478b80555e2/mzaf_6349044559324765649.plus.aac.p.m4a"
+      },
+      {
+        "titulo": "Party All The Time",
+        "duracao": 284,
+        "previa": "https://audio-ssl.itunes.apple.com/itunes-assets/AudioPreview221/v4/88/2e/ff/882eff3d-d4c3-acbb-f8b1-0f6b11bdbe54/mzaf_13585835140371545866.plus.aac.p.m4a"
+      },
+      {
+        "titulo": "Out Of My Head",
+        "duracao": 232,
+        "previa": "https://audio-ssl.itunes.apple.com/itunes-assets/AudioPreview221/v4/67/d2/ea/67d2eab7-4ec8-eda7-e1b3-e7aad29087c1/mzaf_11644130120669701799.plus.aac.p.m4a"
+      },
+      {
+        "titulo": "Electric City",
+        "duracao": 248,
+        "previa": "https://audio-ssl.itunes.apple.com/itunes-assets/AudioPreview211/v4/23/8c/90/238c908e-1e27-f2e9-08b2-06e706d342c6/mzaf_10853709676721420471.plus.aac.p.m4a"
+      },
+      {
+        "titulo": "Showdown",
+        "duracao": 267,
+        "previa": "https://audio-ssl.itunes.apple.com/itunes-assets/AudioPreview211/v4/6a/bc/93/6abc930a-6f35-12c7-3686-d4c8b0818d74/mzaf_5221161953347095231.plus.aac.p.m4a"
+      },
+      {
+        "titulo": "Now Generation",
+        "duracao": 246,
+        "previa": "https://audio-ssl.itunes.apple.com/itunes-assets/AudioPreview211/v4/4f/ae/81/4fae8107-cb36-2835-2a84-e161534131da/mzaf_9662679752998621683.plus.aac.p.m4a"
+      },
+      {
+        "titulo": "One Tribe",
+        "duracao": 281,
+        "previa": "https://audio-ssl.itunes.apple.com/itunes-assets/AudioPreview211/v4/ec/e2/dc/ece2dc91-5e96-89e9-43ac-bd99bf607cd1/mzaf_7973612087998551180.plus.aac.p.m4a"
+      },
+      {
+        "titulo": "Rockin To The Beat",
+        "duracao": 226,
+        "previa": "https://audio-ssl.itunes.apple.com/itunes-assets/AudioPreview211/v4/94/ea/45/94ea455a-866c-2c49-a5c3-fd741dfdb70b/mzaf_6587095457596783129.plus.aac.p.m4a"
+      }
+    ]
   },
   "the-fame": {
     "titulo": "The Fame",
@@ -523,7 +1432,90 @@
       }
     ],
     "licenca": "© gravadora/artista; reprodução ilustrativa; fonte: Cover Art Archive",
-    "faltando": []
+    "faltando": [],
+    "apple": {
+      "id": 1440818588,
+      "url": "https://music.apple.com/us/album/the-fame/1440818588",
+      "nome": "The Fame",
+      "genero": "Pop"
+    },
+    "faixas": [
+      {
+        "titulo": "Just Dance (feat. Colby O'Donis)",
+        "duracao": 242,
+        "previa": "https://audio-ssl.itunes.apple.com/itunes-assets/AudioPreview211/v4/39/76/53/397653c4-c269-bc9b-5844-177ed04037ee/mzaf_5639582845135387910.plus.aac.p.m4a"
+      },
+      {
+        "titulo": "LoveGame",
+        "duracao": 216,
+        "previa": "https://audio-ssl.itunes.apple.com/itunes-assets/AudioPreview211/v4/48/50/fc/4850fcaf-f485-8a0f-59d1-02e90dbf7017/mzaf_913340218591723157.plus.aac.p.m4a"
+      },
+      {
+        "titulo": "Paparazzi",
+        "duracao": 208,
+        "previa": "https://audio-ssl.itunes.apple.com/itunes-assets/AudioPreview221/v4/89/b8/ea/89b8eaed-a707-3e22-f785-a3599859850f/mzaf_16996987309273507974.plus.aac.p.m4a"
+      },
+      {
+        "titulo": "Poker Face",
+        "duracao": 237,
+        "previa": "https://audio-ssl.itunes.apple.com/itunes-assets/AudioPreview221/v4/56/be/dc/56bedcce-a90e-8bb6-d34b-da8034fd846b/mzaf_4546640448321350883.plus.aac.p.m4a"
+      },
+      {
+        "titulo": "Eh, Eh (Nothing Else I Can Say)",
+        "duracao": 175,
+        "previa": "https://audio-ssl.itunes.apple.com/itunes-assets/AudioPreview221/v4/88/06/18/8806185c-932c-5dfc-a3c1-9eadc9da76f0/mzaf_13007030392168090556.plus.aac.p.m4a"
+      },
+      {
+        "titulo": "Beautiful, Dirty, Rich",
+        "duracao": 172,
+        "previa": "https://audio-ssl.itunes.apple.com/itunes-assets/AudioPreview221/v4/93/09/4c/93094c01-67a5-5419-6e57-888d50738a8c/mzaf_14524543128700436309.plus.aac.p.m4a"
+      },
+      {
+        "titulo": "The Fame",
+        "duracao": 222,
+        "previa": "https://audio-ssl.itunes.apple.com/itunes-assets/AudioPreview221/v4/ba/2b/08/ba2b0817-8988-9423-b452-e40df7de7366/mzaf_11895531808494807705.plus.aac.p.m4a"
+      },
+      {
+        "titulo": "Money Honey",
+        "duracao": 170,
+        "previa": "https://audio-ssl.itunes.apple.com/itunes-assets/AudioPreview221/v4/e2/c2/17/e2c21768-380b-f224-3b56-2948f212771a/mzaf_1636998996745873587.plus.aac.p.m4a"
+      },
+      {
+        "titulo": "Starstruck (feat. Space Cowboy & Flo Rida)",
+        "duracao": 217,
+        "previa": "https://audio-ssl.itunes.apple.com/itunes-assets/AudioPreview211/v4/ab/d2/09/abd209b6-c630-27b2-ab27-dbb08147bd46/mzaf_12185557577743812848.plus.aac.p.m4a"
+      },
+      {
+        "titulo": "Boys Boys Boys",
+        "duracao": 201,
+        "previa": "https://audio-ssl.itunes.apple.com/itunes-assets/AudioPreview211/v4/ce/38/6c/ce386c59-08b8-eb05-7ebf-1e8e4776f7b5/mzaf_13286714476729415394.plus.aac.p.m4a"
+      },
+      {
+        "titulo": "Paper Gangsta",
+        "duracao": 263,
+        "previa": "https://audio-ssl.itunes.apple.com/itunes-assets/AudioPreview221/v4/86/1d/73/861d7329-75ab-2d91-9313-0ceb1060df8c/mzaf_5917098731956473821.plus.aac.p.m4a"
+      },
+      {
+        "titulo": "Brown Eyes",
+        "duracao": 243,
+        "previa": "https://audio-ssl.itunes.apple.com/itunes-assets/AudioPreview211/v4/f8/22/79/f822797d-3781-7f44-811f-d246c3779e6f/mzaf_14855178467457924884.plus.aac.p.m4a"
+      },
+      {
+        "titulo": "I Like It Rough",
+        "duracao": 202,
+        "previa": "https://audio-ssl.itunes.apple.com/itunes-assets/AudioPreview221/v4/39/ea/3e/39ea3e45-7db0-9935-54ce-23222fc60cbc/mzaf_3190739025356907577.plus.aac.p.m4a"
+      },
+      {
+        "titulo": "Summerboy",
+        "duracao": 254,
+        "previa": "https://audio-ssl.itunes.apple.com/itunes-assets/AudioPreview211/v4/53/af/c6/53afc645-20f0-1f23-d5a4-e92ae5250347/mzaf_898178146074257525.plus.aac.p.m4a"
+      },
+      {
+        "titulo": "Disco Heaven",
+        "duracao": 221,
+        "previa": "https://audio-ssl.itunes.apple.com/itunes-assets/AudioPreview211/v4/9e/ba/06/9eba0683-c35d-9ad9-3197-765ca2757041/mzaf_14486242619784881315.plus.aac.p.m4a"
+      }
+    ]
   },
   "the-fame-monster": {
     "titulo": "The Fame Monster",
@@ -563,6 +1555,59 @@
       }
     ],
     "licenca": "© gravadora/artista; reprodução ilustrativa; fonte: Cover Art Archive",
-    "faltando": []
+    "faltando": [],
+    "apple": {
+      "id": 1440860294,
+      "url": "https://music.apple.com/us/album/the-fame-monster/1440860294",
+      "nome": "The Fame Monster",
+      "genero": "Pop"
+    },
+    "faixas": [
+      {
+        "titulo": "Bad Romance",
+        "duracao": 295,
+        "previa": "https://audio-ssl.itunes.apple.com/itunes-assets/AudioPreview221/v4/7f/00/7b/7f007b4a-057e-c2ec-5094-6e62569035bc/mzaf_6875173829065376096.plus.aac.p.m4a"
+      },
+      {
+        "titulo": "Alejandro",
+        "duracao": 275,
+        "previa": "https://audio-ssl.itunes.apple.com/itunes-assets/AudioPreview221/v4/52/59/54/525954b4-39d2-40ea-7012-232aa72f422a/mzaf_17118088780858924997.plus.aac.p.m4a"
+      },
+      {
+        "titulo": "Monster",
+        "duracao": 250,
+        "previa": "https://audio-ssl.itunes.apple.com/itunes-assets/AudioPreview221/v4/20/ab/72/20ab72fa-44ec-84ce-3114-56b0cd7b0dbd/mzaf_4803878644840933451.plus.aac.p.m4a"
+      },
+      {
+        "titulo": "Speechless",
+        "duracao": 271,
+        "previa": "https://audio-ssl.itunes.apple.com/itunes-assets/AudioPreview211/v4/34/81/8d/34818d96-e22f-0fe0-7c2d-f61ffe59f994/mzaf_6071327863910734724.plus.aac.p.m4a"
+      },
+      {
+        "titulo": "Dance In the Dark",
+        "duracao": 288,
+        "previa": "https://audio-ssl.itunes.apple.com/itunes-assets/AudioPreview211/v4/bd/59/b0/bd59b0c2-1e42-a416-ceca-b05b8b469819/mzaf_17616280248918090480.plus.aac.p.m4a"
+      },
+      {
+        "titulo": "Telephone (feat. Beyoncé)",
+        "duracao": 221,
+        "previa": "https://audio-ssl.itunes.apple.com/itunes-assets/AudioPreview211/v4/74/06/df/7406dfba-e111-0637-213f-e365147e2a2a/mzaf_13341400950536435884.plus.aac.p.m4a"
+      },
+      {
+        "titulo": "So Happy I Could Die",
+        "duracao": 235,
+        "previa": "https://audio-ssl.itunes.apple.com/itunes-assets/AudioPreview221/v4/76/58/6f/76586f58-6749-88ac-b6f9-36ddfa1db423/mzaf_11466234854141209099.plus.aac.p.m4a"
+      },
+      {
+        "titulo": "Teeth",
+        "duracao": 221,
+        "previa": "https://audio-ssl.itunes.apple.com/itunes-assets/AudioPreview211/v4/73/15/94/731594a6-b5e1-b783-15f8-56b16a2f6b69/mzaf_4918560557654616302.plus.aac.p.m4a"
+      },
+      {
+        "titulo": "Bad Romance (Starsmith Remix)",
+        "duracao": 296,
+        "previa": "https://audio-ssl.itunes.apple.com/itunes-assets/AudioPreview211/v4/b8/d8/16/b8d816ca-75c5-7650-1916-133a33c2b198/mzaf_5197764453728601200.plus.aac.p.m4a"
+      }
+    ]
   }
 }

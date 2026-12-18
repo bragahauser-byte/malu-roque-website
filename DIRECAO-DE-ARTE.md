@@ -706,3 +706,14 @@ A v12 foi reprovada (fileira de capas, frentes de um lado e versos do outro, sem
 - **Celular (anel)**: base redonda, caixas em pé como raios, a da vez sobe com o CD aparecendo por cima; tocar a traz para perto (mesmo modelo, mesmos botões, agora abaixo da cena).
 - **Luz**: chave suave com sombra, preenchimento, recorte por trás, ambiente suave; no celular a chave vem do lado (a câmera alta espelharia a luz na capa).
 - **Peso**: Three.js só nesta página; texturas de 768 px (verso 960), 3,8 MB no total, carregadas da escolhida para as vizinhas.
+
+## Rodada 12 (v14): a fileira que anda, o voo e a caixa que toca
+
+Pedido: tudo na horizontal, com as interações do Music Playground (Belinatti), a caixa abrindo como a do Silent Hill 2 no mesmo Playground e o CD como os da A24 (Ravi Klaassens). Estudados no Chrome; nenhum código ou imagem copiado.
+
+- **Fileira**: os quinze discos numa linha só, andando da direita para a esquerda, sem fim, a ~1 caixa a cada 9 s (medido na referência). Quem cruza o centro passa de frente; dos lados as caixas abrem para fora (até 38°) e recuam um pouco, e o CD em pé atrás de cada uma aparece pelo lado de fora. Mouse sobre um disco: a fileira desacelera até parar, a caixa sobe e aparece a etiqueta "Álbum Artista". Dá para arrastar (com impulso) e usar as setas.
+- **Voo**: clicar leva a caixa em arco até a esquerda (de frente, girando no caminho), as outras descem e somem; a ficha aparece (título, artista · gênero · ano, Tocar, Aleatório) e as faixas à direita. Abaixo de 1000 px a caixa fica no centro e a ficha vem embaixo. Clicar fora (ou ←, ou Esc) devolve a caixa ao seu lugar e a fileira volta.
+- **Tocar**: clicar na caixa abre a tampa como um livro (172°, 0,6 s), a caixa diminui para caber e o CD gira na bandeja (0,45 volta/s, com aceleração e frenagem) enquanto toca. Clicar de novo: o disco para e a caixa fecha.
+- **Áudio**: prévias de 30 s da Apple Music (iTunes Search API, loja US), tocadas direto dos servidores da Apple, com o link "Prévias: Apple Music"; ao fim de uma, passa para a próxima. Faixas e durações da edição digital (em `cds.json`).
+- **CD (A24)**: impressão até 58,6 mm com grão de papel (relevo leve), aro de policarbonato transparente, borda com espessura, miolo transparente com o anel de empilhamento cinza e o furo; face de dados prateada.
+- **Luz e sombra (Silent Hill 2)**: luz de estúdio suave e uma sombra macia sob cada objeto, que se alarga sob o livro aberto. O fundo continua o da página (claro no visível, verde no simbólico).

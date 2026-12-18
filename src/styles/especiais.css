@@ -209,63 +209,37 @@ html:not(.js) .aviao__persiana { transform: translateY(-100%); }
 @media (max-width: 1023px) { .fecho__texto, .fecho__links { grid-column: 1 / -1; } }
 .continuar { border-top: 1px solid var(--linha); padding-top: var(--space-8); }
 
-/* ── Estante de CDs (v13, rodada 11: caixas físicas em WebGL) ──
+/* ── Estante de CDs (v14, rodada 12: a fileira que anda, o voo, a caixa que abre e toca) ──
    A cena é desenhada pelo Three.js (lib/estante3d.ts) num <canvas> que
-   ocupa o palco; o fundo do canvas é transparente (o da página aparece).
-   - LEQUE (≥ 640): a composição do Music Playground da Belinatti.
-   - ANEL (< 640): a base redonda com as caixas em pé, do vídeo de referência.
+   ocupa o palco, com a cor de fundo da página.
+   - Fileira: os quinze discos na horizontal, andando devagar (Belinatti).
+   - Disco aberto: a caixa vai para a esquerda e a ficha ocupa o resto do palco
+     (≥ 1000 px de largura); mais estreito, a caixa fica no centro e a ficha
+     vem logo abaixo. A cena usa o mesmo limite (lib/estante3d.ts, "largo").
    O palco tem proporção fixa (sem salto de layout enquanto a cena carrega).
-   --base-anel e --sombra-estante: cores lidas pela cena, por lado do site. */
+   --sombra-estante: a força da sombra, por lado do site. */
 .colecao { position: relative; container-type: inline-size; display: grid; grid-template-columns: repeat(var(--cols), minmax(0, 1fr)); column-gap: var(--calha); row-gap: var(--space-6); align-items: start; }
 .estante {
   grid-column: 1 / -1; position: relative; overflow: hidden;
-  --base-anel: #efe8d6; --sombra-estante: 0.16;
-  aspect-ratio: 1376 / 630;
+  --sombra-estante: 0.2;
+  aspect-ratio: 1 / 1;
   user-select: none; -webkit-user-select: none;
   border-radius: 4px;
 }
-[data-mundo="simbolico"] .estante { --base-anel: #1d6347; --sombra-estante: 0.32; }
-.estante--anel { aspect-ratio: 1 / 1.02; }
+@container (min-width: 640px) { .estante { aspect-ratio: 16 / 10; } }
+@container (min-width: 1000px) { .estante { aspect-ratio: 1376 / 630; } }
+[data-mundo="simbolico"] .estante { --sombra-estante: 0.36; }
 .estante:focus-visible { outline: 2px solid var(--foco); outline-offset: 4px; }
 .estante__tela { position: absolute; inset: 0; width: 100% !important; height: 100% !important; display: block; touch-action: pan-y; animation: estante-chega 600ms var(--ease) both; }
 @keyframes estante-chega { from { opacity: 0; } }
 .estante--carregando { background: linear-gradient(var(--fundo-2), var(--fundo-2)) center / 60% 1px no-repeat; }
 
-/* sem WebGL: as capas em grade, ainda escolhíveis */
-.estante--sem-3d { aspect-ratio: auto; }
+/* sem WebGL: as capas em grade, ainda abríveis (a ficha e as prévias funcionam) */
+.estante--sem-3d { aspect-ratio: auto !important; }
 .estante__plana { display: grid; grid-template-columns: repeat(auto-fill, minmax(6.5rem, 1fr)); gap: var(--space-3); }
 .estante__plana button { display: block; width: 100%; aspect-ratio: 1; padding: 0; border: 0; background: none; cursor: pointer; }
 .estante__plana img { width: 100%; height: 100%; object-fit: cover; }
 .estante__plana button[aria-pressed="true"] { outline: 2px solid var(--texto); outline-offset: 3px; }
-
-/* disco em destaque: voltar, verso, abrir a caixa (sobre a cena, no alto) */
-.estante__foco {
-  position: absolute; top: var(--space-3); left: var(--space-3); right: var(--space-3); z-index: 2;
-  grid-row: 1; display: flex; flex-wrap: wrap; gap: var(--space-2);
-  pointer-events: none;
-  animation: estante-chega 400ms 200ms var(--ease) both;
-}
-.estante__botao {
-  pointer-events: auto;
-  display: inline-flex; align-items: center; gap: var(--space-2);
-  min-height: var(--controle); padding: 0 var(--controle-pad-sm);
-  border: 1px solid color-mix(in srgb, var(--texto) 24%, transparent);
-  border-radius: var(--raio-controle); background: var(--fundo); color: var(--texto);
-  font: var(--peso-medium) var(--t-botao) / var(--lh-controle) var(--gotham); letter-spacing: var(--controle-espaco);
-  cursor: pointer;
-}
-.estante__botao--forte { background: var(--texto); color: var(--fundo); border-color: var(--texto); }
-.estante__botao[aria-pressed="true"] { border-color: var(--texto); }
-.estante__botao:focus-visible { outline: 2px solid var(--foco); outline-offset: 2px; }
-.ficha-disco__edicao { margin-top: var(--space-4); }
-.ficha-disco__edicao a { color: inherit; text-decoration: underline; text-underline-offset: 0.2em; }
-.colecao__abrir { margin-left: var(--space-2); }
-@media (max-width: 639px) {
-  /* no celular os botões do destaque ficam logo abaixo da cena, sem cobrir a capa */
-  .estante__foco { position: static; grid-column: 1 / -1; grid-row: auto; margin-top: calc(-1 * var(--space-3)); }
-  .colecao__controles { flex-wrap: wrap; row-gap: var(--space-4); }
-  .colecao__abrir { flex-basis: 100%; margin-left: 0; }
-}
 
 /* a etiqueta que acompanha o mouse (Belinatti): "Álbum  Artista" */
 .estante__etiqueta {
@@ -279,7 +253,23 @@ html:not(.js) .aviao__persiana { transform: translateY(-100%); }
 .estante__etiqueta[hidden] { display: none; }
 .estante__etiqueta span { opacity: 0.66; }
 
-/* setas e contador, logo abaixo da fileira, centrados sob a escolhida */
+/* voltar à coleção: o botão redondo no alto, à esquerda */
+.estante__voltar { position: absolute; top: var(--space-3); left: var(--space-3); z-index: 3; background: var(--fundo); animation: estante-chega 400ms 300ms var(--ease) both; }
+
+/* botões em pílula (tocar, aleatório) */
+.estante__botao {
+  pointer-events: auto;
+  display: inline-flex; align-items: center; gap: var(--space-2);
+  min-height: var(--controle); padding: 0 var(--controle-pad-sm);
+  border: 1px solid color-mix(in srgb, var(--texto) 24%, transparent);
+  border-radius: var(--raio-controle); background: var(--fundo); color: var(--texto);
+  font: var(--peso-medium) var(--t-botao) / var(--lh-controle) var(--gotham); letter-spacing: var(--controle-espaco);
+  cursor: pointer;
+}
+.estante__botao[aria-pressed="true"] { background: var(--texto); color: var(--fundo); border-color: var(--texto); }
+.estante__botao:focus-visible { outline: 2px solid var(--foco); outline-offset: 2px; }
+
+/* setas e contador, logo abaixo da fileira */
 .colecao__controles { grid-column: 1 / -1; display: flex; align-items: center; justify-content: center; gap: var(--space-6); }
 .colecao__contador { min-width: 4.5em; text-align: center; }
 .colecao__seta {
@@ -292,32 +282,43 @@ html:not(.js) .aviao__persiana { transform: translateY(-100%); }
 .colecao__seta:not(:disabled):active { transform: scale(0.96); }
 .colecao__seta:disabled { opacity: 0.32; cursor: default; }
 
-/* a ficha chega junto com a caixa: sobe 8 px e aparece */
-.ficha-disco { animation: ficha-chega 520ms 120ms var(--ease) both; }
+/* ── o disco aberto: ficha (título, artista, tocar) e faixas ──
+   estreito: logo abaixo do palco, em duas partes empilhadas */
+.disco-aberto { grid-column: 1 / -1; display: grid; gap: var(--space-6); animation: ficha-chega 520ms 380ms var(--ease) both; }
 @keyframes ficha-chega { from { opacity: 0; transform: translateY(8px); } }
+.disco-aberto__titulo { font-size: var(--t-h2); }
+.disco-aberto__meta { display: flex; flex-wrap: wrap; gap: var(--space-1) var(--space-3); margin-top: var(--space-2); }
+.disco-aberto__meta span + span { padding-left: var(--space-3); border-left: 1px solid var(--linha); }
+.disco-aberto__botoes { display: flex; gap: var(--space-2); margin-top: var(--space-4); }
+.disco-aberto__nota { margin-top: var(--space-3); max-width: 36ch; }
+.disco-aberto__faixas { border-top: 1px solid var(--linha); }
+.disco-aberto__faixas button {
+  display: grid; grid-template-columns: var(--space-8) 1fr auto; gap: var(--space-3); align-items: baseline;
+  width: 100%; padding: var(--space-2) 0; border: 0; border-bottom: 1px solid var(--linha); background: none; color: var(--texto-suave);
+  font-size: var(--t-corpo-p); line-height: var(--lh-corpo-p); text-align: left; cursor: pointer;
+  transition: color var(--dur-micro) var(--ease);
+}
+.disco-aberto__faixas button:disabled { cursor: default; opacity: 0.5; }
+@media (hover: hover) { .disco-aberto__faixas button:not(:disabled):hover { color: var(--texto); } }
+.disco-aberto__faixas button.atual { color: var(--texto); font-weight: var(--peso-bold, 700); }
+.disco-aberto__faixas button:focus-visible { outline: 2px solid var(--foco); outline-offset: -2px; }
+.disco-aberto__n, .disco-aberto__tempo { font: var(--peso-medium) var(--t-rotulo) / var(--lh-corpo-p) var(--gotham); font-variant-numeric: tabular-nums; }
+.disco-aberto__rodape { display: flex; flex-wrap: wrap; justify-content: flex-end; gap: var(--space-1) var(--space-3); margin-top: var(--space-3); }
+.disco-aberto__rodape > * + * { padding-left: var(--space-3); border-left: 1px solid var(--linha); }
+.disco-aberto__rodape a, .disco-aberto__edicao a { color: inherit; text-decoration: underline; text-underline-offset: 0.2em; }
+.disco-aberto__edicao { margin-top: var(--space-1); text-align: right; }
 
-/* a ficha do disco, logo abaixo da estante, na mesma grade */
-.ficha-disco { grid-column: 1 / -1; display: grid; grid-template-columns: repeat(var(--cols), minmax(0, 1fr)); column-gap: var(--calha); row-gap: var(--space-3); padding-top: var(--space-6); border-top: 4px solid var(--regua); align-items: start; }
-.ficha-disco > .rotulo { grid-column: 1 / span 1; }
-.ficha-disco__titulo { grid-column: 2 / span 5; }
-.ficha-disco__artista { grid-column: 2 / span 5; }
-.ficha-disco > .ui { grid-column: 2 / span 5; }
-.ficha-disco__faixas { grid-column: 8 / -1; grid-row: 1 / span 3; margin-top: 0 !important; }
-.ficha-disco__nota { grid-column: 2 / span 5; }
-.ficha-disco__titulo { font-size: var(--t-h2); }
-@media (max-width: 639px) { .ficha-disco > .rotulo { grid-column: 1 / -1; } .ficha-disco__titulo, .ficha-disco__artista, .ficha-disco > .ui, .ficha-disco__nota { grid-column: 1 / -1; } }
-.ficha-disco__faixas { margin-top: var(--space-3); }
-.ficha-disco__faixas ol { margin-top: var(--space-2); border-top: 1px solid var(--linha); counter-reset: f; }
-.ficha-disco__faixas li { counter-increment: f; display: grid; grid-template-columns: var(--space-8) 1fr; padding: var(--space-2) 0; border-bottom: 1px solid var(--linha); font-size: var(--t-corpo-p); line-height: var(--lh-corpo-p); }
-.ficha-disco__faixas li::before { content: counter(f, decimal-leading-zero); font: var(--peso-medium) var(--t-rotulo) / var(--lh-corpo-p) var(--gotham); color: var(--texto-suave); }
-.ficha-disco__nota { font-size: var(--t-corpo-p); line-height: var(--lh-corpo-p); padding: var(--space-3) var(--space-4); background: var(--fundo-2); border-radius: 4px; }
-
-@media (max-width: 1023px) {
-  .ficha-disco__titulo, .ficha-disco__artista, .ficha-disco > .ui, .ficha-disco__nota { grid-column: 2 / -1; }
-  .ficha-disco__faixas { grid-column: 1 / -1; grid-row: auto; }
+/* largo: a ficha ocupa o palco, como no Playground (a caixa à esquerda, as faixas à direita).
+   As frações batem com poseFoco() em lib/estante3d.ts: a caixa tem 56% da altura,
+   centro a 20% da largura e 36% da altura. */
+@container (min-width: 1000px) {
+  .disco-aberto { position: absolute; left: 0; top: 0; width: 100%; aspect-ratio: 1376 / 630; z-index: 2; display: block; pointer-events: none; }
+  .disco-aberto__ficha { position: absolute; left: 5.4%; width: 36%; top: 68%; pointer-events: auto; }
+  .disco-aberto__lista { position: absolute; left: 55%; right: 3%; top: 8%; bottom: 6%; display: flex; flex-direction: column; pointer-events: auto; }
+  .disco-aberto__faixas { overflow-y: auto; overscroll-behavior: contain; scrollbar-width: thin; }
 }
 @media (prefers-reduced-motion: reduce) {
-  .ficha-disco, .estante__tela, .estante__foco { transition: none; animation: none; }
+  .disco-aberto, .estante__tela, .estante__voltar { transition: none; animation: none; }
 }
 
 /* o numeral grande à direita da cabeça de seção ("destinations/ 25" na referência) */

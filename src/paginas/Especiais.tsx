@@ -131,7 +131,7 @@ export function Discos({ l }: { l: Lingua }) {
             />
           </p>
           <p className="ui suave revelar">
-            {t("Clique numa caixa para trazê-la para perto, arraste para folhear a estante ou use as setas, na tela ou no teclado. De perto, arraste para girar a caixa, veja o verso ou abra a tampa. No celular, deslize para girar o anel e toque na caixa da frente.", "Click a case to bring it up close, drag to flip through the shelf, or use the arrows, on screen or on the keyboard. Up close, drag to turn the case, see the back or open the lid. On a phone, swipe to turn the ring and tap the front case.")}
+            {t("Os discos passam devagar; pare o mouse sobre um para ver o nome. Clique num disco para abri-lo e clique na caixa para ouvir: ela abre e o CD gira enquanto toca. Clique fora para devolvê-lo à estante. Também dá para arrastar a fileira ou usar as setas, na tela ou no teclado.", "The records drift by slowly; rest the mouse on one to see its name. Click a record to open it and click the case to listen: it opens and the CD spins while it plays. Click outside to put it back on the shelf. You can also drag the row or use the arrows, on screen or on the keyboard.")}
           </p>
         </div>
       </section>
@@ -155,8 +155,8 @@ export function Discos({ l }: { l: Lingua }) {
         <p className="grade creditos__nota ui suave">
           <span>
             {t(
-              "As capas da ficha são os arquivos enviados pela Malu, sem alteração. As caixas e os discos em 3D usam as digitalizações de cada edição em CD (frente, verso, lombadas, disco e bandeja) do Cover Art Archive, do MusicBrainz. Os direitos pertencem aos artistas e gravadoras.",
-              "The covers in the record notes are the files provided by Malu, unaltered. The 3D cases and discs use scans of each CD edition (front, back, spines, disc and tray) from the MusicBrainz Cover Art Archive. Rights belong to the artists and record labels.",
+              "As caixas e os discos em 3D usam as digitalizações de cada edição em CD (frente, verso, lombadas, disco e bandeja) do Cover Art Archive, do MusicBrainz; sem 3D, aparecem as capas enviadas pela Malu, sem alteração. As faixas e as prévias de 30 segundos vêm da Apple Music. Os direitos pertencem aos artistas e gravadoras.",
+              "The 3D cases and discs use scans of each CD edition (front, back, spines, disc and tray) from the MusicBrainz Cover Art Archive; without 3D, the covers provided by Malu appear, unaltered. Track lists and 30-second previews come from Apple Music. Rights belong to the artists and record labels.",
             )}
           </span>
         </p>

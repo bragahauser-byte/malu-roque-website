@@ -244,7 +244,7 @@ html:not([data-mundo="simbolico"]) .so-simbolico { display: none !important; }
    de família: Bold → Light.
    display/página 56→160 · h1 40→80 · h2 32→56 (tokens.css)           */
 .capa__titulo, .abertura__titulo, .contato__titulo, .texto-pagina__titulo,
-.vitrine__nome, .capitulo__lugar, .pesquisa__titulo, .linha .contato__usuario, .ficha-disco__titulo,
+.vitrine__nome, .capitulo__lugar, .pesquisa__titulo, .linha .contato__usuario, .disco-aberto__titulo,
 .secao-cabeca__titulo:not(.rotulo):not(.vitrine__total), .universo__frase, .t-display, .t-h1, .t-h2 {
   font-family: var(--gotham);
   font-weight: var(--peso-bold);
@@ -259,7 +259,7 @@ html:not([data-mundo="simbolico"]) .so-simbolico { display: none !important; }
 }
 .capa__titulo, .abertura__titulo, .contato__titulo, .t-display { font-size: var(--t-display); line-height: var(--lh-display); letter-spacing: var(--tr-display); }
 .texto-pagina__titulo, .vitrine__nome, .capitulo__lugar, .universo__frase, .t-h1 { line-height: var(--lh-h1); }
-.secao-cabeca__titulo:not(.rotulo):not(.vitrine__total), .pesquisa__titulo, .linha .contato__usuario, .ficha-disco__titulo, .t-h2 { line-height: var(--lh-h2); letter-spacing: var(--tr-h2); }
+.secao-cabeca__titulo:not(.rotulo):not(.vitrine__total), .pesquisa__titulo, .linha .contato__usuario, .disco-aberto__titulo, .t-h2 { line-height: var(--lh-h2); letter-spacing: var(--tr-h2); }
 :is(.capa__titulo, .abertura__titulo, .contato__titulo, .texto-pagina__titulo, .secao-cabeca__titulo, .pesquisa__titulo, .universo__frase, .t-display, .t-h1, .t-h2) em {
   font-style: normal;
   font-weight: var(--peso-light);
