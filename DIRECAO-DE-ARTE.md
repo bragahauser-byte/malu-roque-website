@@ -717,3 +717,8 @@ Pedido: tudo na horizontal, com as interações do Music Playground (Belinatti),
 - **Áudio**: prévias de 30 s da Apple Music (iTunes Search API, loja US), tocadas direto dos servidores da Apple, com o link "Prévias: Apple Music"; ao fim de uma, passa para a próxima. Faixas e durações da edição digital (em `cds.json`).
 - **CD (A24)**: impressão até 58,6 mm com grão de papel (relevo leve), aro de policarbonato transparente, borda com espessura, miolo transparente com o anel de empilhamento cinza e o furo; face de dados prateada.
 - **Luz e sombra (Silent Hill 2)**: luz de estúdio suave e uma sombra macia sob cada objeto, que se alarga sob o livro aberto. O fundo continua o da página (claro no visível, verde no simbólico).
+
+### Rodada 12b: CDs guardados, caixa refeita pelos modelos de referência
+- Na fileira os CDs não aparecem: ficam guardados e só surgem quando a caixa abre.
+- A tampa abre como a do Silent Hill 2: 0,5 s, rápida no começo e assentando devagar, até ficar plana (178°); a caixa diminui e se desloca junto.
+- A caixa foi remodelada estudando no visualizador os modelos "Audio CD + Case" (MARCEL studios) e "PSONE Resident Evil 3 Nemesis" (Carlos H. dos Santos) do Sketchfab. Nenhum dos dois pode ser baixado (um é comercial, o outro tem licença editorial, todos os direitos reservados), então nada deles foi usado: o modelo é nosso, com os mesmos elementos: faixa de 15,5 mm junto da dobradiça com o plástico canelado aparecendo pela tampa, degrau cinza separando o encarte, encarte encostado à direita, friso claro do acrílico grosso em volta e as travas do encarte em cima e embaixo.

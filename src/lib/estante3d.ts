@@ -18,8 +18,8 @@
  *
  * MOVIMENTO (Music Playground de Victor Belinatti)
  * - fileira: os quinze discos lado a lado, na horizontal, andando devagar da
- *   direita para a esquerda (sem fim); cada caixa abre um pouco para fora,
- *   com o CD em pé atrás dela, aparecendo pelo lado de fora;
+ *   direita para a esquerda (sem fim); cada caixa abre um pouco para fora;
+ *   o CD fica guardado na caixa (só aparece quando ela abre);
  * - passar o mouse: a fileira desacelera até parar e a caixa sobe um pouco;
  * - clicar: a caixa voa até a esquerda, de frente, e as outras descem;
  *   clicar fora: ela volta voando para o seu lugar e as outras sobem;
@@ -76,14 +76,18 @@ const curva = (t: number) => (t < 0.5 ? 4 * t * t * t : 1 - Math.pow(-2 * t + 2,
 const mistura = (a: number, b: number, t: number) => a + (b - a) * t;
 
 // fileira
-const ESP = 132; // distância entre as caixas
+const ESP = 124; // distância entre as caixas (sem os CDs à mostra, elas ficam mais juntas)
 const VEL = 0.11; // caixas por segundo (a deriva lenta da referência: ~1 caixa a cada 9 s)
 const ABRE = 38 * graus; // quanto as caixas giram para fora (a lombada de dentro aparece, o CD sai pelo lado de fora)
 const RECUA = 16; // mm para trás por casa de distância do centro: as de dentro passam na frente das de fora
 // destaque
-const T_VOO = 0.95, T_VOLTA = 0.85, T_TAMPA = 0.6, T_FECHA = 0.5; // segundos
+const T_VOO = 0.95, T_VOLTA = 0.85, T_TAMPA = 0.5, T_FECHA = 0.45; // segundos (a tampa: como a caixa do Silent Hill 2 no Playground)
 const GIRO_CD = 0.45 * Math.PI * 2; // rad/s do CD tocando
-const TAMPA_ABERTA = 172 * graus; // como um livro aberto, quase plano
+const TAMPA_ABERTA = 178 * graus; // aberta como um livro, plana
+const saida = (x: number) => 1 - Math.pow(1 - x, 3); // abre rápido e assenta devagar
+// o modelo da caixa (estudado nos jewel cases "Audio CD + Case" e "PSONE Resident Evil 3" do Sketchfab, sem usar os arquivos):
+const FAIXA_DOBRA = 15.5; // a faixa à esquerda, junto da dobradiça, onde o plástico canelado aparece pela tampa
+const ENC_X = L / 2 - 3.2 - 60.25; // o encarte encostado na borda da direita (sobra a faixa da dobradiça à esquerda)
 
 // ── Geometrias ────────────────────────────────────────────────
 /** o encarte de trás dobrado: lombada | verso | lombada, num só pedaço de papel */
@@ -232,6 +236,11 @@ export function criarEstante(el: HTMLElement, discos: DiscoCena[], op: Opcoes): 
     poco: new THREE.RingGeometry(16, 60.6, 96),
     cubo: new THREE.CylinderGeometry(10.8, 11.6, 2.2, 12, 1),
     pino: new THREE.CylinderGeometry(1.5, 1.5, 9, 16),
+    canelura: new THREE.BoxGeometry(0.55, INLAY_A - 6, 0.5),
+    degrau: new THREE.BoxGeometry(0.7, A - 5, Z_FRENTE - Z_JUNTA - 0.6),
+    aroH: new THREE.BoxGeometry(L - 2, 1.4, Z_FRENTE - Z_JUNTA + 0.2),
+    aroV: new THREE.BoxGeometry(1.4, A - 2, Z_FRENTE - Z_JUNTA + 0.2),
+    trava: new THREE.BoxGeometry(9, 2.2, 1.6),
     // o CD
     cdImpresso: anelDisco(17.5, 58.6),
     cdDados: new THREE.RingGeometry(17.5, 58.6, 128, 1),
@@ -260,6 +269,9 @@ export function criarEstante(el: HTMLElement, discos: DiscoCena[], op: Opcoes): 
     empilha: new THREE.MeshPhysicalMaterial({ color: 0xa9b1b8, roughness: 0.25, metalness: 0.15, transparent: true, opacity: 0.8 }),
     borda: new THREE.MeshPhysicalMaterial({ color: 0xc4c9cd, roughness: 0.18, metalness: 0.35, transparent: true, opacity: 0.85, side: THREE.DoubleSide }),
     alvo: new THREE.MeshBasicMaterial({ visible: false }),
+    // a borda do acrílico grosso pega luz (o friso claro em volta das caixas de referência)
+    aro: new THREE.MeshPhysicalMaterial({ color: 0xf1efe8, roughness: 0.12, transparent: true, opacity: 0.42, depthWrite: false, envMapIntensity: 1.3 }),
+    degrau: new THREE.MeshPhysicalMaterial({ color: 0xcfd2d0, roughness: 0.2, transparent: true, opacity: 0.6, depthWrite: false }),
   };
   mat.reflexo.envMap = envEstudio;
   mat.dados.envMap = envEstudio;
@@ -298,6 +310,12 @@ export function criarEstante(el: HTMLElement, discos: DiscoCena[], op: Opcoes): 
     cubo.rotation.x = Math.PI / 2;
     cubo.position.set(1.5, 0, Z_BANDEJA + 0.6);
     caixa.add(baseAcr, baseBrilho, inlay, bandeja, poco, cubo);
+    // as caneluras da bandeja na faixa da dobradiça (vistas pela tampa, à esquerda do encarte)
+    for (let k = 0; k < 11; k++) {
+      const c = new THREE.Mesh(geo.canelura, d.bandeja ? mat.bandejaClara : mat.bandejaPreta);
+      c.position.set(-INLAY_L / 2 + 2.4 + k * 1.15, 0, Z_BANDEJA + 0.25);
+      caixa.add(c);
+    }
     let mArte: THREE.MeshStandardMaterial | undefined;
     if (d.bandeja) {
       mArte = new THREE.MeshStandardMaterial({ color: 0xffffff, roughness: 0.7 });
@@ -316,7 +334,7 @@ export function criarEstante(el: HTMLElement, discos: DiscoCena[], op: Opcoes): 
     tampaBrilho.renderOrder = 2;
     const mEncarte = new THREE.MeshStandardMaterial({ color: d.lombada, roughness: 0.62, envMapIntensity: 0.5 });
     const encarte = new THREE.Mesh(geo.encarte, mEncarte);
-    encarte.position.set(L / 2 - 1.6 + 1.8, 0, Z_FRENTE - Z_JUNTA - 1.05);
+    encarte.position.set(L / 2 - 1.6 + ENC_X, 0, Z_FRENTE - Z_JUNTA - 1.05);
     const costas = new THREE.Mesh(geo.encarte, mat.papel); // o verso do livreto (sem impressão inventada)
     costas.rotation.y = Math.PI;
     costas.position.copy(encarte.position).setZ(encarte.position.z - 0.3);
@@ -325,6 +343,24 @@ export function criarEstante(el: HTMLElement, discos: DiscoCena[], op: Opcoes): 
     alvoTampa.position.copy(tampaAcr.position);
     alvoTampa.userData.i = i;
     tampa.add(tampaAcr, tampaBrilho, encarte, costas, alvoTampa);
+    // o friso do acrílico grosso, o degrau que separa a faixa da dobradiça e as travas do encarte
+    const zc = (Z_FRENTE - Z_JUNTA) / 2, cx0 = L / 2 - 1.6;
+    for (const [g, x, y] of [[geo.aroH, cx0, A / 2 - 0.7], [geo.aroH, cx0, -A / 2 + 0.7], [geo.aroV, cx0 + L / 2 - 0.7, 0], [geo.aroV, cx0 - L / 2 + 0.7, 0]] as const) {
+      const m = new THREE.Mesh(g, mat.aro);
+      m.position.set(x, y, zc);
+      m.renderOrder = 3;
+      tampa.add(m);
+    }
+    const degrau = new THREE.Mesh(geo.degrau, mat.degrau);
+    degrau.position.set(cx0 + ENC_X - 61.2, 0, zc - 0.1);
+    degrau.renderOrder = 3;
+    tampa.add(degrau);
+    for (const [x, y] of [[cx0 + ENC_X - 44, A / 2 - 2.6], [cx0 + ENC_X + 44, A / 2 - 2.6], [cx0 + ENC_X - 44, -A / 2 + 2.6], [cx0 + ENC_X + 44, -A / 2 + 2.6]]) {
+      const tv = new THREE.Mesh(geo.trava, mat.aro);
+      tv.position.set(x, y, Z_FRENTE - Z_JUNTA - 1.6);
+      tv.renderOrder = 3;
+      tampa.add(tv);
+    }
     for (const y of [-A / 2 + 6, A / 2 - 6]) {
       const pino = new THREE.Mesh(geo.pino, mat.pino);
       pino.position.set(0.2, y, -0.1);
@@ -486,7 +522,7 @@ export function criarEstante(el: HTMLElement, discos: DiscoCena[], op: Opcoes): 
       so = Math.min(0.92, (0.9 * Wd) / (2 * L));
       ox = cx + (L * so) / 2;
     }
-    const k = suave(tv);
+    const k = tv;
     const s = mistura(1, so, k);
     const x = mistura(cx, ox, k);
     const p = camera.position.clone().addScaledVector(vFrente, d).addScaledVector(vDir, x).addScaledVector(vCima, cy);
@@ -503,7 +539,8 @@ export function criarEstante(el: HTMLElement, discos: DiscoCena[], op: Opcoes): 
 
   function aplicar() {
     const fo = curva(foco);
-    const pf = focoI >= 0 && foco > 0 ? poseFoco(tampaV) : null;
+    const abre = tampaAlvo ? saida(tampaV) : curva(tampaV); // a tampa e o deslocamento da caixa andam juntos
+    const pf = focoI >= 0 && foco > 0 ? poseFoco(abre) : null;
     const desce = curva(limita(foco * 1.25, 0, 1)); // as outras descem um pouco antes
     const chao = -A / 2 - 16;
     itens.forEach((it, i) => {
@@ -532,7 +569,7 @@ export function criarEstante(el: HTMLElement, discos: DiscoCena[], op: Opcoes): 
       it.caixa.scale.setScalar(sc);
       const longe = Math.abs(s) > (largo ? 3.6 : 2.4) && !ehFoco;
       it.caixa.visible = !longe && caiu[i] < 0.999;
-      it.tampa.rotation.y = ehFoco ? -TAMPA_ABERTA * curva(tampaV) : 0;
+      it.tampa.rotation.y = ehFoco ? -TAMPA_ABERTA * abre : 0;
 
       // o CD: em pé atrás da caixa, saindo pelo lado de fora; no destaque, guardado na bandeja (gira tocando)
       const base = i * 0.9;
@@ -547,13 +584,14 @@ export function criarEstante(el: HTMLElement, discos: DiscoCena[], op: Opcoes): 
       mLocal.compose(pTmp, qTmp, sTmp.set(1, 1, 1));
       mCaixa.compose(it.caixa.position, it.caixa.quaternion, it.caixa.scale);
       mLocal.premultiply(mCaixa).decompose(it.cd.position, it.cd.quaternion, it.cd.scale);
-      it.cd.visible = it.caixa.visible;
+      // na fileira o CD fica guardado (invisível); só aparece com a caixa aberta
+      it.cd.visible = ehFoco && fo > 0.5 && tampaV > 0.02;
 
       // a sombra: uma mancha macia no chão, sob a caixa (e sob o livro aberto)
       const sm = it.sombra;
       sm.visible = it.caixa.visible;
       if (ehFoco) {
-        const aberta = suave(tampaV);
+        const aberta = abre;
         sm.position.set(p.x - L * sc * 0.5 * aberta, p.y - (A / 2 + 22) * sc, p.z - 10);
         sm.scale.set(L * sc * (1.25 + aberta), 70 * sc, 1);
         sm.rotation.z = 0;
