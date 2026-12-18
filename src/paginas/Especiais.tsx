@@ -1,5 +1,6 @@
 import type { Metadata } from "next";
 import Link from "next/link";
+import { Lado } from "@/components/Lado";
 import { Palavras } from "@/components/Palavras";
 import { VitrineDestinos } from "@/components/VitrineDestinos";
 import { ColecaoCDs } from "@/components/ColecaoCDs";
@@ -46,10 +47,16 @@ export function Destinos({ l }: { l: Lingua }) {
         <Palavras como="h1" className="abertura__titulo abertura__titulo--largo" texto={t("Doze países,|*doze janelas*", "Twelve countries,|*twelve windows*")} />
         <div className="abertura__lead">
           <p className="lead revelar">
-            {t(
-              "Inglaterra, Dinamarca, Itália, Bélgica, Holanda, Mônaco, Vaticano, Marrocos, França, Alemanha, Malta e Áustria. Os países por onde já passei, vistos como pela janela de um avião: um recorte de cada lugar, sem roteiro.",
-              "England, Denmark, Italy, Belgium, the Netherlands, Monaco, the Vatican, Morocco, France, Germany, Malta and Austria. The countries I have passed through, seen as if through an aeroplane window: a glimpse of each place, with no itinerary.",
-            )}
+            <Lado
+              v={t(
+                "Inglaterra, Dinamarca, Itália, Bélgica, Holanda, Mônaco, Vaticano, Marrocos, França, Alemanha, Malta e Áustria. Os países por onde já passei, vistos como pela janela de um avião: um recorte de cada lugar, sem roteiro.",
+                "England, Denmark, Italy, Belgium, the Netherlands, Monaco, the Vatican, Morocco, France, Germany, Malta and Austria. The countries I have passed through, seen as if through an aeroplane window: a glimpse of each place, with no itinerary.",
+              )}
+              s={t(
+                "Toda janela de avião é uma moldura provisória: o lugar passa, a imagem fica. Doze países, de Inglaterra a Marrocos, e um recorte de cada um, sem roteiro.",
+                "Every aeroplane window is a temporary frame: the place goes by, the image stays. Twelve countries, from England to Morocco, and a glimpse of each, with no itinerary.",
+              )}
+            />
           </p>
           <p className="ui suave revelar">{t("As doze fotografias são minhas, uma de cada país, sem retoques.", "All twelve photographs are mine, one from each country, unretouched.")}</p>
         </div>
@@ -112,10 +119,16 @@ export function Discos({ l }: { l: Lingua }) {
         <Palavras como="h1" className="abertura__titulo abertura__titulo--largo" texto={t("Uma estante|*de CDs*", "A shelf|*of CDs*")} />
         <div className="abertura__lead">
           <p className="lead revelar">
-            {t(
-              "Como aquelas coleções que ficavam na estante e eram tiradas da caixa uma de cada vez. Não é um ranking: são discos que fazem parte do repertório.",
-              "Like those collections that sat on the shelf and were taken out of their cases one at a time. It is not a ranking: these are records that are part of the repertoire.",
-            )}
+            <Lado
+              v={t(
+                "Quinze discos que fazem parte do meu repertório, organizados como uma estante de CDs. Não é um ranking: a ordem é a da lista, e a ficha de cada um traz artista, ano e faixas conhecidas.",
+                "Fifteen records that are part of my repertoire, arranged like a CD shelf. It is not a ranking: they appear in list order, and each one comes with its artist, year and best-known tracks.",
+              )}
+              s={t(
+                "Como aquelas coleções que ficavam na estante e eram tiradas da caixa uma de cada vez. Um disco guarda uma época inteira dentro do acrílico. Não é um ranking: são discos que fazem parte do repertório.",
+                "Like those collections that sat on the shelf and were taken out of their cases one at a time. A record keeps a whole season of life inside its plastic case. It is not a ranking: these are records that are part of the repertoire.",
+              )}
+            />
           </p>
           <p className="ui suave revelar">
             {t("Clique ou toque numa caixa para tirá-la da estante; as setas do teclado percorrem a fileira.", "Click or tap a case to take it off the shelf; the arrow keys move along the row.")}
@@ -198,10 +211,16 @@ export function Intercambios({ l }: { l: Lingua }) {
         <Palavras como="h1" className="abertura__titulo abertura__titulo--largo" texto={t("Dois intercâmbios,|*dois países*", "Two exchanges,|*two countries*")} />
         <div className="abertura__lead">
           <p className="lead revelar">
-            {t(
-              "Primeiro Londres, para estudar inglês. Anos depois, Milão, para estudar Psicologia. Duas experiências diferentes, em dois lugares diferentes.",
-              "First London, to study English. Years later, Milan, to study Psychology. Two different experiences, in two different places.",
-            )}
+            <Lado
+              v={t(
+                "Primeiro Londres, para estudar inglês. Anos depois, Milão, para estudar Psicologia. Duas experiências diferentes, em dois lugares diferentes.",
+                "First London, to study English. Years later, Milan, to study Psychology. Two different experiences, in two different places.",
+              )}
+              s={t(
+                "Morar fora é aprender a ser estrangeira por um tempo: outra língua, outra rotina, outro jeito de olhar para a própria casa. Primeiro Londres, para estudar inglês; anos depois, Milão, para estudar Psicologia.",
+                "Living abroad is learning to be a foreigner for a while: another language, another routine, another way of looking at home. First London, to study English; years later, Milan, to study Psychology.",
+              )}
+            />
           </p>
           <ul className="indice-capitulos ui revelar">
             <li>

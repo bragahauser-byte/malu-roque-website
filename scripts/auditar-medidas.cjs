@@ -20,3 +20,16 @@ for (const arq of arquivos) {
   });
 }
 console.log("linhas com medidas fora da escala de 4:", total);
+
+// Escala tipográfica (v9): todo font-size/font em px ou rem precisa estar na escala.
+const ESCALA = [12, 16, 20, 24, 28, 32, 40, 48, 56, 64, 80, 96, 120, 164];
+let foraEscala = 0;
+for (const arq of arquivos) {
+  fs.readFileSync(arq, "utf8").split("\n").forEach((l, i) => {
+    for (const m of l.matchAll(/(?:font-size:\s*|font:\s*(?:[a-z0-9()-]+\s+)?)(\d*\.?\d+)(rem|px)\b/g)) {
+      const px = m[2] === "rem" ? parseFloat(m[1]) * 16 : parseFloat(m[1]);
+      if (!ESCALA.includes(px)) { foraEscala++; console.log(`${arq.split(/[\\/]/).pop()}:${i + 1}  letra ${px}px fora da escala`); }
+    }
+  });
+}
+console.log("tamanhos de letra fora da escala:", foraEscala);

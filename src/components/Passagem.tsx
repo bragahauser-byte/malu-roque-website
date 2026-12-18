@@ -47,12 +47,10 @@ export function PortalCapa() {
         </span>
       </Arco>
       <span className="portal__legenda">
-        <span className="portal__acao chapeu">
+        <span className="portal__acao botao">
           <span className="so-visivel">{t("Atravessar para o outro lado", "Cross to the other side")}</span>
           <span className="so-simbolico">{t("Voltar ao visível", "Back to the visible")}</span>
-          <span className="portal__seta" aria-hidden="true">
-            <Icone nome="seta-direita" />
-          </span>
+          <Icone nome="seta-direita" className="seta" />
         </span>
         <span className="portal__nota ui">
           <span className="so-visivel">{t("Do outro lado: sonhos, símbolos, arte, viagens e um pouco da minha maneira de ver o mundo.", "On the other side: dreams, symbols, art, travel and a little of the way I see the world.")}</span>

@@ -1,4 +1,5 @@
 import type { Metadata } from "next";
+import { Lado } from "@/components/Lado";
 import { Palavras } from "@/components/Palavras";
 import { Postal } from "@/components/Postal";
 import { BotaoWhatsapp } from "@/components/BotaoWhatsapp";
@@ -29,14 +30,22 @@ export function Contato({ l }: { l: Lingua }) {
   return (
     <div className="contato">
       <section className="abertura contato__abertura grade">
-        <p className="abertura__kicker rotulo">{t("Contato · Correspondência", "Contact · Correspondence")}</p>
+        <p className="abertura__kicker rotulo">
+          <Lado v={t("Contato · Como agendar", "Contact · How to book")} s={t("Contato · Correspondência", "Contact · Correspondence")} />
+        </p>
         <div className="contato__coluna">
           <Palavras como="h1" className="contato__titulo" texto={t("Escreva,|*sem cerimônia.*", "Write,|*no need for ceremony.*")} />
           <p className="lead revelar">
-            {t(
-              "Os atendimentos são online, em português ou em inglês, para pessoas em qualquer lugar do mundo. Para saber sobre horários e como funciona, a forma mais rápida é uma mensagem pelo WhatsApp.",
-              "Sessions are online, in English or Portuguese, for people anywhere in the world. To ask about times and how it works, the quickest way is a WhatsApp message.",
-            )}
+            <Lado
+              v={t(
+                "Os atendimentos são online, em português ou em inglês, para pessoas em qualquer lugar do mundo. Para saber sobre horários e como funciona, a forma mais rápida é uma mensagem pelo WhatsApp.",
+                "Sessions are online, in English or Portuguese, for people anywhere in the world. To ask about times and how it works, the quickest way is a WhatsApp message.",
+              )}
+              s={t(
+                "Uma mensagem pode ser curta, hesitante, escrita aos poucos: do outro lado, alguém lê com atenção. Os atendimentos são online, em português ou em inglês, para qualquer lugar do mundo, e o WhatsApp é o caminho mais rápido.",
+                "A message can be short, hesitant, written a little at a time: on the other side, someone reads it carefully. Sessions are online, in English or Portuguese, for anywhere in the world, and WhatsApp is the quickest way.",
+              )}
+            />
           </p>
           <div className="contato__acoes revelar">
             <BotaoWhatsapp cheio />
@@ -79,10 +88,7 @@ export function Contato({ l }: { l: Lingua }) {
           <span className="secao-cabeca__nome chapeu" id="h-redes">
             {t("Redes", "Social media")}
           </span>
-          <h2 className="secao-cabeca__titulo titulo">
-            {t("Onde mais ", "Where else ")}
-            <em>{t("me encontrar", "to find me")}</em>
-          </h2>
+          <Palavras className="secao-cabeca__titulo" texto={t("Onde mais *me encontrar*", "Where else *to find me*")} simbolico={t("Outras janelas, *outros cadernos*", "Other windows, *other notebooks*")} />
         </div>
         <ul className="linhas">
           {Object.values(site.redes).map((r) => (

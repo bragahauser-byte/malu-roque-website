@@ -7,8 +7,8 @@ sem perder o fio. **Versão 5** (motion a partir da forma, grade 12/8/4, ritmo, 
 
 **Um site que funciona como uma passagem entre dois universos.**
 
-- **O visível**: quem é Maria Luiza Roque, como atende (online, para todo o
-  Brasil), formação, trajetória e pesquisa. Fundo creme, texto preto, destaque rosa.
+- **O visível**: quem é Maria Luiza Roque, como atende (online, em português e em inglês, para o
+  Brasil e o mundo), formação, trajetória e pesquisa. Fundo creme, texto preto, destaque rosa.
 - **O simbólico**: o imaginário. Arte, sonhos, símbolos, viagens, o caderno.
   Fundo verde, texto creme, destaque amarelo.
 
@@ -431,3 +431,134 @@ Caderno.
 - **Chegada (lado visível):** clara e acolhedora. Rótulo "Psicóloga de orientação junguiana · CRP"; frase principal (escolhida por ela): "Para além do que sentimos, existe uma história que merece ser compreendida."; complemento: espaço de escuta e autoconhecimento + formato (online, PT/EN, qualquer lugar do mundo). Sem "superfície"/"superficial", sem jargão (individuação, arquétipos), sem promessa de transformação ou linguagem de coaching.
 - **Depois da travessia (lado simbólico):** linguagem poética e autoral. Abre com "Cada história guarda mais de um sentido.", que responde à frase da chegada sem explicar a passagem.
 - A nota sob "Atravessar para o outro lado" convida (sonhos, símbolos, arte, viagens e "um pouco da minha maneira de ver o mundo"), não descreve uma oposição entre raso e profundo.
+
+## Rodada 6 (v9): sistema tipográfico, cores, botões e os dois lados
+
+Esta seção **substitui** as tabelas de tipografia e de cores tipográficas acima
+quando houver conflito. Tudo está centralizado em `src/styles/tokens.css`.
+
+### Auditoria das fontes
+
+| Família | Arquivos / origem | Pesos reais |
+| --- | --- | --- |
+| Gotham Condensed (H&Co) | `public/fonts/gotham/` (fora do git, licença) | Light 300, Book 400, Book Italic 400, Medium 500, Bold 700. **Não há SemiBold** nem Bold Italic. |
+| Barlow Condensed (reserva online) | `next/font/google` | 300, 400, 500, 700 (+ itálicos): espelha a Gotham |
+| Georgia | sistema | Regular, Bold, Italic, Bold Italic |
+| Gelasio (reserva da Georgia) | `next/font/google`, sem preload | 400, 500, 700 (+ itálicos) |
+| Caveat (post-its) | `next/font/google`, sem preload | 500, 700 |
+
+- `@font-face` da Gotham: uma declaração por arquivo, sem duplicatas (`layout.tsx`).
+- **`font-synthesis: none`** no `body`: o navegador não simula negrito nem
+  itálico. Onde um estilo não existe (ex.: Gotham Bold Italic), o texto fica
+  reto no peso real.
+- Pesos viraram tokens: `--peso-light/book/medium/bold`.
+
+### Escala (grade de 4 px)
+
+Só estes tamanhos: **12, 16, 20, 24, 28, 32, 40, 48, 56, 64, 80, 96, 120, 164**
+(`--fs-*`). Saíram o 14 e o 18 (legendas, rótulos e corpo) e todos os
+`clamp()` de tamanho de letra: cada papel muda **em degraus da própria escala**.
+
+| Papel (`--t-*`) | ≥1280 | 1024–1279 | 640–1023 | <640 | Família / peso | Entrelinha | Tracking |
+| --- | ---: | ---: | ---: | ---: | --- | ---: | ---: |
+| display (nome, títulos de página) | **164** | 120 | 96 | 64 (56 ≤374) | Gotham Bold, caixa-alta | 1.0 | −0,01em |
+| frase-manifesto, "Caderno" | 164 | 120 | 80 | 48 (40 ≤374) | Gotham Bold | 1.0 | −0,01em |
+| h1 | 80 | 64 | 56 | 40 | Gotham Bold | 1.05 | −0,005em |
+| h2 (títulos de seção) | 56 | 48 | 40 | 32 | Gotham Bold | 1.1 | 0 |
+| h3 | 32 | 28 | 24 | 24 | Georgia | 1.25 | −0,01em |
+| h4 (dados) | 24 | 24 | 20 | 20 | Georgia | 1.33 | −0,005em |
+| numeral (anos, passos) | 56 | 48 | 40 | 32 | Gotham Light | 1.0 | −0,01em |
+| chapéu | 24 | 24 | 24 | 24 | Gotham Bold, caixa-alta | 1.15 | +0,01em |
+| lead | 24 | 24 | 20 | 20 | Georgia | 1.4 | natural |
+| corpo | 20 | 20 | 16 | 16 | Georgia | 1.6 | natural |
+| corpo-p (descrições) | 16 | 16 | 16 | 16 | Georgia | 1.5 | natural |
+| legenda / metadado (`.ui`) | 16 | 16 | 16 | 16 | Gotham Book | 1.35 | +0,02em |
+| rótulo (`.rotulo`) | 16 | 16 | 16 | 16 | Gotham Medium, caixa-alta | 1.25 | +0,08em |
+| navegação, botão | 16 | 16 | 16 | 16 | Gotham Medium | 1.25 | +0,06em / +0,02em |
+| micro (`.micro`, datas da ficha, selos) | 12 | 12 | 12 | 12 | Gotham Medium, caixa-alta | 1.35 | +0,08em |
+
+- **160 → 164** no desktop largo (o nome e a frase-manifesto).
+- O corpo **subiu** de 18 para 20 no desktop (não se reduziu texto importante);
+  no tablet e no celular é 16. O 12 só aparece em metadados auxiliares.
+- Entrelinhas sem unidade (`--lh-*`), acompanhando o tamanho em cada degrau.
+- **Exceções documentadas:** a capitular do texto do Caderno (4em = 80/64);
+  a lombada dos CDs (`calc(4.6 * var(--u))`, medida do objeto 3D em mm); a
+  letra manuscrita dos post-its (Caveat 24/20, decorativa, `aria-hidden`).
+
+### Cores tipográficas (5 papéis)
+
+O **#1D1F18** virou o primário: nenhum texto é mais escuro (o #0C0D08 ficou
+para traços e cursor). Aliases novos: `--tx-primario`, `--tx-auxiliar`,
+`--tx-inverso` (além de `--tx-corpo`, `--tx-secundario`, `--tx-destaque`).
+
+| Papel | Sobre creme | contraste | Sobre verde | contraste |
+| --- | --- | ---: | --- | ---: |
+| primário | #1D1F18 | 15,9 | #FEFAEE | 9,4 |
+| corpo | #2A2C24 | 13,6 | #ECE7D5 | 7,9 |
+| secundário | #45473E | 9,0 | #D3D9CA | 6,8 |
+| auxiliar | #5C5E54 | 6,3 (5,6 no creme-2) | #B4C4B2 | 5,4 (4,7 no verde-2) |
+| destaque | #084E32 verde | 9,4 | #F0CE5B amarelo | 6,4 |
+| inverso | #FEFAEE (sobre verde) | 9,4 | #1D1F18 (sobre creme/rosa) | — |
+
+Verificado por script em todas as páginas, 390 e 1440, nos dois lados: nenhum
+texto abaixo de 4,5:1 (ou 3:1 para texto grande).
+
+Lição: um alias definido no `:root` (`--tx-primario: var(--tx-titulo)`) é
+resolvido ali e herdado pronto; toda superfície que troca a escala (`.campo`,
+`.tema-escuro`, o rodapé simbólico) precisa redefinir os aliases também.
+
+### Rodapé: o lado invertido
+
+| Lado | Fundo da página | Rodapé |
+| --- | --- | --- |
+| Visível | creme | **verde** (escala escura) |
+| Simbólico | verde | **creme** (escala clara; antes era preto) |
+
+Hover do rodapé: campo rosa com texto primário nos dois lados. A régua usa
+`--regua`; a amostra do botão de travessia tem a cor do lado de destino.
+
+### Botões
+
+- Um só componente (`.botao`) em todas as larguras: pílula, 48 px, contorno
+  1,5 px, Gotham Medium 16, ícone Feather a 0,4em, hover = campo de destaque,
+  clique = 98%, foco = anel de 2 px.
+- **Corrigido:** a ação do portal ("Atravessar para o outro lado") era texto
+  em chapéu 24 no desktop e ganhava um contorno de 2 px só no celular. Agora é
+  um `.botao` igual aos outros nos dois tamanhos; o hover do portal inteiro
+  acende o botão.
+- A troca de idioma da folha do menu usava 20 px; agora usa os mesmos 16 da
+  do cabeçalho, só mais alta (48).
+
+### Os dois lados: duas linguagens
+
+`components/Lado.tsx` (e `Palavras simbolico="…"`) põe as duas versões **dentro
+do mesmo elemento**; o CSS mostra a do lado atual. Assim ids, `aria-labelledby`
+e a hierarquia de títulos não se duplicam.
+
+| | Visível | Simbólico |
+| --- | --- | --- |
+| Voz | clara, acolhedora, explica o que é a terapia e a abordagem | autoral, por imagens, mais poética |
+| Títulos de página (h1) | iguais nos dois lados (identidade e busca) | |
+| Rótulos de abertura | o que é a página ("Atendimento · Psicoterapia online") | o ângulo do outro lado ("Atendimento · A clínica vista do outro lado"), em amarelo |
+| Leads e títulos de seção | informativos | metafóricos |
+| Destaque nos títulos grandes | peso Light, cor primária | peso Light, **cor de destaque** |
+| Navegação | igual nos dois lados (orientação não muda de nome) | |
+| Dados (formação, atendimento, contato, avisos de crise, créditos) | **idênticos** nos dois lados | |
+
+Revisados: capa (já tinha as duas vozes), Sobre, Atendimento, Pesquisa,
+Contato, Caderno, Destinos, Discos, Intercâmbios e o convite do rodapé.
+Créditos e 404 ficaram com um texto só (informação legal/de orientação).
+
+O lado escolhido fica em `sessionStorage` e é aplicado antes da pintura:
+vale na navegação, na troca PT ⇄ EN e ao recarregar (testado).
+
+### Acessibilidade (testado em 320, 360, 375, 390, 1024, 1280 e 1440)
+
+- Sem rolagem lateral em nenhuma página, nos dois lados.
+- **Espaçamento WCAG 1.4.12** (entrelinha 1,5, parágrafo 2×, letras 0,12em,
+  palavras 0,16em): sem rolagem lateral nem texto cortado.
+- **Texto a 200%** (tamanho da fonte do navegador): sem rolagem lateral.
+  Para isso, margens e calhas passaram a **px** (estrutura não cresce com o
+  texto), grades de uma coluna usam `minmax(0, 1fr)` e o `body` quebra
+  palavras longas em vez de vazar (`overflow-wrap: break-word`).
+- `npm run auditar` agora também acusa tamanhos de letra fora da escala.

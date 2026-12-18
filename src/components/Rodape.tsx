@@ -6,6 +6,7 @@ import { rota } from "@/lib/lingua";
 import { useLingua } from "@/lib/useLingua";
 import { BotaoWhatsapp } from "./BotaoWhatsapp";
 import { BotaoPassagem } from "./Passagem";
+import { Lado } from "./Lado";
 
 /** Rodapé: um campo de cor sólida, a grade de sempre, o registro profissional e a troca de lado. */
 export function Rodape() {
@@ -15,8 +16,10 @@ export function Rodape() {
     <footer className="rodape tema-escuro">
       <div className="rodape__topo grade">
         <p className="rodape__convite">
-          {t("Para agendar ou tirar dúvidas, ", "To book a session or ask a question, ")}
-          <em>{t("escreva.", "write.")}</em>
+          <Lado
+            v={<>{t("Para agendar ou tirar dúvidas, ", "To book a session or ask a question, ")}<em>{t("escreva.", "write.")}</em></>}
+            s={<>{t("Se alguma imagem ficou com você, ", "If an image stayed with you, ")}<em>{t("escreva.", "write.")}</em></>}
+          />
         </p>
         <div className="rodape__cta">
           <BotaoWhatsapp claro />

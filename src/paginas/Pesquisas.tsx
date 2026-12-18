@@ -1,4 +1,5 @@
 import type { Metadata } from "next";
+import { Lado } from "@/components/Lado";
 import { Palavras } from "@/components/Palavras";
 import { Obra } from "@/components/Obra";
 import { Foto } from "@/components/Foto";
@@ -32,14 +33,22 @@ export function Pesquisas({ l }: { l: Lingua }) {
   return (
     <>
       <section className="abertura grade">
-        <p className="abertura__kicker rotulo">{t("Pesquisa · Produção acadêmica", "Research · Academic work")}</p>
+        <p className="abertura__kicker rotulo">
+          <Lado v={t("Pesquisa · Produção acadêmica", "Research · Academic work")} s={t("Pesquisa · Mitos, símbolos e clínica", "Research · Myths, symbols and the clinic")} />
+        </p>
         <Palavras como="h1" className="abertura__titulo abertura__titulo--largo" texto={t("Onde o mito|*encontra a clínica*", "Where myth|*meets the clinic*")} />
         <div className="abertura__lead">
           <p className="lead revelar">
-            {t(
-              "Dois trabalhos, dois territórios: a mitologia hindu e o hospital. Em comum, a pergunta sobre como as imagens simbólicas ajudam a atravessar experiências de transformação.",
-              "Two pieces of work, two territories: Hindu mythology and the hospital. What they share is the question of how symbolic images help us through experiences of transformation.",
-            )}
+            <Lado
+              v={t(
+                "Dois trabalhos acadêmicos: o trabalho de conclusão de curso na PUC-SP, sobre deusas hindus e arquétipos do feminino, e um estudo de caso realizado no Hospital das Clínicas da FMUSP, sobre manifestações simbólicas depois de um transplante renal.",
+                "Two academic works: the undergraduate thesis at PUC-SP, on Hindu goddesses and feminine archetypes, and a case study carried out at Hospital das Clínicas (University of São Paulo Medical School), on symbolic manifestations after a kidney transplant.",
+              )}
+              s={t(
+                "Dois trabalhos, dois territórios: a mitologia hindu e o hospital. Em comum, a pergunta sobre como as imagens simbólicas ajudam a atravessar experiências de transformação.",
+                "Two pieces of work, two territories: Hindu mythology and the hospital. What they share is the question of how symbolic images help us through experiences of transformation.",
+              )}
+            />
           </p>
         </div>
       </section>

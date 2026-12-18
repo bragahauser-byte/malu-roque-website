@@ -1,6 +1,7 @@
 import type { Metadata } from "next";
 import Link from "next/link";
 import { notFound } from "next/navigation";
+import { Lado } from "@/components/Lado";
 import { Palavras } from "@/components/Palavras";
 import { CadernoIndice } from "@/components/CadernoIndice";
 import { Etiquetas } from "@/components/Etiquetas";
@@ -31,17 +32,25 @@ export function Caderno({ l }: { l: Lingua }) {
   return (
     <>
       <section className="abertura grade">
-        <p className="abertura__kicker rotulo">{t("Caderno · Psicologia, cultura e cotidiano", "Notebook · Psychology, culture and everyday life")}</p>
+        <p className="abertura__kicker rotulo">
+          <Lado v={t("Caderno · Textos, viagens e referências", "Notebook · Writing, travel and references")} s={t("Caderno · Psicologia, cultura e cotidiano", "Notebook · Psychology, culture and everyday life")} />
+        </p>
         <Palavras como="h1" className="abertura__titulo abertura__titulo--mega" texto={t("Caderno", "Notebook")} />
         <div className="abertura__lado abertura__lado--etiquetas revelar">
           <Etiquetas itens={t(["psicologia,", "cultura,", "cotidiano"], ["psychology,", "culture,", "everyday life"])} cores={["var(--rosa)", "var(--amarelo)", "var(--lilas)"]} />
         </div>
         <div className="abertura__lead">
           <p className="lead revelar">
-            {t(
-              "Uma revista sem periodicidade fixa. Aqui cabem sonhos e símbolos, livros que li e amei, discos, filmes, roteiros de viagem, dicas para o dia a dia e reflexões sobre o mundo.",
-              "A magazine with no fixed schedule. There is room here for dreams and symbols, books I have read and loved, records, films, travel notes, everyday tips and reflections on the world.",
-            )}
+            <Lado
+              v={t(
+                "Um espaço de registros pessoais, fora do consultório: viagens, intercâmbios e discos, e textos curtos sobre psicologia, livros, cinema e cotidiano.",
+                "A space for personal notes, outside the consulting room: travel, exchanges and records, and short pieces on psychology, books, film and everyday life.",
+              )}
+              s={t(
+                "Uma revista sem periodicidade fixa. Aqui cabem sonhos e símbolos, livros que li e amei, discos, filmes, roteiros de viagem, dicas para o dia a dia e reflexões sobre o mundo.",
+                "A magazine with no fixed schedule. There is room here for dreams and symbols, books I have read and loved, records, films, travel notes, everyday tips and reflections on the world.",
+              )}
+            />
           </p>
           <p className="aviso-rascunho ui revelar">
             <strong>{t("Especiais e rascunhos.", "Specials and drafts.")}</strong>{" "}

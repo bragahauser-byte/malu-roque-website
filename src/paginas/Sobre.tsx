@@ -1,4 +1,5 @@
 import type { Metadata } from "next";
+import { Lado } from "@/components/Lado";
 import { Palavras } from "@/components/Palavras";
 import { NomeDanca } from "@/components/NomeDanca";
 import { Foto } from "@/components/Foto";
@@ -28,7 +29,9 @@ export function Sobre({ l }: { l: Lingua }) {
   return (
     <>
       <section className="abertura grade">
-        <p className="abertura__kicker rotulo">{t("Sobre · Quem escuta", "About · Who listens")}</p>
+        <p className="abertura__kicker rotulo">
+          <Lado v={t("Sobre · Formação e trajetória", "About · Training and background")} s={t("Sobre · Quem escuta", "About · Who listens")} />
+        </p>
         <NomeDanca como="h1" className="abertura__titulo titulo revelar" />
         <div className="abertura__lado revelar">
           <Arco>
@@ -40,16 +43,28 @@ export function Sobre({ l }: { l: Lingua }) {
             {s.profissao} · CRP {site.crp}
           </p>
           <p className="lead revelar">
-            {t(
-              "Psicóloga clínica formada pela PUC-SP, especialista em Psicologia Hospitalar pelo Hospital das Clínicas da FMUSP e estudiosa da Psicologia Analítica.",
-              "Clinical psychologist trained at PUC-SP, specialist in Hospital Psychology at Hospital das Clínicas (University of São Paulo Medical School) and a student of Analytical Psychology.",
-            )}
+            <Lado
+              v={t(
+                "Psicóloga clínica formada pela PUC-SP, especialista em Psicologia Hospitalar pelo Hospital das Clínicas da FMUSP e estudiosa da Psicologia Analítica.",
+                "Clinical psychologist trained at PUC-SP, specialist in Hospital Psychology at Hospital das Clínicas (University of São Paulo Medical School) and a student of Analytical Psychology.",
+              )}
+              s={t(
+                "Psicóloga, leitora de mitos e contos de fadas, ouvinte de discos inteiros. O que me interessa na clínica também me acompanha fora dela: as imagens que se repetem e as histórias que pedem para ser contadas de novo.",
+                "A psychologist, a reader of myths and fairy tales, someone who listens to whole albums. What interests me in the clinic stays with me outside it too: the images that keep returning and the stories that ask to be told again.",
+              )}
+            />
           </p>
           <p className="revelar">
-            {t(
-              "Atendo, online, crianças, adolescentes, adultos e idosos, no Brasil e em outros países, em português e em inglês. Pelo caminho, passei por hospital, escola, instituições e grupos, e cada lugar ensinou um jeito de escutar.",
-              "I see children, adolescents, adults and older adults online, in Brazil and abroad, in English and Portuguese. Along the way I have worked in a hospital, a school, institutions and groups, and each place taught me a way of listening.",
-            )}
+            <Lado
+              v={t(
+                "Atendo, online, crianças, adolescentes, adultos e idosos, no Brasil e em outros países, em português e em inglês. Pelo caminho, passei por hospital, escola, instituições e grupos, e cada lugar ensinou um jeito de escutar.",
+                "I see children, adolescents, adults and older adults online, in Brazil and abroad, in English and Portuguese. Along the way I have worked in a hospital, a school, institutions and groups, and each place taught me a way of listening.",
+              )}
+              s={t(
+                "Formada pela PUC-SP e especialista em Psicologia Hospitalar pelo Hospital das Clínicas da FMUSP, atendo online, em português e em inglês, crianças, adolescentes, adultos e idosos. Do hospital à escola, cada lugar por onde passei ensinou um jeito diferente de escutar.",
+                "Trained at PUC-SP and specialized in Hospital Psychology at Hospital das Clínicas (University of São Paulo Medical School), I see children, adolescents, adults and older adults online, in English and Portuguese. From the hospital to the school, each place I have passed through taught me a different way of listening.",
+              )}
+            />
           </p>
         </div>
       </section>
@@ -58,7 +73,7 @@ export function Sobre({ l }: { l: Lingua }) {
         <div className="secao-cabeca grade">
           <span className="secao-cabeca__num rotulo">01</span>
           <span className="secao-cabeca__nome chapeu">{t("A abordagem", "The approach")}</span>
-          <Palavras id="h-abordagem" className="secao-cabeca__titulo" texto={t("O que aparece *e o que se insinua.*", "What shows *and what is hinted at.*")} />
+          <Palavras id="h-abordagem" className="secao-cabeca__titulo" texto={t("Psicologia Analítica, *a base do trabalho.*", "Analytical Psychology, *the basis of my work.*")} simbolico={t("O que aparece *e o que se insinua.*", "What shows *and what is hinted at.*")} />
         </div>
         <div className="dupla grade">
           <figure className="dupla__figura revelar">
@@ -88,7 +103,7 @@ export function Sobre({ l }: { l: Lingua }) {
         <div className="secao-cabeca grade">
           <span className="secao-cabeca__num rotulo">02</span>
           <span className="secao-cabeca__nome chapeu">{t("Trajetória", "Background")}</span>
-          <Palavras id="h-trajetoria" className="secao-cabeca__titulo" texto={t("De 2019 *a 2026*", "From 2019 *to 2026*")} />
+          <Palavras id="h-trajetoria" className="secao-cabeca__titulo" texto={t("De 2019 *a 2026*", "From 2019 *to 2026*")} simbolico={t("Lugares que *ensinaram a escutar*", "Places that *taught me to listen*")} />
         </div>
         <div className="trajetoria grade">
           <figure className="trajetoria__foto revelar">

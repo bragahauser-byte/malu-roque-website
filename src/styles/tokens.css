@@ -20,32 +20,36 @@
   --menta: #5ceda0;      /* reservado (post-its, o nome que dança) */
   --danca-forte: var(--verde); /* a cor mais escura da dança do nome (creme no lado simbólico) */
 
-  /* ── Cores tipográficas: FUNDO CLARO (creme) ─────────────────
-     Contraste medido sobre #fefaee (e sobre #f4eddb, entre parênteses).
-     A hierarquia vem de família + peso + tamanho + cor: o tom desce
-     do nanquim ao cinza-oliva conforme a importância cai.            */
-  --claro-titulo: #0c0d08;      /* 18.7:1  títulos principais (Georgia) */
-  --claro-titulo-2: #1d1f18;    /* 16.0:1  títulos secundários, chapéus */
-  --claro-corpo: #2a2c24;       /* 13.6:1  texto corrido: carvão, não preto puro */
-  --claro-secundario: #4a4c43;  /*  8.4:1  leads de apoio, notas, descrições */
-  --claro-legenda: #5a5c52;     /*  6.5:1 (5.8)  legendas e créditos */
-  --claro-meta: #66685e;        /*  5.4:1 (4.9)  metadados, contadores, rótulos discretos */
-  --claro-link: #084e32;        /*  9.4:1  links: verde-garrafa sublinhado */
-  --claro-destaque: #084e32;    /*  9.4:1  palavras em destaque (instituições, chamadas) */
-  --claro-desabilitado: #8f9087;/*  3.1:1  só para estados desabilitados, nunca para leitura */
+  /* ── Cores tipográficas (v9: sistema de 5 papéis) ────────────
+     Papéis: PRIMÁRIO (títulos e o que mais importa), CORPO (texto
+     corrido, um passo abaixo), SECUNDÁRIO (descrições, apoio), AUXILIAR
+     (legendas, metadados), DESTAQUE (acento, com moderação) e INVERSO
+     (texto sobre um campo da cor oposta). O #1D1F18 é a referência
+     principal: nenhum texto é mais escuro que ele (o #0C0D08 ficou só
+     para traços e para o cursor). Contraste WCAG 2.2 medido em
+     scripts de verificação: fundo creme #FEFAEE (e creme-2 #F4EDDB).  */
+  --claro-titulo: #1d1f18;      /* 15.9:1 (14.3)  PRIMÁRIO */
+  --claro-titulo-2: #1d1f18;    /* 15.9:1  primário também nos chapéus e leads */
+  --claro-corpo: #2a2c24;       /* 13.6:1 (12.1)  CORPO */
+  --claro-secundario: #45473e;  /*  9.0:1 (8.1)   SECUNDÁRIO */
+  --claro-legenda: #5c5e54;     /*  6.3:1 (5.6)   AUXILIAR: legendas */
+  --claro-meta: #5c5e54;        /*  6.3:1 (5.6)   AUXILIAR: metadados */
+  --claro-link: #084e32;        /*  9.4:1 (8.4)   links: verde-garrafa sublinhado */
+  --claro-destaque: #084e32;    /*  9.4:1         DESTAQUE */
+  --claro-inverso: #fefaee;     /*  sobre o verde: 9.4:1 */
+  --claro-desabilitado: #8f9087;/*  3.1:1  só estados desabilitados, nunca leitura */
 
-  /* ── Cores tipográficas: FUNDO ESCURO (verde) ────────────────
-     Contraste medido sobre #084e32; sobre o preto do rodapé simbólico
-     todos ficam acima de 8:1. Nenhuma hierarquia usa o mesmo branco. */
-  --escuro-titulo: #fefaee;     /*  9.4:1 */
-  --escuro-titulo-2: #f3edda;   /*  8.4:1 */
-  --escuro-corpo: #e6e2cf;      /*  7.5:1 */
-  --escuro-secundario: #cfd6c6; /*  6.6:1 */
-  --escuro-legenda: #bccab9;    /*  5.7:1 */
-  --escuro-meta: #a9bba8;       /*  4.8:1 */
-  --escuro-link: #f0ce5b;       /*  6.4:1  amarelo */
-  --escuro-destaque: #f0ce5b;   /*  6.4:1 */
-  --escuro-interativo: #f897f0; /*  5.0:1  rosa: elementos interativos em foco/ativos */
+  /* Fundo VERDE (#084E32; entre parênteses, sobre o verde-2 #0A5838) */
+  --escuro-titulo: #fefaee;     /*  9.4:1 (8.2)  PRIMÁRIO */
+  --escuro-titulo-2: #fefaee;
+  --escuro-corpo: #ece7d5;      /*  7.9:1 (6.9)  CORPO */
+  --escuro-secundario: #d3d9ca; /*  6.8:1 (5.9)  SECUNDÁRIO */
+  --escuro-legenda: #b4c4b2;    /*  5.4:1 (4.7)  AUXILIAR */
+  --escuro-meta: #b4c4b2;
+  --escuro-link: #f0ce5b;       /*  6.4:1 (5.6)  amarelo */
+  --escuro-destaque: #f0ce5b;   /*  6.4:1        DESTAQUE */
+  --escuro-inverso: #1d1f18;    /*  sobre creme, rosa ou amarelo */
+  --escuro-interativo: #f897f0; /*  5.0:1  rosa: anel de foco e elementos ativos */
   --escuro-desabilitado: #7f9b86;
 
   /* Papéis — o lado VISÍVEL (padrão, fundo claro) */
@@ -60,6 +64,10 @@
   --tx-link: var(--claro-link);
   --tx-destaque: var(--claro-destaque);
   --tx-desabilitado: var(--claro-desabilitado);
+  --tx-inverso: var(--claro-inverso);
+  /* nomes dos papéis (aliases): use estes nos componentes novos */
+  --tx-primario: var(--tx-titulo);
+  --tx-auxiliar: var(--tx-meta);
   --texto: var(--tx-titulo);          /* traço de interface: réguas, contornos, botões */
   --texto-suave: var(--tx-secundario);
   --linha: rgb(12 13 8 / 0.18);
@@ -70,35 +78,81 @@
   --campo: var(--verde);
   --sobre-campo: var(--creme);
 
-  /* ── Tipografia ─────────────────────────────────────────────
-     Gotham Condensed: tudo o que tem 56 px ou mais (display, títulos de
-     página e de seção, o nome), a interface, rótulos, navegação e dados.
-     Georgia: o texto (leads, corpo, citações, títulos pequenos) e o itálico
-     de destaque dentro dos títulos grandes. Gelasio entra só se a Georgia
-     faltar (mesmas métricas). Barlow Condensed (licença aberta) substitui a
-     Gotham onde os arquivos dela não estão (o site publicado, até a licença
-     web ser confirmada). Letra manuscrita (post-its): Caveat. */
+  /* ── Tipografia (v9: sistema completo, ver DIRECAO-DE-ARTE.md) ──
+     Famílias e pesos REAIS (nada de negrito ou itálico simulado:
+     font-synthesis: none em base.css):
+       Gotham Condensed: Light 300, Book 400, Book Italic 400, Medium 500,
+         Bold 700 (não existe SemiBold). Reserva online: Barlow Condensed
+         nos mesmos quatro pesos.
+       Georgia: Regular 400, Bold 700, Italic, Bold Italic (sistema).
+         Reserva: Gelasio 400/700 + itálicos.
+     Papéis:
+       Gotham Condensed: tudo o que tem 56 px ou mais (caixa-alta, pedido
+         da v7), títulos de seção, chapéus, rótulos, navegação, botões,
+         números, metadados e interface.
+       Georgia: a voz. Leads, texto corrido, descrições, citações e os
+         títulos pequenos (H3/H4). Nunca a condensada em texto longo.     */
   --serif: Georgia, var(--font-gelasio), "Times New Roman", serif;
   --gotham: "Gotham Cond", "Gotham Condensed", var(--font-condensada), "Arial Narrow", "Helvetica Neue", Arial, sans-serif;
   --mao: var(--font-mao), "Segoe Print", "Bradley Hand", cursive;
 
-  /* Escala                          tamanho  /  entrelinha */
-  --t-display: clamp(3.5rem, 1.086rem + 9.905vw, 10rem); /* 56→160 / 0.9  Gotham Bold (v7: era Georgia 128) */
-  --t-frase: clamp(3rem, 0.400rem + 10.67vw, 10rem); /* 48→160 / 0.9  Gotham Bold */
-  --t-h1: clamp(2.5rem, 1.571rem + 3.81vw, 5rem); /* 40→80  / 1.0 */
-  --t-h2: clamp(2rem, 1.443rem + 2.29vw, 3.5rem); /* 32→56  / 1.08 */
-  --t-h3: clamp(1.5rem, 1.314rem + 0.76vw, 2rem); /* 24→32  / 1.2 */
-  --t-h4: 1.25rem;                                        /* 20     / 28px */
-  --t-corpo-g: clamp(1.25rem, 1.157rem + 0.38vw, 1.5rem); /* 20→24  / 1.4  body large */
-  --t-corpo: 1.125rem;                                    /* 18     / 28px body */
-  --t-corpo-p: 1rem;                                      /* 16     / 24px body small */
-  --t-legenda: 0.875rem;                                  /* 14     / 20px caption, metadados */
-  --t-rotulo: 0.875rem;                                   /* 14     / 16px eyebrow, labels (caixa-alta) */
-  --t-nav: 1rem;                                          /* 16     / 16px navegação (caixa-alta) */
-  --t-botao: 1rem;                                        /* 16     / 16px botões */
+  --peso-light: 300;   /* Gotham: o destaque dentro dos títulos grandes, numerais */
+  --peso-book: 400;    /* Gotham: legendas e metadados; Georgia: tudo */
+  --peso-medium: 500;  /* Gotham: rótulos, navegação, botões */
+  --peso-bold: 700;    /* Gotham: títulos, chapéus, o nome; Georgia: <strong> */
 
-  --medida: 36rem;        /* largura máxima de texto corrido (~65 caracteres) */
-  --medida-lead: 32rem;
+  /* ESCALA — só estes valores (grade de 4 px):
+     12 16 20 24 28 32 40 48 56 64 80 96 120 164.
+     Sem 14 e sem 18. Nada de clamp(): os papéis mudam em DEGRAUS da própria
+     escala nos pontos de quebra (celular <640, tablet 640–1023, desktop
+     1024–1279, desktop largo ≥1280). Os degraus estão no fim deste arquivo. */
+  --fs-12: 0.75rem;  --fs-16: 1rem;     --fs-20: 1.25rem;  --fs-24: 1.5rem;
+  --fs-28: 1.75rem;  --fs-32: 2rem;     --fs-40: 2.5rem;   --fs-48: 3rem;
+  --fs-56: 3.5rem;   --fs-64: 4rem;     --fs-80: 5rem;     --fs-96: 6rem;
+  --fs-120: 7.5rem;  --fs-164: 10.25rem;
+
+  /* Papéis (valores do DESKTOP LARGO; degraus abaixo)  tamanho / entrelinha / tracking */
+  --t-display: var(--fs-164);  /* o nome, títulos de página principais · Gotham Bold   / 1.0  / -0.01em */
+  --t-frase: var(--fs-164);    /* frase-manifesto · Gotham Bold                         / 1.0  / -0.01em */
+  --t-h1: var(--fs-80);        /* títulos de página e convite do rodapé · Gotham Bold  / 1.05 / -0.005em */
+  --t-h2: var(--fs-56);        /* títulos de seção · Gotham Bold                       / 1.1  / 0 */
+  --t-h3: var(--fs-32);        /* títulos pequenos · Georgia                           / 1.25 / -0.01em */
+  --t-h4: var(--fs-24);        /* dados em destaque · Georgia                          / 1.33 / -0.005em */
+  --t-numeral: var(--fs-56);   /* anos, passos, contadores · Gotham Light              / 1.0 */
+  --t-chapeu: var(--fs-24);    /* pequeno título · Gotham Bold caixa-alta              / 1.15 / +0.01em */
+  --t-corpo-g: var(--fs-24);   /* lead, textos introdutórios · Georgia                 / 1.4 */
+  --t-corpo: var(--fs-20);     /* texto corrido · Georgia                              / 1.6 */
+  --t-corpo-p: var(--fs-16);   /* descrições, notas · Georgia                          / 1.5 */
+  --t-legenda: var(--fs-16);   /* legendas, créditos, metadados · Gotham Book          / 1.35 / +0.02em */
+  --t-rotulo: var(--fs-16);    /* rótulos caixa-alta · Gotham Medium                   / 1.25 / +0.08em */
+  --t-micro: var(--fs-12);     /* só auxiliares: datas da ficha, selos · Gotham Medium caixa-alta / 1.35 / +0.08em */
+  --t-nav: var(--fs-16);       /* navegação · Gotham Medium caixa-alta                 / 1.25 / +0.06em */
+  --t-botao: var(--fs-16);     /* botões · Gotham Medium                               / 1.25 / +0.02em */
+
+  /* entrelinhas (sem unidade: acompanham o tamanho em cada degrau) */
+  --lh-display: 1;
+  --lh-h1: 1.05;
+  --lh-h2: 1.1;
+  --lh-h3: 1.25;
+  --lh-h4: 1.33;
+  --lh-lead: 1.4;
+  --lh-corpo: 1.6;
+  --lh-corpo-p: 1.5;
+  --lh-ui: 1.35;
+  --lh-controle: 1.25;
+
+  /* tracking: por família e papel, nunca global */
+  --tr-display: -0.01em;   /* Gotham grande: um pouco mais justo */
+  --tr-h1: -0.005em;
+  --tr-h2: 0em;
+  --tr-serif-titulo: -0.01em; /* Georgia em títulos pequenos */
+  --tr-chapeu: 0.01em;
+  --tr-ui: 0.02em;         /* Gotham Book em caixa normal: pequenos textos respiram */
+  --tr-caixa: 0.08em;      /* Gotham em caixa-alta pequena */
+  --tr-nav: 0.06em;
+
+  --medida: 36rem;        /* largura máxima de texto corrido (~62 caracteres em 20 px; ~70 em 16) */
+  --medida-lead: 34rem;
 
   /* ── Espaçamento: escala em múltiplos de 4 ───────────────── */
   --space-1: 0.25rem;  /*   4 */
@@ -132,8 +186,10 @@
      Tablet 640–1023: 8 colunas · margem 32 · calha 20
      Celular <640: 4 colunas · margem 24 · calha 16 (≤374: margem 20, calha 12) */
   --cols: 12;
-  --margem: 2rem;                                    /* 32 */
-  --calha: 1.5rem;                                   /* 24 */
+  /* margem e calha em px (v9): são estrutura, não texto. Em rem, cresciam
+     junto com o texto ampliado a 200% e empurravam a página para os lados. */
+  --margem: 32px;
+  --calha: 24px;
   --largura-conteudo: 1856px;                        /* 1920 − 2 × 32 */
   --largura-max: calc(var(--largura-conteudo) + 2 * var(--margem)); /* 1920: a caixa com as margens */
   --cabecalho: 4.5rem;                               /* 72 */
@@ -176,6 +232,9 @@
   --tx-link: var(--escuro-link);
   --tx-destaque: var(--escuro-destaque);
   --tx-desabilitado: var(--escuro-desabilitado);
+  --tx-inverso: var(--escuro-inverso);
+  --tx-primario: var(--tx-titulo);
+  --tx-auxiliar: var(--tx-meta);
   --texto: var(--tx-titulo);
   --texto-suave: var(--tx-secundario);
   --linha: rgb(254 250 238 / 0.24);
@@ -192,20 +251,73 @@
   --sobre-campo: var(--preto);
 }
 
+/* ── Superfície CLARA dentro do lado simbólico (v9) ─────────────
+   O rodapé inverte o lado: verde sob o creme do visível, creme sob o verde
+   do simbólico (antes era preto). Mesma escala do lado visível. */
+.tema-claro, [data-mundo="simbolico"] .rodape {
+  --fundo: var(--creme);
+  --fundo-2: var(--creme-2);
+  --tx-titulo: var(--claro-titulo);
+  --tx-titulo-2: var(--claro-titulo-2);
+  --tx-corpo: var(--claro-corpo);
+  --tx-secundario: var(--claro-secundario);
+  --tx-legenda: var(--claro-legenda);
+  --tx-meta: var(--claro-meta);
+  --tx-link: var(--claro-link);
+  --tx-destaque: var(--claro-destaque);
+  --tx-desabilitado: var(--claro-desabilitado);
+  --tx-inverso: var(--claro-inverso);
+  --tx-primario: var(--tx-titulo);
+  --tx-auxiliar: var(--tx-meta);
+  --texto: var(--tx-titulo);
+  --texto-suave: var(--tx-secundario);
+  --linha: rgb(29 31 24 / 0.2);
+  --regua: var(--tx-titulo);
+  --destaque: var(--rosa);
+  --sobre-destaque: var(--tx-titulo);
+  --foco: var(--tx-titulo);
+}
+
+/* ── Degraus da escala tipográfica ─────────────────────────────
+   Cada papel desce pela PRÓPRIA escala (nada de valores intermediários):
+                 ≥1280  1024–1279  640–1023  <640  (≤374)
+   display        164      120        96      64    56
+   frase          164      120        80      48    40
+   h1              80       64        56      40
+   h2              56       48        40      32
+   h3              32       28        24      24
+   h4              24       24        20      20
+   numeral         56       48        40      32
+   lead            24       24        20      20
+   corpo           20       20        16      16
+   corpo-p, legenda, rótulo, nav, botão: 16 em todas; micro: 12.        */
+@media (max-width: 1279px) {
+  :root { --t-display: var(--fs-120); --t-frase: var(--fs-120); --t-h1: var(--fs-64); --t-h2: var(--fs-48); --t-h3: var(--fs-28); --t-numeral: var(--fs-48); }
+}
+@media (max-width: 1023px) {
+  :root { --t-display: var(--fs-96); --t-frase: var(--fs-80); --t-h1: var(--fs-56); --t-h2: var(--fs-40); --t-h3: var(--fs-24); --t-h4: var(--fs-20); --t-numeral: var(--fs-40); --t-corpo-g: var(--fs-20); --t-corpo: var(--fs-16); }
+}
+@media (max-width: 639px) {
+  :root { --t-display: var(--fs-64); --t-frase: var(--fs-48); --t-h1: var(--fs-40); --t-h2: var(--fs-32); --t-numeral: var(--fs-32); }
+}
+@media (max-width: 374px) {
+  :root { --t-display: var(--fs-56); --t-frase: var(--fs-40); }
+}
+
 /* Toque: controles com 44 px de altura (alvo confortável para o dedo) */
 @media (pointer: coarse) {
   :root { --controle: 2.75rem; }
 }
 /* Tablet: 8 colunas */
 @media (max-width: 1023px) {
-  :root { --cols: 8; --margem: 2rem; --calha: 1.25rem; --cabecalho: 4rem; }
+  :root { --cols: 8; --margem: 32px; --calha: 20px; --cabecalho: 4rem; }
 }
 /* Celular: 4 colunas */
 @media (max-width: 639px) {
-  :root { --cols: 4; --margem: 1.5rem; --calha: 1rem; }
+  :root { --cols: 4; --margem: 24px; --calha: 16px; }
 }
 @media (max-width: 374px) {
-  :root { --margem: 1.25rem; --calha: 0.75rem; }
+  :root { --margem: 20px; --calha: 12px; }
 }
 
 /* Telas dobráveis abertas (dois segmentos lado a lado).
@@ -216,11 +328,11 @@
 @media (horizontal-viewport-segments: 2) {
   :root {
     --cols: 8;
-    --margem: 1.75rem;
+    --margem: 28px;
     --dobra: max(0px, calc(env(viewport-segment-left 1 0, 0px) - env(viewport-segment-right 0 0, 0px)));
     /* a calha central coincide com a dobradiça: as 4 primeiras colunas ficam
        num segmento, as 4 últimas no outro. Com dobradiça física, todas as
        calhas crescem até a largura dela (mínimo 20 px). */
-    --calha: max(1.25rem, var(--dobra));
+    --calha: max(20px, var(--dobra));
   }
 }

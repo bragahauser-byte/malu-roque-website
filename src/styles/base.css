@@ -20,11 +20,14 @@ body {
   color: var(--tx-corpo);
   font-family: var(--serif);
   font-size: var(--t-corpo);
-  line-height: 1.75rem; /* 28 */
+  line-height: var(--lh-corpo);
+  /* só os pesos e estilos que existem nos arquivos: o navegador não inventa negrito nem itálico */
+  font-synthesis: none;
   -webkit-font-smoothing: antialiased;
   text-rendering: optimizeLegibility;
   font-kerning: normal;
   overflow-x: clip;
+  overflow-wrap: break-word; /* texto ampliado em coluna estreita: quebra a palavra, nunca a página */
 }
 
 img { display: block; max-width: 100%; height: auto; }
@@ -32,7 +35,7 @@ a { color: inherit; text-decoration: none; }
 button { font: inherit; color: inherit; background: none; border: 0; padding: 0; cursor: pointer; }
 h1, h2, h3, h4, p, figure, blockquote, ul, ol, dl, dd { margin: 0; }
 ul, ol { padding: 0; list-style: none; }
-h1, h2, h3, h4 { font-weight: 400; line-height: 1.04; letter-spacing: -0.02em; text-wrap: balance; color: var(--tx-titulo); }
+h1, h2, h3, h4 { font-weight: 400; line-height: var(--lh-h3); letter-spacing: var(--tr-serif-titulo); text-wrap: balance; color: var(--tx-titulo); }
 p { text-wrap: pretty; }
 strong { font-weight: 700; }
 
@@ -52,7 +55,7 @@ strong { font-weight: 700; }
   display: inline-flex; align-items: center;
   min-height: var(--controle); padding: 0 var(--controle-pad-sm); border-radius: 999px;
   background: var(--texto); color: var(--fundo);
-  font: 500 var(--t-botao) / 1 var(--gotham); letter-spacing: var(--controle-espaco);
+  font: var(--peso-medium) var(--t-botao) / var(--lh-controle) var(--gotham); letter-spacing: var(--controle-espaco);
   transform: translateY(-200%);
 }
 .pular:focus { transform: none; }
@@ -91,44 +94,45 @@ strong { font-weight: 700; }
 .envoltorio { width: 100%; max-width: var(--largura-max); margin-inline: auto; padding-inline: var(--margem); }
 .inteira { grid-column: 1 / -1; }
 
-/* ── Escala tipográfica (classes) ───────────────────────────
-   display / h1 / h2 → Gotham Condensed (v7; ver "Títulos grandes" abaixo)
-   h3 / h4 → Georgia
-   corpo-g / corpo / corpo-p   → Georgia
-   legenda / rótulo / nav / botão / chapéu → Gotham Condensed */
-.t-display { font-size: var(--t-display); line-height: 0.92; letter-spacing: -0.035em; }
-.t-h1 { font-size: var(--t-h1); line-height: 1; letter-spacing: -0.03em; }
-.t-h2 { font-size: var(--t-h2); line-height: 1.08; letter-spacing: -0.025em; }
-.t-h3 { font-size: var(--t-h3); line-height: 1.2; letter-spacing: -0.015em; }
-.t-h4 { font-size: var(--t-h4); line-height: 1.75rem; letter-spacing: -0.01em; }
-.lead { font-size: var(--t-corpo-g); line-height: 1.4; letter-spacing: -0.01em; max-width: var(--medida-lead); }
-.t-corpo-p { font-size: var(--t-corpo-p); line-height: 1.5rem; }
+/* ── Papéis tipográficos (classes) ──────────────────────────
+   Tamanhos, entrelinhas, tracking e pesos vêm de tokens.css; aqui só se
+   combinam. Gotham Condensed: display, h1, h2, chapéu, rótulo, ui, micro.
+   Georgia: h3, h4, lead, corpo, corpo-p.                              */
+.t-display { font-size: var(--t-display); line-height: var(--lh-display); letter-spacing: var(--tr-display); }
+.t-h1 { font-size: var(--t-h1); line-height: var(--lh-h1); letter-spacing: var(--tr-h1); }
+.t-h2 { font-size: var(--t-h2); line-height: var(--lh-h2); letter-spacing: var(--tr-h2); }
+.t-h3 { font-size: var(--t-h3); line-height: var(--lh-h3); letter-spacing: var(--tr-serif-titulo); }
+.t-h4 { font-size: var(--t-h4); line-height: var(--lh-h4); letter-spacing: -0.005em; }
+.lead { font-size: var(--t-corpo-g); line-height: var(--lh-lead); max-width: var(--medida-lead); }
+.t-corpo-p { font-size: var(--t-corpo-p); line-height: var(--lh-corpo-p); }
 
-/* rótulo (eyebrow, labels): Gotham Medium, caixa-alta, 14/16 */
+/* rótulo (eyebrow, labels): Gotham Medium, caixa-alta, 16 */
 .rotulo {
   font-family: var(--gotham);
-  font-weight: 500;
+  font-weight: var(--peso-medium);
   font-size: var(--t-rotulo);
-  line-height: 1rem;
-  letter-spacing: 0.08em;
+  line-height: var(--lh-controle);
+  letter-spacing: var(--tr-caixa);
   text-transform: uppercase;
 }
-/* interface e metadados: Gotham Book, caixa normal, 14/20 (ou 16/24 em .ui--g) */
-.ui { font-family: var(--gotham); font-weight: 400; font-size: var(--t-legenda); line-height: 1.25rem; letter-spacing: 0.02em; }
-.ui--g { font-size: var(--t-corpo-p); line-height: 1.5rem; }
+/* interface e metadados: Gotham Book, caixa normal, 16 */
+.ui { font-family: var(--gotham); font-weight: var(--peso-book); font-size: var(--t-legenda); line-height: var(--lh-ui); letter-spacing: var(--tr-ui); }
+.ui--g { font-size: var(--t-corpo-p); line-height: var(--lh-corpo-p); }
+/* micro: o único lugar dos 12 px (datas da ficha, selos, contadores). Caixa-alta Medium para não ficar apertado. */
+.micro { font: var(--peso-medium) var(--t-micro) / var(--lh-ui) var(--gotham); letter-spacing: var(--tr-caixa); text-transform: uppercase; }
 /* chapéu: pequeno título em Gotham Condensed Bold caixa-alta (à maneira da Obama Foundation) */
 .chapeu {
   font-family: var(--gotham);
-  font-weight: 700;
-  font-size: 1.5rem; /* 24 */
-  line-height: 1.5rem;
-  letter-spacing: 0.01em;
+  font-weight: var(--peso-bold);
+  font-size: var(--t-chapeu);
+  line-height: 1.15;
+  letter-spacing: var(--tr-chapeu);
   text-transform: uppercase;
 }
 .suave { color: var(--tx-secundario); }
-.meta { color: var(--tx-meta); }
-.lead { color: var(--tx-titulo-2); }
-.chapeu { color: var(--tx-titulo-2); }
+.meta { color: var(--tx-auxiliar); }
+.lead { color: var(--tx-primario); }
+.chapeu { color: var(--tx-primario); }
 
 /* ── Cabeça de seção ─────────────────────────────────────────
    Régua grossa + número + nome (Gotham) + título (Georgia),
@@ -138,7 +142,7 @@ strong { font-weight: 700; }
 .secao-cabeca::before { content: ""; grid-column: 1 / -1; height: 4px; background: var(--regua); margin-bottom: var(--space-2); }
 .secao-cabeca__num { grid-column: 1 / span 1; }
 .secao-cabeca__nome { grid-column: 2 / span 5; }
-.secao-cabeca__titulo { grid-column: 7 / -1; font-size: var(--t-h2); line-height: 1.08; }
+.secao-cabeca__titulo { grid-column: 7 / -1; font-size: var(--t-h2); line-height: var(--lh-h2); }
 @media (max-width: 1023px) {
   .secao-cabeca__nome { grid-column: 2 / -1; }
   .secao-cabeca__titulo { grid-column: 1 / -1; margin-top: var(--space-3); }
@@ -154,7 +158,7 @@ strong { font-weight: 700; }
   display: inline-flex; align-items: center; justify-content: center; gap: var(--space-2);
   min-height: var(--botao); padding: 0 var(--controle-pad);
   border: var(--controle-borda) solid currentColor; border-radius: 999px;
-  font: 500 var(--t-botao) / 1.25 var(--gotham); letter-spacing: var(--controle-espaco);
+  font: var(--peso-medium) var(--t-botao) / var(--lh-controle) var(--gotham); letter-spacing: var(--controle-espaco);
   text-align: center;
   transition: background-color 0.2s var(--ease), color 0.2s var(--ease), border-color 0.2s var(--ease), transform 0.2s var(--ease);
 }
@@ -199,14 +203,15 @@ strong { font-weight: 700; }
 .link-linha:focus-visible { outline: 2px solid var(--foco); outline-offset: 4px; }
 
 /* ── Etiquetas empilhadas (da referência 4162) ─────────────── */
-.etiquetas { display: inline-flex; flex-direction: column; align-items: flex-start; }
+.etiquetas { display: inline-flex; flex-direction: column; align-items: flex-start; max-width: 100%; }
 .etiquetas > span {
   display: inline-block; padding: 0.08em 0.4em 0.16em;
   background: var(--c, var(--destaque)); color: var(--preto);
   font-family: var(--serif); line-height: 1.16; border-radius: 4px;
+  max-width: 100%; overflow-wrap: anywhere; /* etiqueta decorativa: com o texto ampliado, quebra dentro da palavra */
 }
-.etiquetas > span:nth-child(2) { margin-left: 1.5em; margin-top: -0.08em; }
-.etiquetas > span:nth-child(3) { margin-left: 3em; margin-top: -0.08em; }
+.etiquetas > span:nth-child(2) { margin-left: min(1.5em, 12%); margin-top: -0.08em; }
+.etiquetas > span:nth-child(3) { margin-left: min(3em, 24%); margin-top: -0.08em; }
 
 /* ── O arco ──────────────────────────────────────────────────
    Enquadramento editorial: topo em semicírculo, laterais retas, sem
@@ -230,7 +235,7 @@ strong { font-weight: 700; }
 html:not([data-mundo="simbolico"]) .so-simbolico { display: none !important; }
 
 /* Quando o título da seção é só um rótulo (ex.: tipo de trabalho na Pesquisa) */
-.secao-cabeca__titulo.rotulo { font-size: var(--t-rotulo); line-height: 1rem; letter-spacing: 0.08em; }
+.secao-cabeca__titulo.rotulo { font-size: var(--t-rotulo); line-height: var(--lh-controle); letter-spacing: var(--tr-caixa); }
 
 /* ── Títulos grandes (56 px ou mais): Gotham Condensed (v7) ──
    Pedido da Malu, à maneira da Obama Foundation: o que é grande é Gotham
@@ -242,15 +247,29 @@ html:not([data-mundo="simbolico"]) .so-simbolico { display: none !important; }
 .vitrine__nome, .capitulo__lugar, .pesquisa__titulo, .linha .contato__usuario, .ficha-disco__titulo,
 .secao-cabeca__titulo:not(.rotulo):not(.vitrine__total), .universo__frase, .t-display, .t-h1, .t-h2 {
   font-family: var(--gotham);
-  font-weight: 700;
+  font-weight: var(--peso-bold);
   font-style: normal;
   text-transform: uppercase;
-  letter-spacing: -0.005em;
+  letter-spacing: var(--tr-h1);
+  color: var(--tx-primario);
+  /* palavra longa num título grande (texto ampliado, espaçamento do usuário, 320 px):
+     quebra a palavra em vez de abrir rolagem lateral */
+  overflow-wrap: break-word;
+  hyphens: manual;
 }
-.capa__titulo, .abertura__titulo, .contato__titulo, .t-display { font-size: var(--t-display); line-height: 0.9; }
-.texto-pagina__titulo, .rodape__convite, .vitrine__nome, .capitulo__lugar, .universo__frase, .t-h1 { line-height: 0.94; }
-.secao-cabeca__titulo:not(.rotulo):not(.vitrine__total), .pesquisa__titulo, .linha .contato__usuario, .ficha-disco__titulo, .t-h2 { line-height: 1; }
+.capa__titulo, .abertura__titulo, .contato__titulo, .t-display { font-size: var(--t-display); line-height: var(--lh-display); letter-spacing: var(--tr-display); }
+.texto-pagina__titulo, .rodape__convite, .vitrine__nome, .capitulo__lugar, .universo__frase, .t-h1 { line-height: var(--lh-h1); }
+.secao-cabeca__titulo:not(.rotulo):not(.vitrine__total), .pesquisa__titulo, .linha .contato__usuario, .ficha-disco__titulo, .t-h2 { line-height: var(--lh-h2); letter-spacing: var(--tr-h2); }
 :is(.capa__titulo, .abertura__titulo, .contato__titulo, .texto-pagina__titulo, .rodape__convite, .secao-cabeca__titulo, .pesquisa__titulo, .universo__frase, .t-display, .t-h1, .t-h2) em {
   font-style: normal;
-  font-weight: 300;
+  font-weight: var(--peso-light);
 }
+
+/* ── Os dois lados: mesma identidade, outra atmosfera (v9) ─────
+   Mesmas famílias, mesma escala, mesmos componentes. No simbólico, o
+   acento (amarelo) passa a guiar o olhar: o destaque dos títulos grandes e
+   o rótulo que abre cada página ganham a cor de destaque; no visível,
+   eles ficam no primário e a hierarquia vem só de peso e tamanho.
+   A linguagem também muda (components/Lado.tsx). */
+[data-mundo="simbolico"] :is(.capa__titulo, .abertura__titulo, .contato__titulo, .texto-pagina__titulo, .secao-cabeca__titulo, .pesquisa__titulo, .universo__frase, .rodape__convite) em { color: var(--tx-destaque); }
+[data-mundo="simbolico"] :is(.abertura__kicker, .capa__kicker) { color: var(--tx-destaque); }

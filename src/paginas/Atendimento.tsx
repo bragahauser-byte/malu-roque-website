@@ -1,5 +1,6 @@
 import type { Metadata } from "next";
 import Link from "next/link";
+import { Lado } from "@/components/Lado";
 import { Palavras } from "@/components/Palavras";
 import { Temas } from "@/components/Temas";
 import { Obra } from "@/components/Obra";
@@ -89,14 +90,22 @@ export function Atendimento({ l }: { l: Lingua }) {
   return (
     <>
       <section className="abertura grade">
-        <p className="abertura__kicker rotulo">{t("Atendimento · Psicoterapia online", "Therapy · Online psychotherapy")}</p>
+        <p className="abertura__kicker rotulo">
+          <Lado v={t("Atendimento · Psicoterapia online", "Therapy · Online psychotherapy")} s={t("Atendimento · A clínica vista do outro lado", "Therapy · The clinic seen from the other side")} />
+        </p>
         <Palavras como="h1" className="abertura__titulo abertura__titulo--largo" texto={t("Psicoterapia,|*um lugar para escutar.*", "Psychotherapy,|*a place to listen.*")} />
         <div className="abertura__lead">
           <p className="lead revelar">
-            {t(
-              "A terapia é um espaço de escuta, com tempo e sigilo, para olhar com cuidado para aquilo que pesa, confunde ou pede mudança.",
-              "Therapy is a space for listening, with time and confidentiality, to look carefully at what weighs on you, confuses you or asks for change.",
-            )}
+            <Lado
+              v={t(
+                "A psicoterapia é um encontro regular, com tempo e sigilo, para conversar sobre aquilo que pesa, confunde ou pede mudança. Não é preciso chegar sabendo o que dizer.",
+                "Psychotherapy is a regular meeting, with time and confidentiality, to talk about what weighs on you, confuses you or asks for change. You do not need to arrive knowing what to say.",
+              )}
+              s={t(
+                "Há coisas que só ganham forma quando encontram alguém disposto a escutá-las. A terapia é esse tempo reservado, com sigilo, para que elas apareçam do seu jeito.",
+                "Some things only take shape when they meet someone willing to listen. Therapy is that set-aside time, in confidence, for them to appear in their own way.",
+              )}
+            />
           </p>
           <p className="ui suave revelar">
             {site.nome} · {site.profissao} · CRP {site.crp}
@@ -129,7 +138,7 @@ export function Atendimento({ l }: { l: Lingua }) {
         <div className="secao-cabeca grade">
           <span className="secao-cabeca__num rotulo">01</span>
           <span className="secao-cabeca__nome chapeu">{t("Temas de atuação", "Areas of work")}</span>
-          <Palavras id="h-temas" className="secao-cabeca__titulo" texto={t("O que costuma *chegar* à terapia", "What often *brings people* to therapy")} />
+          <Palavras id="h-temas" className="secao-cabeca__titulo" texto={t("O que costuma *chegar* à terapia", "What often *brings people* to therapy")} simbolico={t("Aquilo que *pede escuta*", "What *asks to be heard*")} />
         </div>
         <Temas />
       </section>
@@ -138,7 +147,7 @@ export function Atendimento({ l }: { l: Lingua }) {
         <div className="secao-cabeca grade">
           <span className="secao-cabeca__num rotulo">02</span>
           <span className="secao-cabeca__nome chapeu">{t("A abordagem", "The approach")}</span>
-          <Palavras id="h-abordagem" className="secao-cabeca__titulo" texto={t("Psicologia *Analítica*", "Analytical *Psychology*")} />
+          <Palavras id="h-abordagem" className="secao-cabeca__titulo" texto={t("Psicologia *Analítica*", "Analytical *Psychology*")} simbolico={t("Uma psicologia *que escuta imagens*", "A psychology *that listens to images*")} />
         </div>
         <div className="dupla grade">
           <figure className="dupla__figura revelar">
@@ -149,10 +158,16 @@ export function Atendimento({ l }: { l: Lingua }) {
           </figure>
           <div className="dupla__texto">
             <p className="lead revelar">
-              {t(
-                "Desenvolvida por Carl Gustav Jung, a Psicologia Analítica compreende a psique como algo vivo, que se expressa também por imagens. Na prática clínica, isso significa escutar a história de cada pessoa considerando o que é dito e o que aparece de outros modos.",
-                "Developed by Carl Gustav Jung, Analytical Psychology understands the psyche as something alive, which also expresses itself through images. In clinical practice, this means listening to each person’s story, taking into account what is said and what appears in other ways.",
-              )}
+              <Lado
+                v={t(
+                  "A Psicologia Analítica foi criada pelo psiquiatra suíço Carl Gustav Jung. Ela entende que aquilo que vivemos se expressa não só pelo que conseguimos dizer, mas também por sonhos, imagens e repetições. Na prática, isso significa escutar a sua história com atenção ao que é dito e ao que aparece de outros modos.",
+                  "Analytical Psychology was founded by the Swiss psychiatrist Carl Gustav Jung. It holds that what we live through is expressed not only in what we manage to say, but also in dreams, images and repetitions. In practice, this means listening to your story with attention both to what is said and to what appears in other ways.",
+                )}
+                s={t(
+                  "Desenvolvida por Carl Gustav Jung, a Psicologia Analítica compreende a psique como algo vivo, que se expressa também por imagens. Na prática clínica, isso significa escutar a história de cada pessoa considerando o que é dito e o que aparece de outros modos.",
+                  "Developed by Carl Gustav Jung, Analytical Psychology understands the psyche as something alive, which also expresses itself through images. In clinical practice, this means listening to each person’s story, taking into account what is said and what appears in other ways.",
+                )}
+              />
             </p>
             <ol className="notas">
               {NOTAS[l].map((n, i) => (
@@ -179,7 +194,7 @@ export function Atendimento({ l }: { l: Lingua }) {
         <div className="secao-cabeca grade">
           <span className="secao-cabeca__num rotulo">03</span>
           <span className="secao-cabeca__nome chapeu">{t("Como começar", "How to begin")}</span>
-          <Palavras id="h-passos" className="secao-cabeca__titulo" texto={t("Três passos, *sem pressa*", "Three steps, *no rush*")} />
+          <Palavras id="h-passos" className="secao-cabeca__titulo" texto={t("Como começar, *em três passos*", "How to begin, *in three steps*")} simbolico={t("Três passos, *sem pressa*", "Three steps, *no rush*")} />
         </div>
         <ol className="passos grade">
           {PASSOS[l].map((p, i) => (
