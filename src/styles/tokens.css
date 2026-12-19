@@ -183,7 +183,7 @@
      --ritmo-cartoes entre linhas de cartões 64      48         48      40
      conteúdo → rodapé = --secao (margem de cima do rodapé).               */
   --secao: 10rem;
-  --respiro-rodape: 15rem; /* 240: a pausa antes do rodapé (1,5 × seção) */
+  --respiro-rodape: 20rem; /* 320: a pausa antes do rodapé (2 × seção; rodada 13: era 240) */
   --secao-cab: 5rem;
   --bloco: 6rem;
   --abertura: 5rem;
@@ -328,9 +328,9 @@
 }
 
 /* Degraus do ritmo vertical (ver o quadro no :root) */
-@media (max-width: 1279px) { :root { --respiro-rodape: 12rem; --secao: 8rem; --secao-cab: 4rem; --bloco: 5rem; --abertura: 4rem; --ritmo-cartoes: 3rem; } }
-@media (max-width: 1023px) { :root { --respiro-rodape: 10rem; --bloco: 4rem; --abertura: 3rem; --ritmo-texto: 1.25rem; } }
-@media (max-width: 639px) { :root { --respiro-rodape: 8rem; --secao: 6rem; --secao-cab: 3rem; --abertura: 2.5rem; --ritmo-midia: 0.75rem; --ritmo-cartoes: 2.5rem; } }
+@media (max-width: 1279px) { :root { --respiro-rodape: 16rem; --secao: 8rem; --secao-cab: 4rem; --bloco: 5rem; --abertura: 4rem; --ritmo-cartoes: 3rem; } }
+@media (max-width: 1023px) { :root { --respiro-rodape: 12rem; --bloco: 4rem; --abertura: 3rem; --ritmo-texto: 1.25rem; } }
+@media (max-width: 639px) { :root { --respiro-rodape: 10rem; --secao: 6rem; --secao-cab: 3rem; --abertura: 2.5rem; --ritmo-midia: 0.75rem; --ritmo-cartoes: 2.5rem; } }
 
 /* Toque: controles com 44 px de altura (alvo confortável para o dedo) */
 @media (pointer: coarse) {

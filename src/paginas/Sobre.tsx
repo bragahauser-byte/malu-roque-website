@@ -71,8 +71,10 @@ export function Sobre({ l }: { l: Lingua }) {
 
       <section className="secao" aria-labelledby="h-abordagem">
         <div className="secao-cabeca grade">
-          <span className="secao-cabeca__num rotulo">01</span>
-          <span className="secao-cabeca__nome chapeu">{t("A abordagem", "The approach")}</span>
+          <p className="secao-cabeca__id">
+            <span className="secao-cabeca__num rotulo">01</span>
+            <span className="secao-cabeca__nome chapeu">{t("A abordagem", "The approach")}</span>
+          </p>
           <Palavras id="h-abordagem" className="secao-cabeca__titulo" texto={t("Psicologia Analítica, *a base do trabalho.*", "Analytical Psychology, *the basis of my work.*")} simbolico={t("O que aparece *e o que se insinua.*", "What shows *and what is hinted at.*")} />
         </div>
         <div className="dupla grade">
@@ -101,8 +103,10 @@ export function Sobre({ l }: { l: Lingua }) {
 
       <section className="secao" aria-labelledby="h-trajetoria">
         <div className="secao-cabeca grade">
-          <span className="secao-cabeca__num rotulo">02</span>
-          <span className="secao-cabeca__nome chapeu">{t("Trajetória", "Background")}</span>
+          <p className="secao-cabeca__id">
+            <span className="secao-cabeca__num rotulo">02</span>
+            <span className="secao-cabeca__nome chapeu">{t("Trajetória", "Background")}</span>
+          </p>
           <Palavras id="h-trajetoria" className="secao-cabeca__titulo" texto={t("De 2019 *a 2026*", "From 2019 *to 2026*")} simbolico={t("Lugares que *ensinaram a escutar*", "Places that *taught me to listen*")} />
         </div>
         <div className="trajetoria grade">
@@ -132,8 +136,10 @@ export function Sobre({ l }: { l: Lingua }) {
 
       <section className="secao" aria-labelledby="h-ficha">
         <div className="secao-cabeca grade">
-          <span className="secao-cabeca__num rotulo">03</span>
-          <span className="secao-cabeca__nome chapeu">{t("Ficha completa", "Full record")}</span>
+          <p className="secao-cabeca__id">
+            <span className="secao-cabeca__num rotulo">03</span>
+            <span className="secao-cabeca__nome chapeu">{t("Ficha completa", "Full record")}</span>
+          </p>
           <h2 id="h-ficha" className="secao-cabeca__titulo titulo">
             {t("Formação, experiências, ", "Education, experience, ")}
             <em>{t("cursos e eventos", "courses and events")}</em>

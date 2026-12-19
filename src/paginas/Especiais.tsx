@@ -64,10 +64,12 @@ export function Destinos({ l }: { l: Lingua }) {
 
       <section className="secao" aria-labelledby="h-vitrine">
         <div className="secao-cabeca grade">
-          <span className="secao-cabeca__num rotulo">{t("Países", "Countries")}</span>
-          <span className="secao-cabeca__nome chapeu" id="h-vitrine">
-            {t("Pela janela", "Through the window")}
-          </span>
+          <p className="secao-cabeca__id">
+            <span className="secao-cabeca__num rotulo">{t("Países", "Countries")}</span>
+            <span className="secao-cabeca__nome chapeu" id="h-vitrine">
+              {t("Pela janela", "Through the window")}
+            </span>
+          </p>
           <p className="secao-cabeca__titulo vitrine__total" aria-label={t(`${destinos.length} países`, `${destinos.length} countries`)}>
             {destinos.length}
           </p>
@@ -138,10 +140,12 @@ export function Discos({ l }: { l: Lingua }) {
 
       <section className="secao" aria-labelledby="h-discos">
         <div className="secao-cabeca grade">
-          <span className="secao-cabeca__num rotulo">{String(discos.length).padStart(2, "0")}</span>
-          <span className="secao-cabeca__nome chapeu" id="h-discos">
-            {t("Discos", "Records")}
-          </span>
+          <p className="secao-cabeca__id">
+            <span className="secao-cabeca__num rotulo">{String(discos.length).padStart(2, "0")}</span>
+            <span className="secao-cabeca__nome chapeu" id="h-discos">
+              {t("Discos", "Records")}
+            </span>
+          </p>
           <h2 className="secao-cabeca__titulo titulo">
             {t("Uma só ", "A single ")}
             <em>{t("coleção", "collection")}</em>

@@ -722,3 +722,12 @@ Pedido: tudo na horizontal, com as interações do Music Playground (Belinatti),
 - Na fileira os CDs não aparecem: ficam guardados e só surgem quando a caixa abre.
 - A tampa abre como a do Silent Hill 2: 0,5 s, rápida no começo e assentando devagar, até ficar plana (178°); a caixa diminui e se desloca junto.
 - A caixa foi remodelada estudando no visualizador os modelos "Audio CD + Case" (MARCEL studios) e "PSONE Resident Evil 3 Nemesis" (Carlos H. dos Santos) do Sketchfab. Nenhum dos dois pode ser baixado (um é comercial, o outro tem licença editorial, todos os direitos reservados), então nada deles foi usado: o modelo é nosso, com os mesmos elementos: faixa de 15,5 mm junto da dobradiça com o plástico canelado aparecendo pela tampa, degrau cinza separando o encarte, encarte encostado à direita, friso claro do acrílico grosso em volta e as travas do encarte em cima e embaixo.
+
+## Rodada 13 (dez/2026)
+
+- **Menu no celular:** só navegação + idioma (rótulo pequeno à esquerda, pílula PT | EN de 48 px à direita). Redes e "Fechar" de texto saíram da folha; fecha pelo mesmo botão (ícone vira X), Esc devolve o foco ao botão. Abrir = recorte de cima para baixo (420 ms) + itens subindo 8 px com 30 ms entre eles; fechar = a volta, 260 ms. Com "reduzir movimento", só opacidade.
+- **Cabeças de seção:** número e nome viraram uma identificação só (`.secao-cabeca__id`), 16 px entre eles no desktop e 12 px abaixo de 1024, pela linha de base. Corrigido o bug que deixava todo `.titulo.revelar` 24 px abaixo para sempre (faltava `transform: none` no `.visto`).
+- **Rodapé:** `--respiro-rodape` 320/256/192/160 e um fio de 1 px dentro da grade no início do encerramento.
+- **Imagem do encerramento:** sorteada por lado (`content/encerramentos.ts`, `lib/encerramento.ts`) só ao carregar a página e ao atravessar; nunca repete a anterior (localStorage); fade de 600 ms.
+- **CDs:** fileira de borda a borda (sem overflow nem máscara), todas as caixas na mesma diagonal fixa (esquerda longe, direita perto); quatro níveis de transformação (trilho, objeto, tampa, CD). O palco do destaque é um elemento da grade medido pela cena: a borda esquerda da caixa (fechada ou aberta) cai na borda do título. Dobradiça com trava no início e assentar sem rebote; abrir/fechar a caixa é separado de tocar.
+- **Player:** `lib/player.ts`. Sem token, toca as prévias de 30 s, sempre ditas como prévias. Com `NEXT_PUBLIC_APPLE_MUSIC_TOKEN` (token de desenvolvedor MusicKit) no build, aparece "conectar o Apple Music" e quem assina ouve as faixas completas.

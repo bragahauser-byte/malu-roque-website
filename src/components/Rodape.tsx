@@ -27,14 +27,14 @@ export function Rodape() {
     [
       "visivel",
       l === "en"
-        ? ["Until the", { img: "milao-canal", forma: "retangulo", largura: 1.5 }, "next conversation."]
-        : ["Até a", { img: "milao-canal", forma: "retangulo", largura: 1.5 }, "próxima conversa."],
+        ? ["Until the", { sorteio: "visivel", forma: "retangulo", largura: 1.5 }, "next conversation."]
+        : ["Até a", { sorteio: "visivel", forma: "retangulo", largura: 1.5 }, "próxima conversa."],
     ],
     [
       "simbolico",
       l === "en"
-        ? ["The dream", { img: "redon-olhos-fechados-tela", forma: "arco", largura: 1.1 }, "goes on."]
-        : ["O sonho", { img: "redon-olhos-fechados-tela", forma: "arco", largura: 1.1 }, "continua."],
+        ? ["The dream", { sorteio: "simbolico", forma: "arco", largura: 1.1 }, "goes on."]
+        : ["O sonho", { sorteio: "simbolico", forma: "arco", largura: 1.1 }, "continua."],
     ],
   ];
   return (

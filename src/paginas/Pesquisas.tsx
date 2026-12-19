@@ -56,8 +56,10 @@ export function Pesquisas({ l }: { l: Lingua }) {
       {pesquisas.map((p, i) => (
         <section key={p.titulo} className="secao" aria-labelledby={`pesquisa-${i}`}>
           <div className="secao-cabeca grade">
-            <span className="secao-cabeca__num rotulo">{String(i + 1).padStart(2, "0")}</span>
-            <span className="secao-cabeca__nome chapeu">{p.ano}</span>
+            <p className="secao-cabeca__id">
+              <span className="secao-cabeca__num rotulo">{String(i + 1).padStart(2, "0")}</span>
+              <span className="secao-cabeca__nome chapeu">{p.ano}</span>
+            </p>
             <span className="secao-cabeca__titulo rotulo suave">{p.tipo}</span>
           </div>
           <div className={`pesquisa grade ${i % 2 ? "pesquisa--inversa" : ""}`}>
@@ -110,8 +112,10 @@ export function Pesquisas({ l }: { l: Lingua }) {
 
       <section className="secao" aria-labelledby="h-eventos">
         <div className="secao-cabeca grade">
-          <span className="secao-cabeca__num rotulo">03</span>
-          <span className="secao-cabeca__nome chapeu">{t("Participação acadêmica", "Academic participation")}</span>
+          <p className="secao-cabeca__id">
+            <span className="secao-cabeca__num rotulo">03</span>
+            <span className="secao-cabeca__nome chapeu">{t("Participação acadêmica", "Academic participation")}</span>
+          </p>
           <h2 id="h-eventos" className="secao-cabeca__titulo titulo">
             {t("Encontros, ", "Meetings, ")}
             <em>{t("jornadas e congressos", "seminars and conferences")}</em>

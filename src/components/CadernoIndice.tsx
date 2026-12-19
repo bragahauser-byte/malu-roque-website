@@ -35,8 +35,10 @@ export function CadernoIndice() {
     <>
     <section className="caderno-especiais" aria-labelledby="h-especiais">
       <div className="secao-cabeca grade">
-        <span className="secao-cabeca__num rotulo">{String(especiais.length).padStart(2, "0")}</span>
-        <span className="secao-cabeca__nome chapeu" id="h-especiais">{tr("Especiais", "Specials")}</span>
+        <p className="secao-cabeca__id">
+          <span className="secao-cabeca__num rotulo">{String(especiais.length).padStart(2, "0")}</span>
+          <span className="secao-cabeca__nome chapeu" id="h-especiais">{tr("Especiais", "Specials")}</span>
+        </p>
         <h2 className="secao-cabeca__titulo titulo">
           {tr("Viagens, intercâmbios ", "Travel, exchanges ")}<em>{tr("e discos", "and records")}</em>
         </h2>

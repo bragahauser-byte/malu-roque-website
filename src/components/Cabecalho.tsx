@@ -107,13 +107,13 @@ export function Cabecalho() {
       <div id="folha-menu" ref={folha} className={`folha ${aberto ? "folha--aberta" : ""}`} role="dialog" aria-modal="true" aria-label="Menu" inert={!aberto}>
         <nav aria-label={t("Principal (celular)", "Main (mobile)")} className="folha__nav">
           <ul>
-            <li>
+            <li style={{ "--i": 0 } as React.CSSProperties}>
               <Link href={rota(l, "/")} className="folha__item">
                 <span className="rotulo">00</span> {t("Início", "Home")}
               </Link>
             </li>
             {navegacao.map((n, i) => (
-              <li key={n.href}>
+              <li key={n.href} style={{ "--i": i + 1 } as React.CSSProperties}>
                 <Link href={rota(l, n.href)} className="folha__item" aria-current={ehAtual(n.href) ? "page" : undefined}>
                   <span className="rotulo">{String(i + 1).padStart(2, "0")}</span> {nome(n)}
                 </Link>
@@ -121,19 +121,13 @@ export function Cabecalho() {
             ))}
           </ul>
         </nav>
-        <div className="folha__idioma">
-          <p className="rotulo suave">{t("Idioma", "Language")}</p>
+        {/* rodada 13: no celular a folha só tem a navegação e o idioma (as redes e o
+            "Fechar" de texto saíram; fechar = o mesmo botão que abre, no alto) */}
+        <div className="folha__idioma" style={{ "--i": navegacao.length + 1 } as React.CSSProperties}>
+          <p className="rotulo suave" id="folha-idioma">
+            {t("Idioma", "Language")}
+          </p>
           <TrocaIdioma grande />
-        </div>
-        <div className="folha__rodape ui">
-          {Object.values(site.redes).map((r) => (
-            <a key={r.rotulo} href={r.url} target="_blank" rel="noopener noreferrer" className="link-linha">
-              {r.rotulo}
-            </a>
-          ))}
-          <button className="link-linha" onClick={() => setAberto(false)}>
-            {t("Fechar", "Close")}
-          </button>
         </div>
       </div>
     </>

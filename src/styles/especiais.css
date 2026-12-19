@@ -209,33 +209,35 @@ html:not(.js) .aviao__persiana { transform: translateY(-100%); }
 @media (max-width: 1023px) { .fecho__texto, .fecho__links { grid-column: 1 / -1; } }
 .continuar { border-top: 1px solid var(--linha); padding-top: var(--space-8); }
 
-/* ── Estante de CDs (v14, rodada 12: a fileira que anda, o voo, a caixa que abre e toca) ──
-   A cena é desenhada pelo Three.js (lib/estante3d.ts) num <canvas> que
-   ocupa o palco, com a cor de fundo da página.
-   - Fileira: os quinze discos na horizontal, andando devagar (Belinatti).
-   - Disco aberto: a caixa vai para a esquerda e a ficha ocupa o resto do palco
-     (≥ 1000 px de largura); mais estreito, a caixa fica no centro e a ficha
-     vem logo abaixo. A cena usa o mesmo limite (lib/estante3d.ts, "largo").
-   O palco tem proporção fixa (sem salto de layout enquanto a cena carrega).
+/* ── Estante de CDs (rodada 13) ────────────────────────────────
+   A cena (Three.js, lib/estante3d.ts) num <canvas> que vai DE BORDA A BORDA
+   da tela (full-bleed: --vw é a largura sem a barra de rolagem, medida no
+   componente). Sem overflow, máscara, degradê ou margem por cima das caixas:
+   o corte nas pontas é só a própria borda da tela (o body tem overflow-x:
+   clip). A altura vem da largura do conteúdo (sem salto de layout enquanto
+   a cena carrega); o tamanho das caixas vem dessa altura.
+   A CAMADA do disco aberto fica na grade do site: o PALCO (medido pela cena)
+   e o título começam na mesma coluna; o player e as faixas à direita.
    --sombra-estante: a força da sombra, por lado do site. */
 .colecao { position: relative; container-type: inline-size; display: grid; grid-template-columns: repeat(var(--cols), minmax(0, 1fr)); column-gap: var(--calha); row-gap: var(--space-6); align-items: start; }
+.estante, .colecao__camada { --altura-estante: 100cqi; }
+@container (min-width: 640px) { .estante, .colecao__camada { --altura-estante: 62cqi; } }
+@container (min-width: 1000px) { .estante, .colecao__camada { --altura-estante: min(46cqi, calc(100svh - var(--cabecalho) - 8rem)); } }
 .estante {
-  grid-column: 1 / -1; position: relative; overflow: hidden;
+  grid-column: 1 / -1; grid-row: 1; position: relative;
+  width: var(--vw, 100vw); margin-inline: calc((100% - var(--vw, 100vw)) / 2);
+  height: var(--altura-estante);
   --sombra-estante: 0.2;
-  aspect-ratio: 1 / 1;
   user-select: none; -webkit-user-select: none;
-  border-radius: 4px;
 }
-@container (min-width: 640px) { .estante { aspect-ratio: 16 / 10; } }
-@container (min-width: 1000px) { .estante { aspect-ratio: 1376 / 630; } }
 [data-mundo="simbolico"] .estante { --sombra-estante: 0.36; }
-.estante:focus-visible { outline: 2px solid var(--foco); outline-offset: 4px; }
+.estante:focus-visible { outline: 2px solid var(--foco); outline-offset: -4px; }
 .estante__tela { position: absolute; inset: 0; width: 100% !important; height: 100% !important; display: block; touch-action: pan-y; animation: estante-chega 600ms var(--ease) both; }
 @keyframes estante-chega { from { opacity: 0; } }
 .estante--carregando { background: linear-gradient(var(--fundo-2), var(--fundo-2)) center / 60% 1px no-repeat; }
 
-/* sem WebGL: as capas em grade, ainda abríveis (a ficha e as prévias funcionam) */
-.estante--sem-3d { aspect-ratio: auto !important; }
+/* sem WebGL: as capas em grade, ainda abríveis (a ficha e o player funcionam) */
+.estante--sem-3d { height: auto; width: auto; margin-inline: 0; }
 .estante__plana { display: grid; grid-template-columns: repeat(auto-fill, minmax(6.5rem, 1fr)); gap: var(--space-3); }
 .estante__plana button { display: block; width: 100%; aspect-ratio: 1; padding: 0; border: 0; background: none; cursor: pointer; }
 .estante__plana img { width: 100%; height: 100%; object-fit: cover; }
@@ -253,10 +255,7 @@ html:not(.js) .aviao__persiana { transform: translateY(-100%); }
 .estante__etiqueta[hidden] { display: none; }
 .estante__etiqueta span { opacity: 0.66; }
 
-/* voltar à coleção: o botão redondo no alto, à esquerda */
-.estante__voltar { position: absolute; top: var(--space-3); left: var(--space-3); z-index: 3; background: var(--fundo); animation: estante-chega 400ms 300ms var(--ease) both; }
-
-/* botões em pílula (tocar, aleatório) */
+/* botões em pílula (abrir a caixa) */
 .estante__botao {
   pointer-events: auto;
   display: inline-flex; align-items: center; gap: var(--space-2);
@@ -282,15 +281,63 @@ html:not(.js) .aviao__persiana { transform: translateY(-100%); }
 .colecao__seta:not(:disabled):active { transform: scale(0.96); }
 .colecao__seta:disabled { opacity: 0.32; cursor: default; }
 
-/* ── o disco aberto: ficha (título, artista, tocar) e faixas ──
-   estreito: logo abaixo do palco, em duas partes empilhadas */
-.disco-aberto { grid-column: 1 / -1; display: grid; gap: var(--space-6); animation: ficha-chega 520ms 380ms var(--ease) both; }
+/* ── a camada do disco aberto ──
+   ESTREITO: o palco fica sobre a cena (medido, invisível) e a ficha, o
+   player e as faixas vêm logo abaixo, empilhados na grade. */
+.colecao__camada { grid-column: 1 / -1; display: grid; grid-template-columns: minmax(0, 1fr); gap: var(--space-8); min-width: 0; }
+.colecao__camada > * { min-width: 0; }
+/* a caixa aberta (2 × 142 mm) cabe na largura do conteúdo, com folga em cima (voltar) e embaixo (sombra) */
+.colecao__palco { position: absolute; inset: calc(var(--altura-estante) * 0.14) 0 auto; height: calc(var(--altura-estante) * 0.72); pointer-events: none; }
+.colecao__voltar { position: absolute; top: var(--space-4); left: 0; z-index: 3; background: var(--fundo); animation: estante-chega 400ms 300ms var(--ease) both; }
+.disco-aberto__ficha, .disco-aberto__player, .disco-aberto__lista { animation: ficha-chega 520ms 380ms var(--ease) both; }
 @keyframes ficha-chega { from { opacity: 0; transform: translateY(8px); } }
 .disco-aberto__titulo { font-size: var(--t-h2); }
 .disco-aberto__meta { display: flex; flex-wrap: wrap; gap: var(--space-1) var(--space-3); margin-top: var(--space-2); }
 .disco-aberto__meta span + span { padding-left: var(--space-3); border-left: 1px solid var(--linha); }
-.disco-aberto__botoes { display: flex; gap: var(--space-2); margin-top: var(--space-4); }
 .disco-aberto__nota { margin-top: var(--space-3); max-width: 36ch; }
+
+/* o player: transporte em ícones redondos, a faixa, o progresso real, o volume e a fonte do áudio */
+.player { display: grid; grid-template-columns: minmax(0, 1fr); gap: var(--space-3); align-content: start; min-width: 0; }
+.player__botoes { display: flex; flex-wrap: wrap; align-items: center; gap: var(--space-2); }
+.player__icone {
+  width: var(--controle); height: var(--controle); border-radius: 50%;
+  display: grid; place-items: center; font-size: var(--fs-16);
+  box-shadow: inset 0 0 0 1px color-mix(in srgb, var(--texto) 24%, transparent);
+  transition: background-color var(--dur-micro) var(--ease), color var(--dur-micro) var(--ease), opacity var(--dur-micro);
+}
+.player__tocar { width: var(--botao); height: var(--botao); background: var(--texto); color: var(--fundo); box-shadow: none; }
+.player__tocar[data-carregando] { opacity: 0.6; }
+.player__icone[aria-pressed="true"] { background: var(--texto); color: var(--fundo); }
+.player__icone:disabled { opacity: 0.32; cursor: default; }
+@media (hover: hover) { .player__icone:not(:disabled):not(.player__tocar):hover { background: var(--destaque); color: var(--sobre-destaque); box-shadow: none; } }
+.player__icone:focus-visible { outline: 2px solid var(--foco); outline-offset: 2px; }
+.player__caixa { margin-left: var(--space-2); }
+.player__agora { display: flex; gap: var(--space-3); align-items: baseline; min-width: 0; }
+.player__faixa { min-width: 0; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; color: var(--texto); }
+.player__linha { display: flex; align-items: center; gap: var(--space-3); }
+.player__tempo { font: var(--peso-medium) var(--t-rotulo) / 1 var(--gotham); font-variant-numeric: tabular-nums; min-width: 2.6em; }
+.player__tempo:last-of-type { text-align: right; }
+.player__progresso, .player__volume input {
+  -webkit-appearance: none; appearance: none; flex: 1; min-width: 0; height: var(--controle); background: none; cursor: pointer;
+  --trilho: color-mix(in srgb, var(--texto) 18%, transparent);
+}
+.player__progresso::-webkit-slider-runnable-track { height: 2px; background: linear-gradient(var(--texto), var(--texto)) 0 / var(--p, 0%) 100% no-repeat, var(--trilho); }
+.player__progresso::-moz-range-track { height: 2px; background: var(--trilho); }
+.player__progresso::-moz-range-progress { height: 2px; background: var(--texto); }
+.player__volume input::-webkit-slider-runnable-track { height: 2px; background: var(--trilho); }
+.player__volume input::-moz-range-track { height: 2px; background: var(--trilho); }
+:is(.player__progresso, .player__volume input)::-webkit-slider-thumb { -webkit-appearance: none; width: 12px; height: 12px; margin-top: -5px; border-radius: 50%; background: var(--texto); }
+:is(.player__progresso, .player__volume input)::-moz-range-thumb { width: 12px; height: 12px; border: 0; border-radius: 50%; background: var(--texto); }
+.player__progresso:disabled { cursor: default; opacity: 0.5; }
+:is(.player__progresso, .player__volume input):focus-visible { outline: 2px solid var(--foco); outline-offset: 2px; }
+.player__volume { display: flex; align-items: center; gap: var(--space-2); flex: 0 1 7rem; font-size: var(--fs-16); }
+/* no toque (iOS e Android) o volume é o do aparelho: o controle some */
+@media (pointer: coarse) { .player__volume { display: none; } }
+.player__fonte { display: flex; flex-wrap: wrap; gap: var(--space-1) var(--space-3); }
+.player__fonte > * + * { padding-left: var(--space-3); border-left: 1px solid var(--linha); }
+.player__fonte .link-linha { color: inherit; }
+.player__erro { color: var(--tx-primario); border-left: 2px solid var(--destaque); padding-left: var(--space-3); }
+
 .disco-aberto__faixas { border-top: 1px solid var(--linha); }
 .disco-aberto__faixas button {
   display: grid; grid-template-columns: var(--space-8) 1fr auto; gap: var(--space-3); align-items: baseline;
@@ -303,27 +350,39 @@ html:not(.js) .aviao__persiana { transform: translateY(-100%); }
 .disco-aberto__faixas button.atual { color: var(--texto); font-weight: var(--peso-bold, 700); }
 .disco-aberto__faixas button:focus-visible { outline: 2px solid var(--foco); outline-offset: -2px; }
 .disco-aberto__n, .disco-aberto__tempo { font: var(--peso-medium) var(--t-rotulo) / var(--lh-corpo-p) var(--gotham); font-variant-numeric: tabular-nums; }
+.disco-aberto__n .icone { width: 1em; height: 1em; }
 .disco-aberto__rodape { display: flex; flex-wrap: wrap; justify-content: flex-end; gap: var(--space-1) var(--space-3); margin-top: var(--space-3); }
 .disco-aberto__rodape > * + * { padding-left: var(--space-3); border-left: 1px solid var(--linha); }
-.disco-aberto__rodape a, .disco-aberto__edicao a { color: inherit; text-decoration: underline; text-underline-offset: 0.2em; }
+.disco-aberto__edicao a { color: inherit; text-decoration: underline; text-underline-offset: 0.2em; }
 .disco-aberto__edicao { margin-top: var(--space-1); text-align: right; }
 
-/* largo: a ficha ocupa o palco, como no Playground (a caixa à esquerda, as faixas à direita).
-   As frações batem com poseFoco() em lib/estante3d.ts: a caixa tem 56% da altura,
-   centro a 20% da largura e 36% da altura. */
+/* LARGO: a camada fica por cima da cena, na grade de 12 colunas.
+   Colunas 1–6: o palco (a caixa fechada e aberta ocupam o MESMO espaço) e,
+   embaixo, o título, que começa na mesma borda que a caixa.
+   Colunas 8–12: o player no alto e as faixas embaixo, com rolagem própria. */
 @container (min-width: 1000px) {
-  .disco-aberto { position: absolute; left: 0; top: 0; width: 100%; aspect-ratio: 1376 / 630; z-index: 2; display: block; pointer-events: none; }
-  .disco-aberto__ficha { position: absolute; left: 5.4%; width: 36%; top: 68%; pointer-events: auto; }
-  .disco-aberto__lista { position: absolute; left: 55%; right: 3%; top: 8%; bottom: 6%; display: flex; flex-direction: column; pointer-events: auto; }
+  .colecao__camada {
+    position: absolute; left: 0; right: 0; top: 0; z-index: 2;
+    height: var(--altura-estante);
+    grid-template-columns: repeat(var(--cols), minmax(0, 1fr)); column-gap: var(--calha);
+    grid-template-rows: auto minmax(0, 1fr) auto; row-gap: var(--space-6);
+    padding-block: calc(var(--altura-estante) * 0.1) calc(var(--altura-estante) * 0.06);
+    pointer-events: none;
+  }
+  .colecao__palco { position: static; grid-column: 1 / span 6; grid-row: 1 / span 2; height: auto; align-self: stretch; }
+  .disco-aberto__ficha { grid-column: 1 / span 6; grid-row: 3; pointer-events: auto; }
+  .disco-aberto__player { grid-column: 8 / -1; grid-row: 1; pointer-events: auto; }
+  .disco-aberto__lista { grid-column: 8 / -1; grid-row: 2 / -1; min-height: 0; display: flex; flex-direction: column; pointer-events: auto; }
   .disco-aberto__faixas { overflow-y: auto; overscroll-behavior: contain; scrollbar-width: thin; }
+  .colecao__voltar { top: 0; pointer-events: auto; }
 }
 @media (prefers-reduced-motion: reduce) {
-  .disco-aberto, .estante__tela, .estante__voltar { transition: none; animation: none; }
+  .disco-aberto__ficha, .disco-aberto__player, .disco-aberto__lista, .estante__tela, .colecao__voltar { transition: none; animation: none; }
 }
 
 /* o numeral grande à direita da cabeça de seção ("destinations/ 25" na referência) */
 .vitrine__total { justify-self: end; font: var(--peso-light) var(--t-h1) / 1 var(--gotham); letter-spacing: var(--tr-display); color: var(--tx-titulo); }
 @media (max-width: 1023px) {
-  .secao-cabeca:has(.vitrine__total) .secao-cabeca__nome { grid-column: 2 / -2; }
+  .secao-cabeca:has(.vitrine__total) .secao-cabeca__id { grid-column: 1 / -2; }
   .vitrine__total { grid-column: -2 / -1; grid-row: 2; margin-top: 0; }
 }

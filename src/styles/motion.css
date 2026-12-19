@@ -95,7 +95,10 @@ html.entrando .abertura__titulo { animation: titulo-sobe 760ms 160ms var(--ease)
 .js .revelar.visto { opacity: 1; transform: none; }
 /* títulos: sobem mais, descobertos de baixo para cima */
 .js .titulo.revelar { transform: translateY(24px); clip-path: inset(-20% -10% 40% -10%); transition: opacity 0.72s var(--ease), transform 0.8s var(--ease), clip-path 0.8s var(--ease); }
-.js .titulo.revelar.visto { clip-path: inset(-20% -10% -25% -10%); }
+/* rodada 13: o transform: none faltava aqui — esta regra vem depois de .revelar.visto e
+   tinha a mesma especificidade, então os títulos ficavam 24 px abaixo para sempre
+   (e fora da linha de base do número e do nome da seção) */
+.js .titulo.revelar.visto { transform: none; clip-path: inset(-20% -10% -25% -10%); }
 /* imagens: o arco que se abre — o mesmo gesto da passagem, em pequeno */
 .js figure.revelar, .js .revelar:has(> .arco), .js .revelar:has(> .aviao) {
   transform: translateY(24px);

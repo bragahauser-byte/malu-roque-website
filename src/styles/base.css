@@ -140,11 +140,17 @@ strong { font-weight: 700; }
 .secao { padding-top: var(--secao); }
 .secao-cabeca { row-gap: var(--space-4); align-items: baseline; margin-bottom: var(--secao-cab); }
 .secao-cabeca::before { content: ""; grid-column: 1 / -1; height: 4px; background: var(--regua); margin-bottom: var(--space-2); }
-.secao-cabeca__num { grid-column: 1 / span 1; }
-.secao-cabeca__nome { grid-column: 2 / span 5; }
+/* Rodada 13: o número e o nome formam UMA identificação (antes o número
+   ficava sozinho na coluna 1, a ~100 px do nome). Os dois ficam juntos nas
+   colunas 1–6, alinhados pela linha de base (Gotham 16 + Gotham 24), a 16 px
+   no desktop e 12 px abaixo de 1024. O título (coluna 7) se alinha à mesma
+   linha de base pela grade (align-items: baseline). */
+.secao-cabeca__id { grid-column: 1 / span 6; display: flex; align-items: baseline; gap: var(--space-4); margin: 0; min-width: 0; }
+.secao-cabeca__num { flex: none; font-variant-numeric: tabular-nums; }
+.secao-cabeca__nome { min-width: 0; }
 .secao-cabeca__titulo { grid-column: 7 / -1; font-size: var(--t-h2); line-height: var(--lh-h2); }
 @media (max-width: 1023px) {
-  .secao-cabeca__nome { grid-column: 2 / -1; }
+  .secao-cabeca__id { grid-column: 1 / -1; gap: var(--space-3); }
   .secao-cabeca__titulo { grid-column: 1 / -1; margin-top: var(--space-3); }
 }
 

@@ -84,10 +84,12 @@ export function Contato({ l }: { l: Lingua }) {
 
       <section className="secao" aria-labelledby="h-redes">
         <div className="secao-cabeca grade">
-          <span className="secao-cabeca__num rotulo">03</span>
-          <span className="secao-cabeca__nome chapeu" id="h-redes">
-            {t("Redes", "Social media")}
-          </span>
+          <p className="secao-cabeca__id">
+            <span className="secao-cabeca__num rotulo">03</span>
+            <span className="secao-cabeca__nome chapeu" id="h-redes">
+              {t("Redes", "Social media")}
+            </span>
+          </p>
           <Palavras className="secao-cabeca__titulo" texto={t("Onde mais *me encontrar*", "Where else *to find me*")} simbolico={t("Outras janelas, *outros cadernos*", "Other windows, *other notebooks*")} />
         </div>
         <ul className="linhas">

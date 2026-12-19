@@ -114,33 +114,63 @@
   .assinatura__nome { font-size: var(--fs-20); }
 }
 
-/* ── Folha do menu (celular e tablet) ──────────────────────── */
+/* ── Folha do menu (celular e tablet) ──────────────────────────
+   Rodada 13: só a navegação e o idioma (as redes e o "Fechar" de texto
+   saíram; fecha pelo mesmo botão que abre, onde o ícone vira um X).
+   ABRIR e FECHAR são o mesmo gesto, ida e volta: a folha desce a partir da
+   linha do cabeçalho (recorte de cima para baixo + opacidade) e os itens
+   sobem 8 px, um depois do outro, com 30 ms entre eles. Fechar é a volta,
+   mais curta: os itens apagam juntos e a folha recolhe para o cabeçalho.
+   Nada elástico, nada lento: 420 ms na ida, 260 ms na volta. */
 .folha {
+  --folha-ida: 420ms; --folha-volta: 260ms;
   position: fixed; inset: 0; z-index: 40;
-  display: flex; flex-direction: column; justify-content: space-between;
-  padding: calc(var(--cabecalho) + var(--space-8)) var(--margem) var(--space-8);
+  display: flex; flex-direction: column;
+  padding: calc(var(--cabecalho) + var(--space-6)) var(--margem) var(--space-8);
+  overflow-y: auto; overscroll-behavior: contain;
   background: var(--fundo);
+  clip-path: inset(0 0 calc(100% - var(--cabecalho)) 0);
   opacity: 0; visibility: hidden;
-  transition: opacity 0.24s var(--ease), visibility 0s 0.24s;
+  transition: clip-path var(--folha-volta) cubic-bezier(0.4, 0, 0.6, 1), opacity var(--folha-volta) linear, visibility 0s var(--folha-volta);
 }
-.folha--aberta { opacity: 1; visibility: visible; transition: opacity 0.24s var(--ease); }
+.folha--aberta {
+  clip-path: inset(0); opacity: 1; visibility: visible;
+  transition: clip-path var(--folha-ida) cubic-bezier(0.22, 1, 0.36, 1), opacity 160ms linear, visibility 0s;
+}
+.folha__nav li, .folha__idioma {
+  opacity: 0; transform: translateY(8px);
+  transition: opacity 120ms linear, transform var(--folha-volta) var(--ease);
+}
+.folha--aberta :is(.folha__nav li, .folha__idioma) {
+  opacity: 1; transform: none;
+  transition: opacity 280ms var(--ease), transform 360ms cubic-bezier(0.22, 1, 0.36, 1);
+  transition-delay: calc(80ms + var(--i, 0) * 30ms);
+}
 .folha__nav ul { border-top: 4px solid var(--regua); }
 .folha__item {
-  display: flex; align-items: baseline; gap: var(--space-4);
-  padding: var(--space-4) 0; border-bottom: 1px solid var(--linha);
+  display: flex; align-items: baseline; gap: var(--space-3);
+  min-height: var(--botao); padding: var(--space-4) 0; border-bottom: 1px solid var(--linha);
   font: var(--peso-bold) var(--fs-40) / var(--lh-h1) var(--gotham); text-transform: uppercase; letter-spacing: var(--tr-h1);
 }
-.folha__item .rotulo { width: var(--space-8); }
+/* o número junto do nome (12 px), na largura do maior número: os nomes começam todos na mesma linha */
+.folha__item .rotulo { flex: none; min-width: 2ch; font-variant-numeric: tabular-nums; }
 .folha__item[aria-current="page"] { color: var(--tx-destaque); }
-.folha__idioma { display: grid; gap: var(--space-3); justify-items: start; margin-block: var(--space-8) auto; }
-.folha__rodape { display: flex; flex-wrap: wrap; gap: var(--space-6); }
+/* o idioma: logo abaixo da lista, na mesma margem, secundário (rótulo pequeno + a
+   pílula PT | EN de 48 px de altura, a área de toque certa) */
+.folha__idioma { display: flex; align-items: center; justify-content: space-between; gap: var(--space-4); margin-top: var(--space-8); }
+.folha__idioma .rotulo { margin: 0; }
+@media (prefers-reduced-motion: reduce) {
+  .folha, .folha--aberta { clip-path: none; transition: opacity 160ms linear, visibility 0s; }
+  .folha:not(.folha--aberta) { transition: opacity 160ms linear, visibility 0s 160ms; }
+  .folha__nav li, .folha__idioma, .folha--aberta :is(.folha__nav li, .folha__idioma) { transform: none; transition: opacity 160ms linear; transition-delay: 0s; }
+}
 html.menu-aberto { overflow: hidden; }
 
 /* ── Rodapé ────────────────────────────────────────────────── */
 /* v11 (rodada 9): o rodapé tem o MESMO fundo do lado em que a pessoa está
    (creme no visível, verde no simbólico); nenhuma superfície nova.
    - RESPIRO: antes dele, uma pausa maior que a de seção (--respiro-rodape,
-     240/192/160/128, ver tokens.css).
+     320/256/192/160 desde a rodada 13, ver tokens.css).
    - ENCERRAMENTO: uma frase em Gotham Condensed com uma imagem entre as
      palavras, na altura das maiúsculas (princípio do rodapé da obama.org,
      "Donate [imagem] Today"), e um complemento em corpo de leitura.
@@ -152,7 +182,12 @@ html.menu-aberto { overflow: hidden; }
   color: var(--tx-corpo);
   padding-bottom: var(--space-8);
 }
+/* rodada 13: a pausa ficou maior (--respiro-rodape 320/256/192/160, entre 1,5 e 2
+   vezes a distância entre seções em cada tela) e o rodapé começa por um fio de 1 px
+   DENTRO da grade (mesma linguagem dos fios de "Onde o mito encontra a
+   clínica"): o conteúdo terminou, começa o encerramento. */
 .rodape__topo { row-gap: var(--space-6); padding-bottom: var(--space-16); container-type: inline-size; }
+.rodape__topo::before { content: ""; grid-column: 1 / -1; height: 1px; background: var(--linha); margin-bottom: var(--space-10); }
 .rodape .rodape__frase { grid-column: 1 / -1; font-size: min(var(--t-display), calc(100cqi / var(--medida, 12))); line-height: var(--lh-display); text-wrap: nowrap; }
 .rodape .rodape__frase .frase__img { height: 0.72em; }
 .rodape__complemento { grid-column: 1 / span 6; font-family: var(--serif); font-size: var(--t-corpo-g); line-height: var(--lh-lead); color: var(--tx-secundario); }
@@ -179,6 +214,7 @@ html.menu-aberto { overflow: hidden; }
   .rodape__nota > p:first-child, .rodape__autoria { grid-column: 1 / -1; justify-self: start; text-align: left; }
 }
 @media (max-width: 639px) {
+  .rodape__topo::before { margin-bottom: var(--space-6); }
   .rodape__col { grid-column: span 4; }
   .rodape .rodape__frase { font-size: var(--t-frase); text-wrap: balance; }
 }

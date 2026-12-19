@@ -122,8 +122,10 @@ export function Inicio({ l }: { l: Lingua }) {
 
         <section className="secao" aria-labelledby="h-atendimento">
           <div className="secao-cabeca grade">
-            <span className="secao-cabeca__num rotulo">01</span>
-            <span className="secao-cabeca__nome chapeu">{t("Atendimento", "Therapy")}</span>
+            <p className="secao-cabeca__id">
+              <span className="secao-cabeca__num rotulo">01</span>
+              <span className="secao-cabeca__nome chapeu">{t("Atendimento", "Therapy")}</span>
+            </p>
             <Palavras id="h-atendimento" className="secao-cabeca__titulo" texto={t("Online, *de qualquer lugar do mundo.*", "Online, *from anywhere in the world.*")} />
           </div>
           <dl className="fatos grade">
@@ -153,8 +155,10 @@ export function Inicio({ l }: { l: Lingua }) {
 
         <section className="secao" aria-labelledby="h-quem">
           <div className="secao-cabeca grade">
-            <span className="secao-cabeca__num rotulo">02</span>
-            <span className="secao-cabeca__nome chapeu">{t("Quem escuta", "Who listens")}</span>
+            <p className="secao-cabeca__id">
+              <span className="secao-cabeca__num rotulo">02</span>
+              <span className="secao-cabeca__nome chapeu">{t("Quem escuta", "Who listens")}</span>
+            </p>
             <Palavras id="h-quem" className="secao-cabeca__titulo" texto={t("Do hospital à clínica, *muitos jeitos de escutar.*", "From hospital to clinic, *many ways of listening.*")} />
           </div>
           <div className="quem grade">
@@ -193,8 +197,10 @@ export function Inicio({ l }: { l: Lingua }) {
 
         <section className="secao" aria-labelledby="h-pesquisa">
           <div className="secao-cabeca grade">
-            <span className="secao-cabeca__num rotulo">03</span>
-            <span className="secao-cabeca__nome chapeu">{t("Pesquisa", "Research")}</span>
+            <p className="secao-cabeca__id">
+              <span className="secao-cabeca__num rotulo">03</span>
+              <span className="secao-cabeca__nome chapeu">{t("Pesquisa", "Research")}</span>
+            </p>
             <Palavras id="h-pesquisa" className="secao-cabeca__titulo" texto={t("Onde o mito *encontra a clínica.*", "Where myth *meets the clinic.*")} />
           </div>
           <ul className="linhas">
@@ -257,8 +263,10 @@ export function Inicio({ l }: { l: Lingua }) {
 
         <section className="secao" id="atlas" aria-labelledby="h-atlas">
           <div className="secao-cabeca grade">
-            <span className="secao-cabeca__num rotulo">01</span>
-            <span className="secao-cabeca__nome chapeu">{t("Atlas do inconsciente", "Atlas of the unconscious")}</span>
+            <p className="secao-cabeca__id">
+              <span className="secao-cabeca__num rotulo">01</span>
+              <span className="secao-cabeca__nome chapeu">{t("Atlas do inconsciente", "Atlas of the unconscious")}</span>
+            </p>
             <Palavras id="h-atlas" className="secao-cabeca__titulo" texto={t("Seis imagens *para pensar com Jung.*", "Six images *to think with Jung.*")} />
           </div>
           <p className="atlas__nota grade ui">
@@ -300,8 +308,10 @@ export function Inicio({ l }: { l: Lingua }) {
 
         <section className="secao" id="outro-lado" aria-labelledby="h-outro">
           <div className="secao-cabeca grade">
-            <span className="secao-cabeca__num rotulo">02</span>
-            <span className="secao-cabeca__nome chapeu">{t("Se fosse…", "If it were…")}</span>
+            <p className="secao-cabeca__id">
+              <span className="secao-cabeca__num rotulo">02</span>
+              <span className="secao-cabeca__nome chapeu">{t("Se fosse…", "If it were…")}</span>
+            </p>
             <Palavras id="h-outro" className="secao-cabeca__titulo" texto={t("Quatro imagens *do outro lado.*", "Four images *from the other side.*")} />
           </div>
           <ol className="imagens">
@@ -324,8 +334,10 @@ export function Inicio({ l }: { l: Lingua }) {
 
         <section className="secao" aria-labelledby="h-caderno">
           <div className="secao-cabeca grade">
-            <span className="secao-cabeca__num rotulo">03</span>
-            <span className="secao-cabeca__nome chapeu">{t("Do caderno", "From the notebook")}</span>
+            <p className="secao-cabeca__id">
+              <span className="secao-cabeca__num rotulo">03</span>
+              <span className="secao-cabeca__nome chapeu">{t("Do caderno", "From the notebook")}</span>
+            </p>
             <Palavras id="h-caderno" className="secao-cabeca__titulo" texto={t("Viagens, intercâmbios *e discos.*", "Travel, exchanges *and records.*")} />
           </div>
           <div className="mesa grade">
@@ -342,8 +354,10 @@ export function Inicio({ l }: { l: Lingua }) {
 
         <section className="secao" aria-labelledby="h-clinica">
           <div className="secao-cabeca grade">
-            <span className="secao-cabeca__num rotulo">04</span>
-            <span className="secao-cabeca__nome chapeu">{t("Na clínica", "In the clinic")}</span>
+            <p className="secao-cabeca__id">
+              <span className="secao-cabeca__num rotulo">04</span>
+              <span className="secao-cabeca__nome chapeu">{t("Na clínica", "In the clinic")}</span>
+            </p>
             <Palavras id="h-clinica" className="secao-cabeca__titulo" texto={t("Essas imagens também *entram na sessão.*", "These images also *come into the session.*")} />
           </div>
           <div className="ponte grade">

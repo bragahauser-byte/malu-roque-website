@@ -136,8 +136,10 @@ export function Atendimento({ l }: { l: Lingua }) {
 
       <section className="secao" aria-labelledby="h-temas">
         <div className="secao-cabeca grade">
-          <span className="secao-cabeca__num rotulo">01</span>
-          <span className="secao-cabeca__nome chapeu">{t("Temas de atuação", "Areas of work")}</span>
+          <p className="secao-cabeca__id">
+            <span className="secao-cabeca__num rotulo">01</span>
+            <span className="secao-cabeca__nome chapeu">{t("Temas de atuação", "Areas of work")}</span>
+          </p>
           <Palavras id="h-temas" className="secao-cabeca__titulo" texto={t("O que costuma *chegar* à terapia", "What often *brings people* to therapy")} simbolico={t("Aquilo que *pede escuta*", "What *asks to be heard*")} />
         </div>
         <Temas />
@@ -145,8 +147,10 @@ export function Atendimento({ l }: { l: Lingua }) {
 
       <section className="secao campo" aria-labelledby="h-abordagem">
         <div className="secao-cabeca grade">
-          <span className="secao-cabeca__num rotulo">02</span>
-          <span className="secao-cabeca__nome chapeu">{t("A abordagem", "The approach")}</span>
+          <p className="secao-cabeca__id">
+            <span className="secao-cabeca__num rotulo">02</span>
+            <span className="secao-cabeca__nome chapeu">{t("A abordagem", "The approach")}</span>
+          </p>
           <Palavras id="h-abordagem" className="secao-cabeca__titulo" texto={t("Psicologia *Analítica*", "Analytical *Psychology*")} simbolico={t("Uma psicologia *que escuta imagens*", "A psychology *that listens to images*")} />
         </div>
         <div className="dupla grade">
@@ -192,8 +196,10 @@ export function Atendimento({ l }: { l: Lingua }) {
 
       <section className="secao" aria-labelledby="h-passos">
         <div className="secao-cabeca grade">
-          <span className="secao-cabeca__num rotulo">03</span>
-          <span className="secao-cabeca__nome chapeu">{t("Como começar", "How to begin")}</span>
+          <p className="secao-cabeca__id">
+            <span className="secao-cabeca__num rotulo">03</span>
+            <span className="secao-cabeca__nome chapeu">{t("Como começar", "How to begin")}</span>
+          </p>
           <Palavras id="h-passos" className="secao-cabeca__titulo" texto={t("Como começar, *em três passos*", "How to begin, *in three steps*")} simbolico={t("Três passos, *sem pressa*", "Three steps, *no rush*")} />
         </div>
         <ol className="passos grade">

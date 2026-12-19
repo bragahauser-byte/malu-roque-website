@@ -37,8 +37,10 @@ export function Creditos({ l }: { l: Lingua }) {
 
       <section className="secao" aria-labelledby="h-obras">
         <div className="secao-cabeca grade">
-          <span className="secao-cabeca__num rotulo">{chaves.length}</span>
-          <span className="secao-cabeca__nome chapeu">{t("Obras", "Artworks")}</span>
+          <p className="secao-cabeca__id">
+            <span className="secao-cabeca__num rotulo">{chaves.length}</span>
+            <span className="secao-cabeca__nome chapeu">{t("Obras", "Artworks")}</span>
+          </p>
           <h2 id="h-obras" className="secao-cabeca__titulo titulo">
             {t("Acervos ", "Collections ")}
             <em>{t("e licenças", "and licences")}</em>
@@ -83,8 +85,10 @@ export function Creditos({ l }: { l: Lingua }) {
       </section>
       <section className="secao" aria-labelledby="h-destinos">
         <div className="secao-cabeca grade">
-          <span className="secao-cabeca__num rotulo">{destinos.length}</span>
-          <span className="secao-cabeca__nome chapeu">{t("Destinos", "Destinations")}</span>
+          <p className="secao-cabeca__id">
+            <span className="secao-cabeca__num rotulo">{destinos.length}</span>
+            <span className="secao-cabeca__nome chapeu">{t("Destinos", "Destinations")}</span>
+          </p>
           <h2 id="h-destinos" className="secao-cabeca__titulo titulo">
             {t("Fotografias ", "Photographs ")}
             <em>{t("dos países", "of the countries")}</em>
