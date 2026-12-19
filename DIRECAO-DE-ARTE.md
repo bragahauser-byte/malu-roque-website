@@ -731,3 +731,10 @@ Pedido: tudo na horizontal, com as interações do Music Playground (Belinatti),
 - **Imagem do encerramento:** sorteada por lado (`content/encerramentos.ts`, `lib/encerramento.ts`) só ao carregar a página e ao atravessar; nunca repete a anterior (localStorage); fade de 600 ms.
 - **CDs:** fileira de borda a borda (sem overflow nem máscara), todas as caixas na mesma diagonal fixa (esquerda longe, direita perto); quatro níveis de transformação (trilho, objeto, tampa, CD). O palco do destaque é um elemento da grade medido pela cena: a borda esquerda da caixa (fechada ou aberta) cai na borda do título. Dobradiça com trava no início e assentar sem rebote; abrir/fechar a caixa é separado de tocar.
 - **Player:** `lib/player.ts`. Sem token, toca as prévias de 30 s, sempre ditas como prévias. Com `NEXT_PUBLIC_APPLE_MUSIC_TOKEN` (token de desenvolvedor MusicKit) no build, aparece "conectar o Apple Music" e quem assina ouve as faixas completas.
+
+## Rodada 14 (dez/2026)
+
+- **Disco aberto sem player:** saíram anterior, próxima, aleatório, volume, progresso, "Nada tocando" e "Abrir a caixa". Ordem: caixa → título/artista/ano → faixas → origem do áudio ("Prévias de 30 s · Apple Music" + álbum completo), por último e discreta.
+- **A caixa é o controle:** a mãozinha amarela (`--cursor-mao`) só sobre a caixa; clique (ou toque) abre, outro clique fecha. Fechar encerra a música na hora e zera a faixa ativa; reabrir não retoma nada. Clicar numa faixa toca (abre a caixa se estiver fechada); outra faixa substitui.
+- **Dobradiça = Belinatti (Silent Hill 2), lida no código do Playground:** 1,5 s nos dois sentidos; abrir luta com a trava até t = 0,32 (4,5%, com tremor), salta até 32% e desacelera em cúbica; estalo de ±2° quando a trava solta; fechar em ease-in-out cúbico com o fim amaciado; inverter no meio remapeia o tempo.
+- **Barras de rolagem:** nativas, pintadas com a cor do lado (trilho = texto 6% sobre o fundo, indicador = texto 40%); finas na lista de faixas e no índice de destinos (que deixou de esconder a barra).

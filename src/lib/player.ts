@@ -37,13 +37,15 @@ export interface Motor {
   buscar(s: number): void;
   volume(v: number): void;
   parar(): void;
+  /** para na hora e volta ao estado inicial (nada tocando, nenhuma faixa ativa) */
+  encerrar(): void;
   destruir(): void;
 }
 
 const estadoInicial = (modo: Modo): Estado => ({ modo, tocando: false, carregando: false, faixa: 0, tempo: 0, duracao: 0, erro: null });
 
 // ── 1. prévias ─────────────────────────────────────────────────
-export function motorPrevias(faixas: FaixaPlayer[], aviso: (e: Estado) => void, aleatorio: () => boolean): Motor {
+export function motorPrevias(faixas: FaixaPlayer[], aviso: (e: Estado) => void): Motor {
   const a = new Audio();
   a.preload = "none";
   let e = estadoInicial("previa");
@@ -90,7 +92,6 @@ export function motorPrevias(faixas: FaixaPlayer[], aviso: (e: Estado) => void, 
     async proxima() {
       const t = tocaveis();
       if (!t.length) return;
-      if (aleatorio()) return motor.tocar(t[Math.floor(Math.random() * t.length)]);
       const k = t.find((x) => x > e.faixa);
       if (k === undefined) {
         // fim do disco: para e volta para a primeira
@@ -123,6 +124,12 @@ export function motorPrevias(faixas: FaixaPlayer[], aviso: (e: Estado) => void, 
     },
     parar() {
       a.pause();
+    },
+    encerrar() {
+      a.pause();
+      a.removeAttribute("src");
+      a.load();
+      emitir({ tocando: false, carregando: false, faixa: 0, tempo: 0, erro: null });
     },
     destruir() {
       a.pause();
@@ -289,6 +296,11 @@ export function motorAppleMusic(mk: MKInstancia, album: string, aviso: (e: Estad
     },
     parar() {
       if (fila) mk.pause();
+    },
+    encerrar() {
+      if (fila) mk.stop();
+      fila = false;
+      emitir({ tocando: false, carregando: false, faixa: 0, tempo: 0, erro: null });
     },
     destruir() {
       ouvir.forEach(([n, f]) => mk.removeEventListener(n, f));

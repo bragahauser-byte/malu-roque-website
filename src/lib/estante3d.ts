@@ -100,31 +100,51 @@ const VEL = 0.11; // caixas por segundo (a deriva lenta da referência: ~1 caixa
 const ORIENT_Y = -24 * graus; // a diagonal fixa: a lateral direita vem para perto, a esquerda vai para longe
 const ORIENT_X = 3 * graus; // e o topo um pouco para trás (vista de quem olha a estante de pé)
 // destaque
-const T_VOO = 0.95, T_VOLTA = 0.85, T_TAMPA = 0.92, T_FECHA = 0.7; // segundos
+const T_VOO = 0.95, T_VOLTA = 0.85; // segundos
 const GIRO_CD = 0.45 * Math.PI * 2; // rad/s do CD tocando
 const TAMPA_ABERTA = 176 * graus; // aberta como um livro, quase plana (a dobradiça real não passa de ~178°)
 /**
- * A DOBRADIÇA (0 = fechada, 1 = aberta)
- * Abrir: nos primeiros 14% do tempo a tampa mal se mexe (a trava segura, 3%
- * do percurso); solta, abre com velocidade e desacelera até assentar, com um
- * excesso de ~1,5% que volta (sem quicar).
- * Fechar: acelera um pouco, desacelera ao encostar e tem um contato mínimo
- * no fim (0,6% de volta, como o plástico encontrando o plástico).
+ * A DOBRADIÇA (rodada 14) — a física da caixa do Silent Hill 2 no Playground
+ * de Victor Belinatti, estudada clicando na caixa e lida no código dele
+ * (Playground-*.js): o percurso é um tempo t de 0 a 1 em 1,5 s, nos dois
+ * sentidos, e o ângulo sai de uma curva para cada sentido.
+ * ABRIR: até t = 0,32 a tampa luta com a trava (sobe só até 4,5%, com um
+ * tremor mínimo); a trava solta e a tampa salta até 32% em 0,08 de tempo
+ * (aceleração quadrática); daí desacelera em cúbica até assentar. No
+ * instante em que a trava solta, a caixa inteira dá um pequeno estalo (um
+ * giro de ±2° em z, a 70 rad/s, que some em ~0,3 s).
+ * FECHAR: ease-in-out cúbico, com o último pedaço amaciado (smoothstep até
+ * 0,07): a tampa encosta sem bater.
+ * Inverter no meio: o tempo é remapeado para o ângulo atual na outra curva
+ * (busca binária), sem salto.
  */
-const T_TRAVA = 0.14;
-function curvaAbrir(t: number) {
-  if (t <= 0) return 0;
-  if (t >= 1) return 1;
-  if (t < T_TRAVA) return 0.03 * (t / T_TRAVA) ** 2;
-  const u = (t - T_TRAVA) / (1 - T_TRAVA), c1 = 0.55, c3 = c1 + 1;
-  return 0.03 + 0.97 * (1 + c3 * (u - 1) ** 3 + c1 * (u - 1) ** 2);
-}
-function curvaFechar(t: number) {
-  if (t <= 0) return 0;
-  if (t >= 1) return 1;
-  const e = t < 0.5 ? 4 * t ** 3 : 1 - (-2 * t + 2) ** 3 / 2;
-  const contato = t > 0.86 ? 0.006 * Math.sin(Math.PI * ((t - 0.86) / 0.14)) : 0;
-  return e - contato; // devolvido como progresso 0→1 (o contato recua a tampa um tico)
+const T_DOBRA = 1.5;
+const TRAVA = 0.32;
+const curvaAbrir = (t: number) => {
+  if (t < TRAVA) {
+    const x = t / TRAVA;
+    return 0.045 * x * x * (3 - 2 * x) + 0.004 * x * Math.sin(x * 42);
+  }
+  if (t < TRAVA + 0.08) {
+    const x = (t - TRAVA) / 0.08;
+    return 0.045 + 0.275 * x * x;
+  }
+  return 0.32 + 0.68 * (1 - (1 - (t - TRAVA - 0.08) / (1 - TRAVA - 0.08)) ** 3);
+};
+const degrau = (x: number, a: number, b: number) => {
+  const k = Math.min(1, Math.max(0, (x - a) / (b - a)));
+  return k * k * (3 - 2 * k);
+};
+const curvaFechar = (t: number) => (t < 0.5 ? 4 * t ** 3 : 1 - (-2 * t + 2) ** 3 / 2) * degrau(t, 0, 0.07);
+/** o tempo, na curva dada, em que o ângulo vale v (a curva é crescente) */
+function tempoDe(curvaF: (t: number) => number, v: number) {
+  let a = 0, b = 1;
+  for (let k = 0; k < 24; k++) {
+    const m = (a + b) / 2;
+    if (curvaF(m) < v) a = m;
+    else b = m;
+  }
+  return (a + b) / 2;
 }
 // o modelo da caixa (estudado nos jewel cases "Audio CD + Case" e "PSONE Resident Evil 3" do Sketchfab, sem usar os arquivos):
 const FAIXA_DOBRA = 15.5; // a faixa à esquerda, junto da dobradiça, onde o plástico canelado aparece pela tampa
@@ -512,8 +532,9 @@ export function criarEstante(el: HTMLElement, discos: DiscoCena[], op: Opcoes): 
   let foco = 0, focoAlvo = 0;
   // a tampa: um percurso de "de" até "para" (0 fechada, 1 aberta), com a curva da direção
   let tampa = 0; // ângulo atual, em fração de TAMPA_ABERTA
-  let tampaMov: { de: number; para: number; t: number; dur: number } | null = null;
+  let tampaT = 0; // o tempo da dobradiça (0 fechada … 1 aberta), na curva do sentido atual
   let tampaAlvo = 0;
+  let estalo = 0, relogio = 0; // o tremor de quando a trava solta
   let tocando = false;
   let giroCd = 0, velCd = 0;
   let passando: number | null = null;
@@ -603,6 +624,7 @@ export function criarEstante(el: HTMLElement, discos: DiscoCena[], op: Opcoes): 
   }
 
   const pFila = new THREE.Vector3();
+  const qEstalo = new THREE.Quaternion(), eixoVisao = new THREE.Vector3(0, 0, 1);
   const caiu = new Float32Array(n);
 
   function aplicar() {
@@ -623,6 +645,8 @@ export function criarEstante(el: HTMLElement, discos: DiscoCena[], op: Opcoes): 
         it.raiz.position.copy(pFila).lerp(pf!.p, fo);
         it.raiz.position.y += arco * 0.22 * A;
         it.orient.quaternion.copy(qOrient).slerp(pf!.q, fo);
+        // o estalo da trava: um tremor mínimo da caixa inteira em torno do eixo de visão
+        if (estalo) it.orient.quaternion.multiply(qEstalo.setFromAxisAngle(eixoVisao, estalo * 0.035 * Math.sin(relogio * 70)));
       } else {
         it.raiz.position.copy(pFila);
         it.orient.quaternion.copy(qOrient); // OBJETO: a diagonal fixa, sempre a mesma
@@ -697,17 +721,18 @@ export function criarEstante(el: HTMLElement, discos: DiscoCena[], op: Opcoes): 
       if (foco === 0 && focoAlvo === 0) focoI = -1;
       continuar = true;
     }
-    if (tampaMov) {
-      const m = tampaMov;
-      m.t = op.reduzido ? 1 : Math.min(1, m.t + dt / m.dur);
-      const k = m.para > m.de ? curvaAbrir(m.t) : curvaFechar(m.t);
-      tampa = mistura(m.de, m.para, k);
-      if (m.t >= 1) {
-        tampa = m.para;
-        tampaMov = null;
-      }
+    relogio += dt;
+    if (tampaT !== tampaAlvo) {
+      const antesT = tampaT;
+      tampaT = op.reduzido ? tampaAlvo : limita(tampaT + (tampaAlvo ? 1 : -1) * (dt / T_DOBRA), 0, 1);
+      if (tampaAlvo && antesT < TRAVA && tampaT >= TRAVA) estalo = 1; // a trava soltou
+      tampa = tampaAlvo ? curvaAbrir(tampaT) : curvaFechar(tampaT);
       continuar = true;
     }
+    if (estalo > 0.001) {
+      estalo *= Math.exp(-9 * dt);
+      continuar = true;
+    } else estalo = 0;
     const alvoCd = tocando && tampa > 0.85 && !op.reduzido ? GIRO_CD : 0;
     if (velCd !== alvoCd || velCd > 0) {
       velCd += (alvoCd - velCd) * (1 - Math.exp(-dt / (alvoCd ? 0.5 : 0.7)));
@@ -736,11 +761,10 @@ export function criarEstante(el: HTMLElement, discos: DiscoCena[], op: Opcoes): 
 
   // ── comandos ──
   function moverTampa(para: number) {
-    if (tampaAlvo === para && (tampaMov || tampa === para)) return;
+    if (tampaAlvo === para) return;
+    // inverter no meio do caminho: o tempo vai para o ponto da outra curva com o mesmo ângulo
+    if (tampaT > 0 && tampaT < 1) tampaT = tempoDe(para ? curvaAbrir : curvaFechar, tampa);
     tampaAlvo = para;
-    // a volta parte de onde a tampa está (abrir e fechar são a mesma interação)
-    const falta = Math.abs(para - tampa);
-    tampaMov = { de: tampa, para, t: 0, dur: (para ? T_TAMPA : T_FECHA) * Math.max(0.45, falta) };
     pedir();
   }
   function abrir(i: number) {
@@ -748,7 +772,8 @@ export function criarEstante(el: HTMLElement, discos: DiscoCena[], op: Opcoes): 
       // trocou de disco direto (lista acessível): o anterior volta sem voo
       foco = 0;
       tampa = tampaAlvo = 0;
-      tampaMov = null;
+      tampaT = 0;
+      estalo = 0;
     }
     focoI = i;
     focoAlvo = 1;
@@ -812,7 +837,8 @@ export function criarEstante(el: HTMLElement, discos: DiscoCena[], op: Opcoes): 
           passando = novo;
           pedir();
         }
-        tela3d.style.cursor = i === null ? "" : "pointer";
+        // a mãozinha amarela do site (--cursor-mao, base.css) só sobre a superfície da caixa
+        tela3d.style.cursor = i === null ? "" : "var(--cursor-mao)";
         const r = el.getBoundingClientRect();
         op.aoPassar?.(novo, ev.clientX - r.left, ev.clientY - r.top);
       }

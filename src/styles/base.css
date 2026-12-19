@@ -300,3 +300,28 @@ html:not([data-mundo="simbolico"]) .so-simbolico { display: none !important; }
 @media (min-width: 1024px) {
   .grade > .anotacao { grid-column: 1 / span 6; }
 }
+
+/* ── Barras de rolagem (rodada 14) ───────────────────────────
+   Uma só linguagem para todas as áreas que rolam (a página, a lista de
+   faixas dos CDs, o índice de destinos no celular): trilho quase da cor do
+   fundo, indicador na cor do texto a 40% (creme sobre o verde no lado
+   simbólico, escuro sobre o creme no visível), fino e de cantos redondos.
+   São as barras NATIVAS, só pintadas: arrastar, roda do mouse, teclado e
+   toque continuam iguais, e o progresso fica visível. */
+:root {
+  --rolagem-trilho: color-mix(in srgb, var(--texto) 6%, var(--fundo));
+  --rolagem-polegar: color-mix(in srgb, var(--texto) 40%, var(--fundo));
+  --rolagem-polegar-ativo: color-mix(in srgb, var(--texto) 64%, var(--fundo));
+  scrollbar-color: var(--rolagem-polegar) var(--rolagem-trilho);
+}
+.disco-aberto__faixas, .vitrine__indice { scrollbar-width: thin; scrollbar-color: var(--rolagem-polegar) transparent; }
+/* Safari (ainda sem scrollbar-color): o mesmo desenho pelas pseudo-classes antigas */
+@supports not (scrollbar-color: red red) {
+  ::-webkit-scrollbar { width: 10px; height: 10px; }
+  ::-webkit-scrollbar-track { background: var(--rolagem-trilho); }
+  ::-webkit-scrollbar-thumb { background: var(--rolagem-polegar); border: 2px solid var(--rolagem-trilho); border-radius: 999px; }
+  ::-webkit-scrollbar-thumb:hover, ::-webkit-scrollbar-thumb:active { background: var(--rolagem-polegar-ativo); }
+  :is(.disco-aberto__faixas, .vitrine__indice)::-webkit-scrollbar { width: 6px; height: 6px; }
+  :is(.disco-aberto__faixas, .vitrine__indice)::-webkit-scrollbar-track { background: transparent; }
+  :is(.disco-aberto__faixas, .vitrine__indice)::-webkit-scrollbar-thumb { border: 0; }
+}

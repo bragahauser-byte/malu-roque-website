@@ -61,7 +61,6 @@ export function ColecaoCDs({ discos, rotulo }: { discos: Disco[]; rotulo: string
   const [aberto, setAberto] = useState<number | null>(null);
   const [caixaAberta, setCaixaAberta] = useState(false);
   const [player, setPlayer] = useState<Estado>(parado);
-  const [aleatorio, setAleatorio] = useState(false);
   const [conectado, setConectado] = useState(false);
   const [conectando, setConectando] = useState(false);
   const [estado, setEstado] = useState<"carregando" | "pronto" | "sem-3d">("carregando");
@@ -71,9 +70,7 @@ export function ColecaoCDs({ discos, rotulo }: { discos: Disco[]; rotulo: string
   const estante = useRef<Estante | null>(null);
   const etiqueta = useRef<HTMLDivElement>(null);
   const motor = useRef<Motor | null>(null);
-  const tocarBtn = useRef<HTMLButtonElement>(null);
-  const aleatorioRef = useRef(false);
-  aleatorioRef.current = aleatorio;
+  const primeiraFaixa = useRef<HTMLButtonElement>(null);
 
   const d = aberto !== null ? discos[aberto] : null;
   const ed = d ? edicoes[d.capa] : null;
@@ -97,7 +94,7 @@ export function ColecaoCDs({ discos, rotulo }: { discos: Disco[]; rotulo: string
           setConectado(false);
           return;
         }
-      } else m = motorPrevias(ed.faixas, (e) => vivo && setPlayer(e), () => aleatorioRef.current);
+      } else m = motorPrevias(ed.faixas, (e) => vivo && setPlayer(e));
       motor.current = m;
     })();
     return () => {
@@ -126,8 +123,8 @@ export function ColecaoCDs({ discos, rotulo }: { discos: Disco[]; rotulo: string
   const mudarCaixa = useCallback((abrir: boolean) => {
     setCaixaAberta(abrir);
     estante.current?.caixa(abrir);
-    // fechada, o disco não toca (está guardado na caixa)
-    if (!abrir) motor.current?.parar();
+    // fechar a caixa encerra a escuta: o áudio para na hora e a faixa volta ao estado inicial
+    if (!abrir) motor.current?.encerrar();
   }, []);
 
   // ── áudio ──
@@ -135,14 +132,7 @@ export function ColecaoCDs({ discos, rotulo }: { discos: Disco[]; rotulo: string
     if (!caixaAberta) mudarCaixa(true);
     void motor.current?.tocar(k);
   };
-  const alternar = () => {
-    if (!player.tocando && !caixaAberta) mudarCaixa(true);
-    void motor.current?.alternar();
-  };
-  const sortear = () => {
-    setAleatorio((v) => !v);
-    if (!aleatorio && faixas.length) tocarFaixa(Math.floor(Math.random() * faixas.length));
-  };
+
   const conectar = async () => {
     setConectando(true);
     try {
@@ -160,14 +150,13 @@ export function ColecaoCDs({ discos, rotulo }: { discos: Disco[]; rotulo: string
 
   // ── abrir / voltar ──
   const abrir = (i: number) => {
-    motor.current?.parar();
-    setAleatorio(false);
+    motor.current?.encerrar();
     setCaixaAberta(false);
     setAberto(i);
     estante.current?.abrir(i);
   };
   const voltar = () => {
-    motor.current?.parar();
+    motor.current?.encerrar();
     setAberto(null);
     setCaixaAberta(false);
     estante.current?.fechar();
@@ -179,8 +168,8 @@ export function ColecaoCDs({ discos, rotulo }: { discos: Disco[]; rotulo: string
   acoes.current = { abrir, voltar, mudarCaixa, caixaAberta };
 
   useEffect(() => {
-    // aberto, o foco vai para "Tocar" (Enter toca; Esc volta)
-    if (aberto !== null) tocarBtn.current?.focus({ preventScroll: true });
+    // aberto, o foco vai para a primeira faixa (Enter toca; Esc volta)
+    if (aberto !== null) primeiraFaixa.current?.focus({ preventScroll: true });
     // a ficha entrou ou saiu do layout: a cena mede o palco de novo
     estante.current?.medir();
   }, [aberto]);
@@ -290,7 +279,6 @@ export function ColecaoCDs({ discos, rotulo }: { discos: Disco[]; rotulo: string
   const total = Math.round(faixas.reduce((s, f) => s + f.duracao, 0) / 60);
   const genero = ed ? (generos[ed.apple.genero]?.[lingua === "pt" ? 0 : 1] ?? ed.apple.genero) : "";
   const faixaAtual = faixas[player.faixa];
-  const duracao = player.duracao || (player.modo === "previa" ? 30 : faixaAtual?.duracao ?? 0);
   const ativo = player.tocando || player.tempo > 0;
   const erros: Record<NonNullable<Estado["erro"]>, string> = {
     assinatura: t(
@@ -363,75 +351,6 @@ export function ColecaoCDs({ discos, rotulo }: { discos: Disco[]; rotulo: string
               {d.nota && <p className="ui suave disco-aberto__nota">{d.nota}</p>}
             </div>
 
-            <div className="player disco-aberto__player" aria-label={t("Player", "Player")} role="group">
-              <div className="player__botoes">
-                <button type="button" className="player__icone" onClick={() => void motor.current?.anterior()} aria-label={t("Faixa anterior", "Previous track")} disabled={!ativo}>
-                  <Icone nome="anterior" />
-                </button>
-                <button type="button" ref={tocarBtn} className="player__icone player__tocar" onClick={alternar} aria-label={player.tocando ? t("Pausar", "Pause") : t("Tocar", "Play")} data-carregando={player.carregando || undefined}>
-                  <Icone nome={player.tocando ? "pausar" : "tocar"} />
-                </button>
-                <button type="button" className="player__icone" onClick={() => void motor.current?.proxima()} aria-label={t("Próxima faixa", "Next track")} disabled={!ativo}>
-                  <Icone nome="proxima" />
-                </button>
-                <button type="button" className="player__icone" onClick={sortear} aria-pressed={aleatorio} aria-label={t("Aleatório", "Shuffle")}>
-                  <Icone nome="aleatorio" />
-                </button>
-                <button type="button" className="estante__botao player__caixa" onClick={() => mudarCaixa(!caixaAberta)} aria-pressed={caixaAberta}>
-                  {caixaAberta ? t("Fechar a caixa", "Close the case") : t("Abrir a caixa", "Open the case")}
-                </button>
-              </div>
-
-              <p className="player__agora ui" aria-live="polite">
-                <span className="player__faixa">{ativo && faixaAtual ? faixaAtual.titulo : t("Nada tocando", "Nothing playing")}</span>
-                <span className="suave">{ativo ? (player.tocando ? t("Tocando", "Playing") : player.carregando ? t("Carregando", "Loading") : t("Pausado", "Paused")) : ""}</span>
-              </p>
-              <div className="player__linha">
-                <span className="player__tempo">{tempo(player.tempo)}</span>
-                <input
-                  type="range"
-                  className="player__progresso"
-                  min={0}
-                  max={Math.max(1, duracao)}
-                  step={0.1}
-                  value={Math.min(player.tempo, duracao || 0)}
-                  onChange={(e) => motor.current?.buscar(Number(e.target.value))}
-                  disabled={!ativo}
-                  aria-label={t("Posição na faixa", "Position in track")}
-                  aria-valuetext={`${tempo(player.tempo)} ${t("de", "of")} ${tempo(duracao)}`}
-                  style={{ "--p": `${duracao ? (100 * player.tempo) / duracao : 0}%` } as React.CSSProperties}
-                />
-                <span className="player__tempo">{tempo(duracao)}</span>
-                <label className="player__volume">
-                  <Icone nome="volume" />
-                  <span className="sr-only">{t("Volume", "Volume")}</span>
-                  <input type="range" min={0} max={1} step={0.01} defaultValue={1} onChange={(e) => motor.current?.volume(Number(e.target.value))} />
-                </label>
-              </div>
-
-              <p className="player__fonte ui suave">
-                {player.modo === "apple" ? (
-                  <span>{t("Apple Music · faixas completas", "Apple Music · full tracks")}</span>
-                ) : (
-                  <span>{t("Prévias de 30 s · Apple Music", "30-second previews · Apple Music")}</span>
-                )}
-                {appleMusicConfigurado && !conectado ? (
-                  <button type="button" className="link-linha" onClick={conectar} disabled={conectando}>
-                    {conectando ? t("Conectando…", "Connecting…") : t("Ouvir completo: conectar o Apple Music", "Listen in full: connect Apple Music")}
-                  </button>
-                ) : (
-                  <a href={ed.apple.url} target="_blank" rel="noopener noreferrer" className="link-linha">
-                    {t("Álbum completo no Apple Music", "Full album on Apple Music")} <Icone nome="seta-diagonal" />
-                  </a>
-                )}
-              </p>
-              {player.erro && (
-                <p className="player__erro ui" role="status">
-                  {erros[player.erro]}
-                </p>
-              )}
-            </div>
-
             <div className="disco-aberto__lista" key={`l-${d.capa}`}>
               <ol className="disco-aberto__faixas">
                 {faixas.map((f, k) => {
@@ -440,9 +359,11 @@ export function ColecaoCDs({ discos, rotulo }: { discos: Disco[]; rotulo: string
                     <li key={k}>
                       <button
                         type="button"
+                        ref={k === 0 ? primeiraFaixa : undefined}
                         className={atual ? "atual" : ""}
                         aria-current={atual && player.tocando ? "true" : undefined}
                         onClick={() => (atual && player.tocando ? motor.current?.parar() : tocarFaixa(k))}
+                        aria-label={atual && player.tocando ? t(`Pausar ${f.titulo}`, `Pause ${f.titulo}`) : t(`Tocar ${f.titulo}`, `Play ${f.titulo}`)}
                         disabled={player.modo === "previa" && !f.previa}
                       >
                         <span className="disco-aberto__n">{atual && player.tocando ? <Icone nome="volume" /> : String(k + 1).padStart(2, "0")}</span>
@@ -466,6 +387,27 @@ export function ColecaoCDs({ discos, rotulo }: { discos: Disco[]; rotulo: string
                 <a href={ed.edicao.pagina} target="_blank" rel="noopener noreferrer">
                   MusicBrainz
                 </a>
+              </p>
+              {/* por último, discretas: de onde vem o áudio e o álbum completo no serviço oficial */}
+              <p className="ui suave disco-aberto__fonte">
+                <span>{player.modo === "apple" ? t("Apple Music · faixas completas", "Apple Music · full tracks") : t("Prévias de 30 s · Apple Music", "30-second previews · Apple Music")}</span>
+                {appleMusicConfigurado && !conectado ? (
+                  <button type="button" className="link-linha" onClick={conectar} disabled={conectando}>
+                    {conectando ? t("Conectando…", "Connecting…") : t("Ouvir completo: conectar o Apple Music", "Listen in full: connect Apple Music")}
+                  </button>
+                ) : (
+                  <a href={ed.apple.url} target="_blank" rel="noopener noreferrer">
+                    {t("Álbum completo no Apple Music", "Full album on Apple Music")} <Icone nome="seta-diagonal" />
+                  </a>
+                )}
+              </p>
+              {player.erro && (
+                <p className="ui disco-aberto__erro" role="status">
+                  {erros[player.erro]}
+                </p>
+              )}
+              <p className="sr-only" aria-live="polite">
+                {player.tocando && faixaAtual ? t(`Tocando: ${faixaAtual.titulo}`, `Playing: ${faixaAtual.titulo}`) : ""}
               </p>
             </div>
           </>
