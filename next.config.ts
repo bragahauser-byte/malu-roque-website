@@ -8,7 +8,7 @@ const nextConfig: NextConfig = {
   trailingSlash: true,
   basePath: base || undefined,
   images: { unoptimized: true },
-  env: { NEXT_PUBLIC_BASE_PATH: base },
+  env: { NEXT_PUBLIC_BASE_PATH: base, NEXT_PUBLIC_PROVA: process.env.NEXT_PUBLIC_PROVA ?? "" },
 };
 
 export default nextConfig;
