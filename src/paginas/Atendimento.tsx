@@ -9,6 +9,7 @@ import { Arco } from "@/components/Arco";
 import { creditoObra } from "@/content/arte";
 import { perfilEm } from "@/content/perfil";
 import { dados } from "@/content/site";
+import { vozesEm } from "@/content/vozes";
 import { rota, tradutor, type Lingua } from "@/lib/lingua";
 
 export const metadadosAtendimento = (l: Lingua): Metadata =>
@@ -93,7 +94,7 @@ export function Atendimento({ l }: { l: Lingua }) {
         <p className="abertura__kicker rotulo">
           <Lado v={t("Atendimento · Psicoterapia online", "Therapy · Online psychotherapy")} s={t("Atendimento · A clínica vista do outro lado", "Therapy · The clinic seen from the other side")} />
         </p>
-        <Palavras como="h1" className="abertura__titulo abertura__titulo--largo" texto={t("Psicoterapia,|*um lugar para escutar.*", "Psychotherapy,|*a place to listen.*")} />
+        <Palavras como="h1" className="abertura__titulo abertura__titulo--largo" texto={t("Psicoterapia,|*um lugar para escutar.*", "Psychotherapy,|*a place to listen.*")} simbolico={t("Toda história|*pede quem a escute.*", "Every story|*asks for a listener.*")} />
         <div className="abertura__lead">
           <p className="lead revelar">
             <Lado
@@ -178,7 +179,9 @@ export function Atendimento({ l }: { l: Lingua }) {
                 <li key={n.titulo} className="revelar">
                   <span className="rotulo">{String(i + 1).padStart(2, "0")}</span>
                   <h3 className="chapeu">{n.titulo}</h3>
-                  <p>{n.texto}</p>
+                  <p>
+                    <Lado v={n.texto} s={vozesEm(l).notas[i]} />
+                  </p>
                 </li>
               ))}
             </ol>
@@ -207,7 +210,9 @@ export function Atendimento({ l }: { l: Lingua }) {
             <li key={p.n} className="passos__item revelar" style={{ "--atraso": `${i * 0.06}s` } as React.CSSProperties}>
               <span className="passos__n">{p.n}</span>
               <h3 className="chapeu">{p.titulo}</h3>
-              <p>{p.texto}</p>
+              <p>
+                <Lado v={p.texto} s={vozesEm(l).passos[i]} />
+              </p>
             </li>
           ))}
         </ol>

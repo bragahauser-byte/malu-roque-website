@@ -86,16 +86,28 @@ export function Sobre({ l }: { l: Lingua }) {
           </figure>
           <div className="dupla__texto texto-corrido">
             <p className="revelar">
-              {t(
+              <Lado
+                v={t(
                 "A Psicologia Analítica, fundada por Carl Gustav Jung, é a base teórica do meu trabalho. Me interessa o modo como ela olha para os processos inconscientes, para os sonhos, os símbolos e os arquétipos, e para aquilo que Jung chamou de processo de individuação: o caminho, sempre singular, de tornar-se quem se é.",
                 "Analytical Psychology, founded by Carl Gustav Jung, is the theoretical basis of my work. I am interested in the way it looks at unconscious processes, at dreams, symbols and archetypes, and at what Jung called the individuation process: the always singular path of becoming who one is.",
               )}
+                s={t(
+                "Há imagens que chegam antes das palavras: um sonho que volta, uma personagem que não se esquece, uma música que parece saber de nós. A Psicologia Analítica, fundada por Carl Gustav Jung, leva essas imagens a sério, e é com ela que trabalho: com os sonhos, os símbolos, os arquétipos e o caminho, sempre singular, de tornar-se quem se é.",
+                "Some images arrive before words: a dream that returns, a character you never forget, a song that seems to know us. Analytical Psychology, founded by Carl Gustav Jung, takes these images seriously, and it is what I work with: dreams, symbols, archetypes and the always singular path of becoming who one is.",
+              )}
+              />
             </p>
             <p className="revelar">
-              {t(
+              <Lado
+                v={t(
                 "Mas a abordagem não é um figurino. Ela convive com o que gosto de ler, ouvir e assistir. Mitologia, contos de fadas, literatura, música e cinema entram na conversa como formas de compreender o que às vezes não cabe em palavras diretas.",
                 "But the approach is not a costume. It lives alongside what I like to read, listen to and watch. Mythology, fairy tales, literature, music and film come into the conversation as ways of understanding what sometimes does not fit into direct words.",
               )}
+                s={t(
+                "Por isso a estante e a clínica conversam. Mitos, contos de fadas, livros, discos e filmes não explicam ninguém, mas às vezes emprestam a imagem que faltava para dizer o que não cabia em palavras diretas.",
+                "That is why the bookshelf and the clinic talk to each other. Myths, fairy tales, books, records and films do not explain anyone, but sometimes they lend the missing image for what would not fit into direct words.",
+              )}
+              />
             </p>
           </div>
         </div>
@@ -140,10 +152,12 @@ export function Sobre({ l }: { l: Lingua }) {
             <span className="secao-cabeca__num rotulo">03</span>
             <span className="secao-cabeca__nome chapeu">{t("Ficha completa", "Full record")}</span>
           </p>
-          <h2 id="h-ficha" className="secao-cabeca__titulo titulo">
-            {t("Formação, experiências, ", "Education, experience, ")}
-            <em>{t("cursos e eventos", "courses and events")}</em>
-          </h2>
+          <Palavras
+            id="h-ficha"
+            className="secao-cabeca__titulo"
+            texto={t("Formação, experiências, *cursos e eventos*", "Education, experience, *courses and events*")}
+            simbolico={t("O mapa inteiro, *com datas e lugares*", "The whole map, *with dates and places*")}
+          />
         </div>
         <div className="grade">
           <details className="ficha">

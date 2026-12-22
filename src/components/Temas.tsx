@@ -3,6 +3,8 @@
 import { useState } from "react";
 import { perfilEm } from "@/content/perfil";
 import { useLingua } from "@/lib/useLingua";
+import { vozesEm } from "@/content/vozes";
+import { Lado } from "./Lado";
 import { Obra } from "./Obra";
 import { obra as obraEm } from "@/content/arte";
 import { Arco } from "./Arco";
@@ -35,7 +37,9 @@ export function Temas() {
               <span className="temas__titulo">{t.titulo}</span>
             </button>
             <div className="temas__texto" hidden={i !== ativo}>
-              <p>{t.texto}</p>
+              <p>
+                <Lado v={t.texto} s={vozesEm(l).temas[i]} />
+              </p>
             </div>
           </li>
         ))}

@@ -6,6 +6,7 @@ import { Foto } from "@/components/Foto";
 import { Arco } from "@/components/Arco";
 import { creditoObra } from "@/content/arte";
 import { perfilEm } from "@/content/perfil";
+import { vozesEm } from "@/content/vozes";
 import { tradutor, type Lingua } from "@/lib/lingua";
 import { Icone } from "@/components/Icone";
 
@@ -36,7 +37,7 @@ export function Pesquisas({ l }: { l: Lingua }) {
         <p className="abertura__kicker rotulo">
           <Lado v={t("Pesquisa · Produção acadêmica", "Research · Academic work")} s={t("Pesquisa · Mitos, símbolos e clínica", "Research · Myths, symbols and the clinic")} />
         </p>
-        <Palavras como="h1" className="abertura__titulo abertura__titulo--largo" texto={t("Onde o mito|*encontra a clínica*", "Where myth|*meets the clinic*")} />
+        <Palavras como="h1" className="abertura__titulo abertura__titulo--largo" texto={t("Onde o mito|*encontra a clínica*", "Where myth|*meets the clinic*")} simbolico={t("Deusas, um vulcão|*e um guerreiro*", "Goddesses, a volcano|*and a warrior*")} />
         <div className="abertura__lead">
           <p className="lead revelar">
             <Lado
@@ -92,7 +93,9 @@ export function Pesquisas({ l }: { l: Lingua }) {
                   <dd>{p.detalhe}</dd>
                 </div>
               </dl>
-              <p className="revelar">{p.descricao}</p>
+              <p className="revelar">
+                <Lado v={p.descricao} s={vozesEm(l).pesquisas[i]} />
+              </p>
               <ul className="etiquetas-linha revelar" aria-label={t("Palavras-chave", "Keywords")}>
                 {p.palavras.map((w) => (
                   <li key={w}>{w}</li>
@@ -116,10 +119,12 @@ export function Pesquisas({ l }: { l: Lingua }) {
             <span className="secao-cabeca__num rotulo">03</span>
             <span className="secao-cabeca__nome chapeu">{t("Participação acadêmica", "Academic participation")}</span>
           </p>
-          <h2 id="h-eventos" className="secao-cabeca__titulo titulo">
-            {t("Encontros, ", "Meetings, ")}
-            <em>{t("jornadas e congressos", "seminars and conferences")}</em>
-          </h2>
+          <Palavras
+            id="h-eventos"
+            className="secao-cabeca__titulo"
+            texto={t("Encontros, *jornadas e congressos*", "Meetings, *seminars and conferences*")}
+            simbolico={t("Onde a conversa *continua*", "Where the conversation *goes on*")}
+          />
         </div>
         <ul className="linhas">
           {[...eventos, moitara].map((e) => (

@@ -5,6 +5,8 @@ import { nomeCategoria } from "@/content/caderno";
 import { rota } from "@/lib/lingua";
 import { useLingua } from "@/lib/useLingua";
 import type { Texto } from "@/content/caderno";
+import { vozesEm } from "@/content/vozes";
+import { Lado } from "./Lado";
 import { fonteImagem } from "@/lib/imagens";
 
 /**
@@ -20,6 +22,7 @@ export function CartaoTexto({ texto, className = "", indice = 0, tamanhos = "(ma
   const t = texto;
   const { l, t: tr } = useLingua();
   const f = fonteImagem(t.imagem);
+  const simbolica = vozesEm(l).especiais[t.slug];
   return (
     <article className={`cartao revelar ${className}`} style={{ "--c": t.cor, "--atraso": `${(indice % 3) * 0.08}s` } as React.CSSProperties}>
       <Link href={rota(l, `/caderno/${t.slug}/`)} className="cartao__link">
@@ -37,7 +40,7 @@ export function CartaoTexto({ texto, className = "", indice = 0, tamanhos = "(ma
             {t.especial && <span className="cartao__selo cartao__selo--especial">{tr("especial", "special")}</span>}
           </p>
           <h3 className="cartao__titulo">{t.titulo}</h3>
-          <p className="cartao__chamada">{t.chamada}</p>
+          <p className="cartao__chamada">{simbolica ? <Lado v={t.chamada} s={simbolica} /> : t.chamada}</p>
         </div>
       </Link>
     </article>

@@ -34,7 +34,7 @@ export function Contato({ l }: { l: Lingua }) {
           <Lado v={t("Contato · Como agendar", "Contact · How to book")} s={t("Contato · Correspondência", "Contact · Correspondence")} />
         </p>
         <div className="contato__coluna">
-          <Palavras como="h1" className="contato__titulo" texto={t("Escreva,|*sem cerimônia.*", "Write,|*no need for ceremony.*")} />
+          <Palavras como="h1" className="contato__titulo" texto={t("Escreva,|*sem cerimônia.*", "Write,|*no need for ceremony.*")} simbolico={t("Uma carta|*vai longe.*", "A letter|*goes a long way.*")} />
           <p className="lead revelar">
             <Lado
               v={t(

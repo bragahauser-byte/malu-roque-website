@@ -8,6 +8,7 @@ import { useLingua } from "@/lib/useLingua";
 import { fonteImagem } from "@/lib/imagens";
 import { CartaoTexto } from "./CartaoTexto";
 import { Arco } from "./Arco";
+import { Palavras } from "./Palavras";
 
 /**
  * Índice do Caderno (estudo de camilarosa.net/work): filtros corridos,
@@ -39,9 +40,11 @@ export function CadernoIndice() {
           <span className="secao-cabeca__num rotulo">{String(especiais.length).padStart(2, "0")}</span>
           <span className="secao-cabeca__nome chapeu" id="h-especiais">{tr("Especiais", "Specials")}</span>
         </p>
-        <h2 className="secao-cabeca__titulo titulo">
-          {tr("Viagens, intercâmbios ", "Travel, exchanges ")}<em>{tr("e discos", "and records")}</em>
-        </h2>
+        <Palavras
+          className="secao-cabeca__titulo"
+          texto={tr("Viagens, intercâmbios *e discos*", "Travel, exchanges *and records*")}
+          simbolico={tr("Janelas, malas *e discos*", "Windows, suitcases *and records*")}
+        />
       </div>
       <div className="mesa grade">
         {especiais.map((t, i) => (

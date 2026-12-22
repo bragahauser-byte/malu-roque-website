@@ -146,10 +146,7 @@ export function Discos({ l }: { l: Lingua }) {
               {t("Discos", "Records")}
             </span>
           </p>
-          <h2 className="secao-cabeca__titulo titulo">
-            {t("Uma só ", "A single ")}
-            <em>{t("coleção", "collection")}</em>
-          </h2>
+          <Palavras className="secao-cabeca__titulo" texto={t("Uma só *coleção*", "A single *collection*")} simbolico={t("Cada caixa, *uma época*", "Each case, *a season of life*")} />
         </div>
         <div className="grade">
           <div className="inteira">
@@ -212,7 +209,7 @@ export function Intercambios({ l }: { l: Lingua }) {
     <>
       <section className="abertura grade">
         <Kicker l={l} tema={t("Viagens", "Travel")} />
-        <Palavras como="h1" className="abertura__titulo abertura__titulo--largo" texto={t("Dois intercâmbios,|*dois países*", "Two exchanges,|*two countries*")} />
+        <Palavras como="h1" className="abertura__titulo abertura__titulo--largo" texto={t("Dois intercâmbios,|*dois países*", "Two exchanges,|*two countries*")} simbolico={t("Duas casas,|*longe de casa*", "Two homes,|*far from home*")} />
         <div className="abertura__lead">
           <p className="lead revelar">
             <Lado

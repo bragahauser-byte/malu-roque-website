@@ -186,23 +186,31 @@ body:has(.contato) .rodape__topo { display: none; }
 .postal__face { position: absolute; inset: 0; display: block; overflow: hidden; backface-visibility: hidden; -webkit-backface-visibility: hidden; transition: transform 0.9s var(--ease); }
 .postal__frente img { width: 100%; height: 100%; object-fit: cover; }
 .postal__saudacao { position: absolute; left: 1rem; bottom: 1rem; padding: 0.1em 0.4em 0.15em; background: var(--creme); font-size: var(--fs-32); font-style: italic; line-height: var(--lh-h2); letter-spacing: var(--tr-serif-titulo); border-radius: 3px; }
-.postal__verso { transform: rotateY(180deg); background: var(--creme-2); display: grid; grid-template-columns: 1fr 1px 1fr; gap: var(--space-6); padding: var(--space-6); }
+.postal__verso { transform: rotateY(180deg); background: var(--creme-2); display: grid; grid-template-columns: 1fr 1px 1fr; gap: var(--space-6); padding: var(--space-6); cursor: var(--cursor-mao); }
 .postal__verso::before { content: ""; grid-column: 2; grid-row: 1; background: rgb(12 13 8 / 0.2); }
-.postal__mensagem { grid-column: 1; grid-row: 1; align-self: center; font-size: var(--fs-20); font-style: italic; line-height: var(--lh-lead); }
-.postal__endereco { grid-column: 3; grid-row: 1; display: grid; grid-template-columns: 1fr auto; align-content: start; gap: var(--space-2); }
-.postal__selo { grid-column: 2; grid-row: 1 / span 2; width: 4rem; height: 5rem; padding: 4px; background: var(--creme); outline: 4px dotted var(--creme-2); outline-offset: -2px; }
+.postal__mensagem { grid-column: 1; grid-row: 1; display: flex; flex-direction: column; justify-content: space-between; gap: var(--space-4); font-size: var(--fs-20); font-style: italic; line-height: var(--lh-lead); }
+.postal__remetente { font-style: normal; color: var(--preto); }
+.postal__endereco { grid-column: 3; grid-row: 1; display: grid; grid-template-columns: 1fr auto; grid-template-rows: auto 1fr; gap: var(--space-2); }
+.postal__selo { grid-column: 2; grid-row: 1; width: 4rem; height: 5rem; padding: 4px; background: var(--creme); outline: 4px dotted var(--creme-2); outline-offset: -2px; }
 .postal__selo img { width: 100%; height: 100%; object-fit: cover; }
-.postal__carimbo { grid-column: 1; grid-row: 1; justify-self: start; padding: var(--space-2) var(--space-3); border: 1.5px solid var(--verde); border-radius: 999px; color: var(--verde); text-align: center; rotate: -8deg; }
-.postal__linha { grid-column: 1 / -1; padding: var(--space-2) 0 var(--space-1); border-bottom: 1px solid rgb(12 13 8 / 0.2); font-size: var(--fs-16); }
-.postal__linha:first-of-type { margin-top: var(--space-5); }
+.postal__carimbo { grid-column: 1; grid-row: 1; justify-self: start; align-self: center; padding: var(--space-2) var(--space-3); border: 1.5px solid var(--verde); border-radius: 999px; color: var(--verde); text-align: center; rotate: -8deg; }
+.postal__caminhos { grid-column: 1 / -1; align-self: end; list-style: none; margin: 0; padding: 0; }
+.postal__caminho { display: flex; align-items: center; justify-content: space-between; min-height: 44px; border-bottom: 1px solid rgb(12 13 8 / 0.2); font: var(--peso-medium) var(--fs-16) / var(--lh-controle) var(--gotham); letter-spacing: 0.08em; text-transform: uppercase; color: var(--preto); text-decoration: none; transition: background-color var(--dur-micro) var(--ease), padding var(--dur-micro) var(--ease); }
+.postal li:last-child .postal__caminho { border-bottom: 0; }
+@media (hover: hover) { .postal__caminho:hover { background: var(--amarelo); padding-inline: var(--space-2); } }
+.postal__caminho:focus-visible { outline: 2px solid var(--preto); outline-offset: -2px; }
 .postal--virado .postal__frente { transform: rotateY(-180deg); }
 .postal--virado .postal__verso { transform: rotateY(0deg); }
 .postal__dica { margin-top: var(--space-4); color: var(--texto-suave); }
 @media (max-width: 1023px) { .postal__saudacao { font-size: var(--fs-24); } .postal__mensagem { font-size: var(--fs-16); } }
-@media (max-width: 520px) {
+/* cartão estreito (1024 em meia grade, celular): só os caminhos, que são o que importa */
+.postal-wrap { container-type: inline-size; }
+@container (max-width: 30rem) {
+  .postal { aspect-ratio: 4 / 3; }
   .postal__verso { grid-template-columns: 1fr; padding: var(--space-4); }
-  .postal__verso::before, .postal__mensagem { display: none; }
-  .postal__endereco { grid-column: 1; }
+  .postal__verso::before, .postal__mensagem, .postal__carimbo, .postal__selo { display: none; }
+  .postal__endereco { grid-column: 1; grid-template-rows: 1fr; }
+  .postal__caminhos { align-self: center; }
 }
 
 /* ── Caderno (abertura) ────────────────────────────────────── */

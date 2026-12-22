@@ -538,7 +538,7 @@ e a hierarquia de títulos não se duplicam.
 | | Visível | Simbólico |
 | --- | --- | --- |
 | Voz | clara, acolhedora, explica o que é a terapia e a abordagem | autoral, por imagens, mais poética |
-| Títulos de página (h1) | iguais nos dois lados (identidade e busca) | |
+| Títulos de página (h1) | o que a página é | desde a rodada 15 também mudam em Atendimento, Pesquisa, Contato e Intercâmbios (nome próprio e nome de seção não mudam) |
 | Rótulos de abertura | o que é a página ("Atendimento · Psicoterapia online") | o ângulo do outro lado ("Atendimento · A clínica vista do outro lado"), em amarelo |
 | Leads e títulos de seção | informativos | metafóricos |
 | Destaque nos títulos grandes | peso Light, cor primária | peso Light, **cor de destaque** |
@@ -738,3 +738,9 @@ Pedido: tudo na horizontal, com as interações do Music Playground (Belinatti),
 - **A caixa é o controle:** a mãozinha amarela (`--cursor-mao`) só sobre a caixa; clique (ou toque) abre, outro clique fecha. Fechar encerra a música na hora e zera a faixa ativa; reabrir não retoma nada. Clicar numa faixa toca (abre a caixa se estiver fechada); outra faixa substitui.
 - **Dobradiça = Belinatti (Silent Hill 2), lida no código do Playground:** 1,5 s nos dois sentidos; abrir luta com a trava até t = 0,32 (4,5%, com tremor), salta até 32% e desacelera em cúbica; estalo de ±2° quando a trava solta; fechar em ease-in-out cúbico com o fim amaciado; inverter no meio remapeia o tempo.
 - **Barras de rolagem:** nativas, pintadas com a cor do lado (trilho = texto 6% sobre o fundo, indicador = texto 40%); finas na lista de faixas e no índice de destinos (que deixou de esconder a barra).
+
+## Rodada 15: a travessia em todas as páginas e o verso do cartão
+
+A voz simbólica saiu das aberturas e entrou no corpo das páginas: temas, notas e passos do Atendimento, abordagem e ficha do Sobre, descrições da Pesquisa, especiais do Caderno. Os textos ficam em `src/content/vozes.ts` (PT e EN). Continua valendo: muda a linguagem, nunca a informação.
+
+O cartão-postal do Contato mostra no verso os caminhos de contato com links reais (WhatsApp, Instagram, TikTok, LinkedIn). A animação de virar é a mesma; a face escondida fica inerte. Em cartão estreito (até 30rem) o verso mostra só os links.
