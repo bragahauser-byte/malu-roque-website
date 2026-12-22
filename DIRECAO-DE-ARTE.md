@@ -758,3 +758,5 @@ Substitui o movimento do anel da rodada 15 (só < 640 px), refeito a partir do v
 - **Fluidez:** peças pequenas fundidas (495 → cerca de 200 desenhos por quadro); arte enviada à placa de vídeo só com a cena parada; materiais do CD compilados antes de a caixa abrir (a parada de 317 ms sumiu).
 - **Também no desktop:** a caixa desliza junto com a tampa, sem o degrau de quando a tampa cruzava a dobradiça.
 - **Prova:** `NEXT_PUBLIC_PROVA=1 npm run build` expõe as poses em `window.__estante` para o roteiro que mede colisões. O build normal não inclui isso.
+
+- **Atendimento, "A abordagem":** a seção perdeu a faixa de cor própria (verde no lado claro, rosa no verde). O fundo é sempre o da página, nos dois lados, como nas outras seções; o rosa continua só na passagem e nos estados de destaque.

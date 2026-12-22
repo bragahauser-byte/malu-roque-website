@@ -95,30 +95,6 @@
   .temas__texto { padding-left: 0; }
 }
 
-/* ── Campo: banda de cor sólida (verde no visível, rosa no simbólico) ── */
-/* cores tipográficas: no visível o campo é verde → escala escura; no simbólico
-   é rosa → escala clara (o meta sobe para o secundário: 4.5:1 sobre rosa) */
-.campo {
-  --tx-titulo: var(--escuro-titulo); --tx-titulo-2: var(--escuro-titulo-2); --tx-corpo: var(--escuro-corpo);
-  --tx-secundario: var(--escuro-secundario); --tx-legenda: var(--escuro-legenda); --tx-meta: var(--escuro-meta);
-  --tx-link: var(--escuro-link); --tx-destaque: var(--escuro-destaque); --foco: var(--creme);
-  --tx-primario: var(--escuro-titulo); --tx-auxiliar: var(--escuro-meta); --tx-inverso: var(--escuro-inverso);
-  --texto: var(--sobre-campo); --regua: var(--sobre-campo);
-  --linha: color-mix(in srgb, var(--sobre-campo) 24%, transparent);
-  --texto-suave: var(--tx-secundario);
-  --destaque: var(--rosa); --sobre-destaque: var(--preto);
-  margin-top: var(--secao); padding-bottom: var(--secao);
-  background: var(--campo); color: var(--sobre-campo);
-}
-[data-mundo="simbolico"] .campo {
-  --destaque: var(--creme);
-  --tx-titulo: var(--claro-titulo); --tx-titulo-2: var(--claro-titulo-2); --tx-corpo: var(--claro-titulo-2);
-  --tx-secundario: var(--claro-corpo); --tx-legenda: var(--claro-corpo); --tx-meta: var(--claro-corpo); /* 7.2:1 sobre rosa */
-  --tx-link: var(--preto); --tx-destaque: var(--preto); --foco: var(--preto);
-  --tx-primario: var(--claro-titulo); --tx-auxiliar: var(--claro-corpo); --tx-inverso: var(--claro-inverso);
-}
-.campo :focus-visible { outline-color: currentColor; }
-
 .notas { display: grid; grid-template-columns: 1fr 1fr; gap: var(--space-8) var(--calha); margin-top: var(--space-4); }
 .notas li { display: grid; gap: var(--space-2); align-content: start; padding-top: var(--space-4); border-top: 1px solid var(--linha); }
 .notas p { font-size: var(--t-corpo-p); line-height: var(--lh-corpo-p); color: var(--texto-suave); }

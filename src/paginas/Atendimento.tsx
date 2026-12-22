@@ -146,7 +146,7 @@ export function Atendimento({ l }: { l: Lingua }) {
         <Temas />
       </section>
 
-      <section className="secao campo" aria-labelledby="h-abordagem">
+      <section className="secao" aria-labelledby="h-abordagem">
         <div className="secao-cabeca grade">
           <p className="secao-cabeca__id">
             <span className="secao-cabeca__num rotulo">02</span>
