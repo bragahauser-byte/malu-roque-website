@@ -744,3 +744,5 @@ Pedido: tudo na horizontal, com as interações do Music Playground (Belinatti),
 A voz simbólica saiu das aberturas e entrou no corpo das páginas: temas, notas e passos do Atendimento, abordagem e ficha do Sobre, descrições da Pesquisa, especiais do Caderno. Os textos ficam em `src/content/vozes.ts` (PT e EN). Continua valendo: muda a linguagem, nunca a informação.
 
 O cartão-postal do Contato mostra no verso os caminhos de contato com links reais (WhatsApp, Instagram, TikTok, LinkedIn). A animação de virar é a mesma; a face escondida fica inerte. Em cartão estreito (até 30rem) o verso mostra só os links.
+
+**Estante no celular (< 640 px): o anel voltou.** As mesmas caixas físicas da fileira, em pé como raios de um círculo visto de cima (27°); a da vez sobe e vira de frente. Deslizar gira o anel, tocar traz o disco. Ao abrir, o olhar desce até a altura da caixa, então a luz e o ângulo do destaque são os do desktop. A partir de 640 px nada mudou. Constantes `RAIO`, `ESCOLHA` e `VISTA_ANEL` em `lib/estante3d.ts`.
