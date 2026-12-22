@@ -746,3 +746,15 @@ A voz simbólica saiu das aberturas e entrou no corpo das páginas: temas, notas
 O cartão-postal do Contato mostra no verso os caminhos de contato com links reais (WhatsApp, Instagram, TikTok, LinkedIn). A animação de virar é a mesma; a face escondida fica inerte. Em cartão estreito (até 30rem) o verso mostra só os links.
 
 **Estante no celular (< 640 px): o anel voltou.** As mesmas caixas físicas da fileira, em pé como raios de um círculo visto de cima (27°); a da vez sobe e vira de frente. Deslizar gira o anel, tocar traz o disco. Ao abrir, o olhar desce até a altura da caixa, então a luz e o ângulo do destaque são os do desktop. A partir de 640 px nada mudou. Constantes `RAIO`, `ESCOLHA` e `VISTA_ANEL` em `lib/estante3d.ts`.
+
+## Rodada 16: no anel, o disco avança em vez de subir
+
+Substitui o movimento do anel da rodada 15 (só < 640 px), refeito a partir do vídeo `6b141ea13c9caf4b5e1bcd49.mp4`.
+
+- **Repouso:** as caixas ficam nos seus lugares sobre um prato oval. Nada anda sozinho; parada, a cena não desenha nada.
+- **Escolha:** com o anel quieto, a da vez desliza para fora no próprio plano, vira de frente já livre das vizinhas e vem na direção da câmera. Aberta, segue até o palco; um véu da cor do fundo, num plano entre ela e o anel, apaga as outras, que não saem do lugar. A câmera não se move. A volta é o mesmo caminho, até o lugar exato.
+- **Sem colisão:** uma caixa fora do lugar por vez, e o anel só gira com ela de volta. Medido em todos os 15 discos e em uso apressado: 10,8 mm de folga mínima, a mesma das caixas paradas.
+- **Giro:** uma mola sem rebote, com o dedo e com as setas.
+- **Fluidez:** peças pequenas fundidas (495 → cerca de 200 desenhos por quadro); arte enviada à placa de vídeo só com a cena parada; materiais do CD compilados antes de a caixa abrir (a parada de 317 ms sumiu).
+- **Também no desktop:** a caixa desliza junto com a tampa, sem o degrau de quando a tampa cruzava a dobradiça.
+- **Prova:** `NEXT_PUBLIC_PROVA=1 npm run build` expõe as poses em `window.__estante` para o roteiro que mede colisões. O build normal não inclui isso.
