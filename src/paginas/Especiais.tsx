@@ -133,7 +133,10 @@ export function Discos({ l }: { l: Lingua }) {
             />
           </p>
           <p className="ui suave revelar">
-            {t("Os discos passam devagar; pare o mouse sobre um para ver o nome. Clique num disco para abri-lo e clique na caixa para ouvir: ela abre e o CD gira enquanto toca. Clique fora para devolvê-lo à estante. Também dá para arrastar a fileira ou usar as setas, na tela ou no teclado.", "The records drift by slowly; rest the mouse on one to see its name. Click a record to open it and click the case to listen: it opens and the CD spins while it plays. Click outside to put it back on the shelf. You can also drag the row or use the arrows, on screen or on the keyboard.")}
+            <span className="discos-ajuda--fileira">{t("Os discos passam devagar; pare o mouse sobre um para ver o nome. Clique num disco para abri-lo e clique na caixa para ouvir: ela abre e o CD gira enquanto toca. Clique fora para devolvê-lo à estante. Também dá para arrastar a fileira ou usar as setas, na tela ou no teclado.", "The records drift by slowly; rest the mouse on one to see its name. Click a record to open it and click the case to listen: it opens and the CD spins while it plays. Click outside to put it back on the shelf. You can also drag the row or use the arrows, on screen or on the keyboard.")}</span>
+            <span className="discos-ajuda--anel">
+              {t("Deslize para girar a coleção: o disco da vez vem para a frente. Toque nele para abri-lo e toque na caixa para ouvir: ela abre e o CD gira enquanto toca. A seta devolve o disco ao seu lugar.", "Swipe to turn the collection: the current record comes forward. Tap it to open it and tap the case to listen: it opens and the CD spins while it plays. The arrow puts the record back in its place.")}
+            </span>
           </p>
         </div>
       </section>

@@ -235,6 +235,10 @@ html:not(.js) .aviao__persiana { transform: translateY(-100%); }
 @keyframes estante-chega { from { opacity: 0; } }
 .estante--carregando { background: linear-gradient(var(--fundo-2), var(--fundo-2)) center / 60% 1px no-repeat; }
 
+/* a instrução da coleção: fileira (mouse) ou anel (dedo), no mesmo ponto em que a cena muda */
+.discos-ajuda--anel { display: none; }
+@media (max-width: 639px) { .discos-ajuda--fileira { display: none; } .discos-ajuda--anel { display: inline; } }
+
 /* sem WebGL: as capas em grade, ainda abríveis (a ficha e as faixas funcionam) */
 .estante--sem-3d { height: auto; width: auto; margin-inline: 0; }
 .estante__plana { display: grid; grid-template-columns: repeat(auto-fill, minmax(6.5rem, 1fr)); gap: var(--space-3); }
